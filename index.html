@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="id" data-lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Singgah Lah · Sumatera Utara
+</title>
+<meta name="description" content="Roadbook rasa dan cerita Sumatera Utara. A roadbook of stories, places & flavors from North Sumatra.
+">
+<script>window.SL_BOOT = {"user":null,"mine":null,"photos":true,"routes":{"home":"index.html","akun":"akun.html","admin":"admin.html","kredit":"kredit.html","galat403":"galat.html?kode=403","etape":{"medan":"medan.html","lawang":"lawang.html","karo":"karo.html","toba":"toba.html","nias":"nias.html"}}};</script>
+<link rel="stylesheet" href="css/shared.css">
+<script>if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("js-road")</script>
+
+<style>
+:root{--paper:#F8F7F3;--paper2:#EEECE5;--cream:#FFFFFF;--ink:#1E2421;--ink2:#CF3548;--text:#1E2421;--muted:#5C625D;--line:rgba(30,36,33,.18);--rain:linear-gradient(90deg,#1E9E7A 0%,#3F5FD8 28%,#E8772A 55%,#CF3548 78%,#D9A21B 100%)}
+/* ===== Beranda: satu jalan panjang dari Medan sampai Nias ===== */
+body{background:var(--paper)}
+/* === Landmark tiap etape menggantikan pin bulat / per-stage landmarks replace round pins === */
+.mk{position:relative;flex:none;width:60px;height:60px;display:block;transition:translate .22s var(--ease),rotate .22s var(--ease)}
+.mk svg{width:100%;height:100%;overflow:visible;display:block}
+.mk svg *{stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.mk .f{fill:var(--c)}.mk .p{fill:var(--cream)}.mk .k{fill:var(--ink)}.mk .n{fill:none}
+.mk .w{fill:var(--ink);stroke:none}.mk .wc{fill:var(--cream);stroke:none}
+.mk .s{fill:var(--ink)}.mk .g{fill:var(--c);stroke:none}
+.mk .og{fill:var(--c-karo)}.mk .wt{fill:#C9DADC}.mk .gr{fill:#A9BE9A}
+.mk::before{content:"";position:absolute;left:10%;right:10%;bottom:-2px;height:7px;border-radius:50%;background:rgba(30,36,33,.2);transition:scale .22s var(--ease)}
+.mk .nb{position:absolute;left:-7px;top:-7px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--cream);font:700 11px/22px var(--f-mono);text-align:center;z-index:1}
+.mk .tw{animation:mtw 3.6s ease-in-out infinite;animation-delay:calc(var(--dl) + var(--w,0s))}
+.mk .tw:nth-of-type(3n){--w:.7s}.mk .tw:nth-of-type(4n){--w:1.6s}.mk .tw:nth-of-type(5n){--w:2.4s}
+@keyframes mtw{0%,72%,100%{opacity:1}82%{opacity:.12}}
+.mk .cn,.mk .vn{transform-box:fill-box}
+.mk .cn{transform-origin:50% 100%;animation:mswc 6s ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes mswc{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+.mk .vn{transform-origin:50% 0;animation:mswv 3.8s ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes mswv{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.mk .sm circle{opacity:0;animation:msmk 3.6s ease-out infinite;animation-delay:var(--dl);transform-box:fill-box;transform-origin:center}
+.mk .sm circle:nth-child(2){animation-delay:calc(var(--dl) + 1.2s)}.mk .sm circle:nth-child(3){animation-delay:calc(var(--dl) + 2.4s)}
+@keyframes msmk{0%{opacity:0;transform:translateY(5px) scale(.6)}30%{opacity:.9}100%{opacity:0;transform:translateY(-12px) scale(1.25)}}
+.mk .ms{animation:mmsd 7s ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes mmsd{to{transform:translateX(5px)}}
+.mk .wv{animation:mwvd 3s ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes mwvd{to{transform:translateX(-4px)}}
+.mk .jp{animation:mhop 3.8s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes mhop{0%,55%,100%{transform:translateY(0)}70%{transform:translateY(-6px)}85%{transform:translateY(0)}}
+.mt-list{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.mt{display:flex;flex-direction:column;gap:8px;height:100%;padding:18px 20px;background:var(--md);color:#EDE9F5;border:2px solid var(--md);border-left:14px solid var(--mc);text-decoration:none;box-shadow:0 18px 30px -22px rgba(10,8,20,.8);transition:transform .25s,box-shadow .25s,border-color .25s}
+.mt.ns{--mc:#8B3DFF;--mt:#B98CFF;--md:#0F0B1A;--mb:rgba(139,61,255,.16)}
+.mt.ac{--mc:#2DD4BF;--mt:#5EEAD4;--md:#071A1B;--mb:rgba(45,212,191,.14)}
+.mt .mono{align-self:flex-start;padding:3px 9px;background:var(--mb);color:var(--mt);border:1.5px solid var(--mc)}
+.mt b{font:900 clamp(26px,3.4vw,40px)/.95 var(--f-disp);font-stretch:66%;text-transform:uppercase;color:#fff}
+.mt>span:not(.mono){color:#C9C3D8}
+.mt i{font:500 12.5px var(--f-mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--mt);margin-top:auto}
+.mt:hover,.mt:focus-visible{transform:translateY(-4px);border-color:var(--mc);box-shadow:0 22px 34px -20px var(--mc)}
+.mt:focus-visible{outline:3px solid var(--mt);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.mt{transition:none}.mt:hover{transform:none}}
+.sec{padding-block:clamp(44px,7vw,96px)}
+.sec h2{font-size:clamp(36px,5.4vw,70px);font-stretch:66%;font-weight:900;text-transform:uppercase;color:var(--ink);margin-bottom:26px}
+.sec h2 em{font-style:normal;color:var(--c-medan);background:var(--rain);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.draft{margin-top:34px;max-width:62ch}
+/* musim */
+.cal{display:grid;gap:10px;max-width:760px}
+.cal .row{display:grid;grid-template-columns:150px repeat(12,1fr);gap:3px;align-items:center;font:500 11px var(--f-mono)}
+.cal .m{text-align:center;color:var(--muted)}
+.cal .c{height:28px;border-radius:2px;transform-origin:bottom}
+.c.good{background:var(--c-medan)}.c.ok{background:#E6C766}.c.bad{background:var(--ink2)}
+html.sl-motion .cal .c{animation:grow .5s var(--ease) both;animation-delay:calc(var(--k,0) * 30ms)}
+@keyframes grow{from{scale:1 .15;opacity:0}}
+.cal .now{outline:3px solid var(--ink);outline-offset:1px;animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{50%{outline-offset:4px}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+/* mitos */
+.myth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:start}
+.card{perspective:1200px;min-height:320px}
+.card button{all:unset;display:block;cursor:pointer;width:100%;position:relative;min-height:320px;transform-style:preserve-3d;transition:transform .7s var(--ease)}
+.card button:hover{transform:rotate(-1deg) translateY(-3px)}
+.card.flip button,.card.flip button:hover{transform:rotateY(180deg)}
+.card button:focus-visible{outline:3px solid var(--ink2);outline-offset:4px}
+.face{position:absolute;inset:0;backface-visibility:hidden;padding:26px;border:2px solid var(--ink);background:var(--cream);box-shadow:0 18px 30px -24px rgba(30,36,33,.6)}
+.face.b{transform:rotateY(180deg);background:var(--ink);color:#fff}
+.face h3{font-size:clamp(28px,3.4vw,44px);font-stretch:70%;font-weight:900;text-transform:uppercase}
+.face.b .mono{color:var(--c-nias)}
+.bars{display:grid;gap:8px;margin-top:16px;font:500 12px var(--f-mono)}
+.bars div{display:grid;grid-template-columns:70px 1fr 56px;gap:8px;align-items:center}
+.bars i{display:block;height:16px;background:var(--c-medan);transform-origin:left;scale:0 1}
+.card.flip .bars i{scale:1 1;transition:scale .9s .45s var(--ease)}
+/* === Kapan singgah: hidup === */
+.mrd{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:6px 18px;align-items:center;max-width:760px;margin:0 0 18px;padding:12px 16px;background:var(--cream);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.mrd svg{width:132px;height:88px;overflow:hidden}
+.mrd svg>g{opacity:0;transition:opacity .4s}
+.mrd[data-sc=sun] .g-sun,.mrd[data-sc=rain] .g-rain,.mrd[data-sc=wave] .g-wave{opacity:1}
+.mrd .mn{font:400 clamp(28px,4.6vw,42px)/1 var(--f-page)}
+.mrd .mn.pop{animation:mpop .45s var(--ease)}
+@keyframes mpop{0%{translate:0 10px;opacity:.2}60%{translate:0 -3px;opacity:1}100%{translate:0 0}}
+.mst{display:flex;gap:6px 14px;flex-wrap:wrap;margin:8px 0 4px;font:500 11.5px var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+.mst b{display:inline-block;padding:1px 7px;border-radius:2px;color:#fff;margin-left:4px;font-weight:500}
+.mst .good{background:var(--c-medan)}.mst .ok{background:#E6C766;color:var(--ink)}.mst .bad{background:var(--ink2)}
+.mhint{margin:0;font-size:15px;line-height:1.35}
+.mstep{display:flex;flex-direction:column;gap:6px}.mstep .pill{padding:2px 12px;font-size:18px;line-height:1.2}
+.rays{transform-origin:66px 39px;animation:rspin 14s linear infinite}.core{transform-origin:66px 39px;animation:cpulse 2.4s ease-in-out infinite}
+@keyframes rspin{to{rotate:360deg}}@keyframes cpulse{50%{scale:1.08}}
+.cloud{animation:cbob 3.2s ease-in-out infinite}@keyframes cbob{50%{translate:0 -3px}}
+.g-rain .d1,.g-rain .d2,.g-rain .d3{animation:rdrop 1s linear infinite}.g-rain .d2{animation-delay:.33s}.g-rain .d3{animation-delay:.66s}
+@keyframes rdrop{0%{translate:0 -6px;opacity:0}30%{opacity:1}100%{translate:-3px 14px;opacity:0}}
+.w1{animation:wv 2.6s linear infinite}.w2{animation:wv 3.8s linear infinite reverse}@keyframes wv{to{translate:40px 0}}
+.cal .c{transition:translate .25s var(--ease),box-shadow .25s;cursor:pointer}
+.cal .c:hover{translate:0 -3px}.cal .c.sel{translate:0 -5px;box-shadow:0 5px 0 var(--ink)}
+.cal .m{cursor:pointer;transition:color .2s}.cal .m.sel{color:var(--ink);font-weight:500}
+@media (max-width:640px){.mrd{grid-template-columns:96px minmax(0,1fr)}.mrd svg{width:96px;height:64px}.mstep{flex-direction:row;grid-column:1/-1}}
+.scope{max-width:34ch;margin:-14px 0 clamp(24px,3vw,38px);padding:2px 0 2px 12px;border-left:3px solid var(--c-medan);font:500 12.5px/1.55 var(--f-mono);color:var(--muted)}
+.scope b{color:var(--ink)}
+@media (max-width:860px){.myth{grid-template-columns:minmax(0,1fr)}.cal{overflow-x:auto}.cal .row{min-width:560px}}
+/* ---------- hero: poster ---------- */
+.journey{position:relative;isolation:isolate}
+.hero{position:relative;z-index:1;padding-block:clamp(22px,4vw,56px) clamp(6px,1.4vw,18px)}
+.hero>*{max-width:min(100%,740px)}
+.cover{padding-block:clamp(8px,3vw,36px) 0}
+.cover h1{font-size:clamp(34px,9.6vw,112px);font-stretch:68%;font-weight:900;text-transform:uppercase;line-height:.95;margin:0 0 clamp(20px,2.6vw,32px);letter-spacing:-.01em;color:var(--ink)}
+@media (min-width:700px){.cover h1{font-size:clamp(60px,7.2vw,104px)}}
+.cover h1 .w{display:block;white-space:nowrap}
+.cover h1 .w:last-child .ch:nth-child(5n+1){color:var(--c-medan)}.cover h1 .w:last-child .ch:nth-child(5n+2){color:var(--c-lawang)}.cover h1 .w:last-child .ch:nth-child(5n+3){color:var(--c-toba)}.cover h1 .w:last-child .ch:nth-child(5n+4){color:var(--c-nias)}.cover h1 .w:last-child .ch:nth-child(5n+5){color:var(--c-karo)}
+.cover h1 .ch{display:inline-block;white-space:pre;transition:translate .25s var(--ease),rotate .25s var(--ease);animation:wave 11s ease-in-out infinite;animation-delay:calc(var(--i) * 70ms)}
+.cover h1 .ch:hover{translate:0 -.08em;rotate:-5deg}
+@keyframes wave{0%,14%,100%{translate:0 0;rotate:0deg}5%{translate:0 -.06em;rotate:-3deg}9%{translate:0 .01em;rotate:1.5deg}}
+.src{margin:-10px 0 clamp(18px,2.4vw,28px);font:500 12px/1.5 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.src a{color:var(--ink);text-underline-offset:3px}
+.lede{max-width:46ch;font-size:clamp(18px,1.5vw,21px);line-height:1.6;margin:0 0 clamp(18px,2.4vw,28px);color:var(--muted)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cta{flex-direction:column;align-items:flex-start;gap:6px}
+.go{all:unset;white-space:nowrap;max-width:100%;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:baseline;gap:.4em;font-family:var(--f-disp);font-stretch:80%;text-transform:uppercase;letter-spacing:.02em;line-height:1;padding:6px 0;background-image:linear-gradient(currentColor,currentColor);background-size:0 3px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .3s var(--ease)}
+.go i{font-style:normal;display:inline-block;transition:transform .3s var(--ease)}
+.go1{color:#0F7A5C;font-weight:800;font-size:clamp(22px,3.1vw,36px)}
+.go2{color:#B3283C;font-weight:700;font-size:clamp(15px,1.8vw,19px);opacity:.8}
+.go:hover,.go:focus-visible{background-size:100% 3px}.go:hover i,.go:focus-visible i{transform:translateX(8px)}
+.go:focus-visible{outline:3px solid var(--ink2);outline-offset:6px;border-radius:4px}
+.go:active{translate:0 2px}
+@media (prefers-reduced-motion:reduce){.go,.go i{transition:none}}
+.how{list-style:none;margin:clamp(22px,3vw,40px) 0 0;padding:20px 0 0;border-top:2px dashed var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,32px)}
+.how li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--muted)}
+.how li b{display:block;color:var(--ink);font:700 16px var(--f-disp);margin-bottom:2px}
+.how svg{flex:none;width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px;transition:rotate .3s var(--ease)}
+.how li:hover svg{rotate:-8deg}
+@media (min-width:1200px){
+.how{position:absolute;top:330px;right:calc(20% - 4px);width:min(300px,26%);margin:0;padding:0;border-top:0;grid-template-columns:minmax(0,1fr);gap:22px;z-index:1}
+.how li{flex-direction:row-reverse;text-align:right;position:relative}
+.how li::after{content:"";position:absolute;left:calc(100% + 8px);top:15px;width:34px;border-top:2px dashed var(--ink);opacity:.45}
+.how li::before{content:"";position:absolute;left:calc(100% + 42px);top:11px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+}
+.scrollhint{margin:clamp(18px,2.4vw,30px) 0 0;font:500 12.5px var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.scrollhint i{display:inline-block;font-style:normal;animation:hintb 1.6s ease-in-out infinite}
+@keyframes hintb{50%{translate:0 5px}}
+
+/* ---------- jalan (digambar JS dari posisi landmark) ---------- */
+.rd-svg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.rd-band{fill:none;stroke:#7B7D78;stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
+.rd-mid{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:2 12}
+.rd-sh{fill:none;stroke:rgba(30,36,33,.10);stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
+.rd-sea{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.rd-sea.b{opacity:.35}
+.rd-pad{fill:var(--cream);stroke:var(--ink);stroke-width:3}
+.rd-ring{fill:none;stroke:var(--line);stroke-width:4;stroke-dasharray:3 7;stroke-linecap:round;transition:stroke .5s var(--ease)}
+.rd-g.seen .rd-ring{stroke:var(--c)}
+.wp{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
+.wp i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.wp b{position:absolute;right:20px;top:-8px;font:600 11.5px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:none;padding:0;white-space:nowrap}
+
+/* kendaraan yang ikut menyusuri jalan */
+.rig{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:4;pointer-events:none;will-change:translate;opacity:0;transition:opacity .4s}
+.rig.on{opacity:1}
+.rig-in{position:relative;width:100%;height:100%;border-radius:50%;background:#FFCF33;border:3px solid #1B1A3A;display:grid;place-items:center;box-shadow:0 3px 0 rgba(27,26,58,.35);animation:rigb .32s ease-in-out infinite alternate}
+@keyframes rigb{to{translate:0 -1.5px}}
+.rig-g{width:26px;color:#1B1A3A;scale:var(--fx,1) 1;transition:scale .25s var(--ease)}
+.rig-g svg{display:block;width:100%;height:auto}
+.rig.sw .rig-in{animation:rigb .32s ease-in-out infinite alternate,swp .45s var(--ease)}
+@keyframes swp{0%{scale:.6}60%{scale:1.15}100%{scale:1}}
+.ex{position:absolute;left:-1px;bottom:8px;width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid #1B1A3A;opacity:0;animation:exh 2.4s ease-out infinite}
+.ex.d2{animation-delay:1.2s}
+@keyframes exh{0%{opacity:0;translate:0 0;scale:.5}25%{opacity:.85}100%{opacity:0;translate:-14px -24px;scale:1.3}}
+.pf{position:absolute;left:0;top:0;z-index:3;border-radius:50%;background:#fff;border:1.5px solid #1B1A3A;pointer-events:none;opacity:0;will-change:translate}
+
+/* ---------- etape: tiket + landmark di tepi jalan ---------- */
+.legsec{position:relative;z-index:1;padding-block:clamp(18px,3vw,36px) clamp(30px,5vw,60px)}
+.legsec h2{margin-bottom:clamp(18px,3vw,34px)}
+.legs{list-style:none;margin:0;padding:0}
+.stop{--mk:124px;position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;align-items:center;min-height:var(--mk)}
+.stop .tkt{grid-row:1}
+.stop.r .tkt{grid-column:1/8}.stop.r .mkb{grid-column:10/13}
+.stop.l .tkt{grid-column:6/13}.stop.l .mkb{grid-column:1/4}
+.mkb{grid-row:1;justify-self:center;position:relative;display:block;width:var(--mk);height:var(--mk);cursor:pointer}
+.mkb .mk{width:100%;height:100%}
+.mkb:hover .mk,.stop:has(.tkt:hover) .mk,.stop:focus-within .mk{translate:0 -6px;rotate:-2deg}
+.mkb:hover .mk::before,.stop:has(.tkt:hover) .mk::before{scale:.8 1}
+.mkb:active .mk{translate:0 0;rotate:0deg}
+.mk .nb{width:26px;height:26px;font:700 12px/26px var(--f-mono);left:-9px;top:-9px;transition:background .4s,color .4s}
+.stop.seen .mk .nb{background:var(--c);color:var(--t,var(--ink))}
+.stop.arr .mk{animation:arr .7s var(--ease)}
+@keyframes arr{0%{translate:0 0}28%{translate:0 -14px;rotate:-3deg}58%{translate:0 0;rotate:2deg}100%{translate:0 0;rotate:0deg}}
+.hot{position:absolute;right:-18px;top:-22px;z-index:3;display:flex;align-items:center;gap:5px;white-space:nowrap;background:#FFCF33;color:#1B1A3A;border:2px solid #1B1A3A;border-radius:20px;padding:3px 10px 3px 7px;font:700 10.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;box-shadow:2px 2px 0 #1B1A3A;rotate:-4deg;animation:hotb 2.8s ease-in-out infinite}
+.hot svg{width:12px;height:12px;fill:#1B1A3A;flex:none}
+@keyframes hotb{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.tkt{position:relative;background:none;color:var(--ink);border:0;box-shadow:none;padding:clamp(10px,1.6vw,20px) 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 22px;align-items:center;transition:translate .3s var(--ease)}
+.tkt:hover,.stop:has(.mkb:hover) .tkt{translate:6px 0}
+.tkt .no{font:900 clamp(44px,6vw,80px)/.8 var(--f-disp);font-stretch:62%;color:var(--c);grid-row:1/3}
+.tkt h3{font-size:clamp(30px,4vw,54px);font-stretch:66%;font-weight:900;text-transform:uppercase;line-height:.86;color:var(--ink)}
+.tkt .say{display:inline-block;margin-top:10px;background:none;color:var(--c);padding:0;font:800 clamp(18px,1.8vw,24px)/1.1 var(--f-disp);font-stretch:70%;text-transform:uppercase;rotate:-1.5deg;transform-origin:0 100%}
+html.js-road .tkt .say{scale:0;opacity:0;transition:scale .55s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+html.js-road .stop.seen .tkt .say{scale:1;opacity:1}
+/* kartu etape muncul (pop) hanya saat mobil tiba di ikon etapenya */
+html.js-road .stop .tkt{opacity:0;scale:.82;translate:0 22px;visibility:hidden;pointer-events:none;transform-origin:100% 50%;transition:opacity .3s,scale .3s,translate .3s,visibility 0s .3s}
+html.js-road .stop.l .tkt{transform-origin:0 50%}
+html.js-road .stop.seen .tkt{opacity:1;scale:1;translate:0 0;visibility:visible;pointer-events:auto;transition:opacity .25s,scale .6s cubic-bezier(.3,1.55,.5,1),translate .6s cubic-bezier(.3,1.55,.5,1),visibility 0s}
+html.js-road .stop.seen .tkt:hover,html.js-road .stop.seen:has(.mkb:hover) .tkt{translate:6px 0;transition:translate .35s var(--ease)}
+html.js-road .stop.seen .tkt .say{transition-delay:.28s}
+.tkt:hover .say{animation:hello 1s var(--ease)}
+.tkt .art{display:block;margin-top:12px;font:500 12.5px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.tkt .go{align-self:end;grid-column:3;grid-row:1/3;display:grid;gap:10px;justify-items:end}
+.tkt .vh{width:clamp(56px,7vw,92px);color:var(--c);transition:translate .6s var(--ease)}
+.tkt:hover .vh{translate:18px 0}
+.tkt .vh svg{display:block;width:100%;animation:vb .3s ease-in-out infinite alternate;animation-play-state:paused}
+.tkt:hover .vh svg{animation-play-state:running}
+@keyframes vb{to{translate:0 -3px}}
+.tkt .pill{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;gap:6px;align-items:baseline;padding:4px 0;color:var(--ink);font:800 15px/1 var(--f-disp);font-stretch:80%;text-transform:uppercase;letter-spacing:.04em;background-image:linear-gradient(currentColor,currentColor);background-size:0 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .3s var(--ease),color .2s}
+.tkt .pill:hover,.tkt .pill:focus-visible,.stop:has(.mkb:hover) .tkt .pill{background-size:100% 2px;color:var(--c)}
+.tkt .pill:focus-visible{outline:3px solid var(--ink2);outline-offset:4px}
+
+/* papan rute di tepi jalan */
+.seg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;padding:clamp(52px,5.5vw,84px) 0 clamp(100px,9vw,150px)}
+.seg.pl .plate{grid-column:1/6}.seg.pr .plate{grid-column:8/13}
+.plate{position:relative;align-self:start;justify-self:start;max-width:100%;background:none;border:0;padding:0;box-shadow:none;font-size:15px;line-height:1.4;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.seg.pr .plate{rotate:.7deg}
+.plate::after{content:none}
+.seg.pl .plate::after{right:-8px;rotate:45deg}
+.seg.pr .plate::after{left:-8px;rotate:-135deg}
+.plate b{font:700 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.plate .w{font:500 12px var(--f-mono);text-transform:uppercase;color:var(--c-toba)}
+.plate details{flex-basis:100%}
+.plate summary{cursor:pointer;font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);width:max-content;padding:4px 0}
+.plate details p{margin:6px 0 0;max-width:54ch}
+
+/* ---------- ponsel ---------- */
+@media (max-width:860px){
+ .hero>*{max-width:100%}
+ .how{grid-template-columns:minmax(0,1fr)}
+ .stop{--mk:54px;display:block;padding-left:70px;min-height:0}
+ .stop .mkb{position:absolute;left:0;top:22px}
+ .stop .tkt{grid-template-columns:minmax(0,1fr) auto}
+ .tkt .no{display:none}.tkt .go{grid-column:2}
+ .mk .nb{width:20px;height:20px;font-size:10px;line-height:20px;left:-6px;top:-6px}
+ .hot{right:-6px;top:-26px;font-size:9.5px;padding:2px 8px 2px 6px}
+ .seg{display:block;padding:36px 0 72px 70px}
+ .seg.pl .plate::after,.seg.pr .plate::after{left:-8px;right:auto;rotate:-135deg}
+ .rd-band,.rd-sh{stroke-width:18}.rd-mid{stroke-width:3}
+ .wp b{display:none}
+ .rig{width:38px;height:38px;margin:-19px 0 0 -19px}.rig-g{width:21px}
+}
+@media (prefers-reduced-motion:reduce){.scrollhint i,.hot{animation:none}}
+
+</style>
+
+
+</head>
+<body >
+<a class="skip" href="#peta"><span data-l="id">Lompat ke daftar etape</span><span data-l="en">Skip to the stage list</span></a>
+<header class="bar">
+ <div class="wrap">
+  <a class="brand" href="index.html" aria-label="Singgah Lah"><i>SL</i><span>Singgah Lah</span></a>
+  <nav aria-label="Utama">
+   <a class="pill hide-s" href="#peta"><span data-l="id">Etape</span><span data-l="en">Stages</span></a>
+   <a class="pill hide-s" href="#musim"><span data-l="id">Musim</span><span data-l="en">Season</span></a>
+   <button class="pill" type="button" data-setlang="id" aria-pressed="true">ID</button>
+   <button class="pill" type="button" data-setlang="en" aria-pressed="false">EN</button>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+<div class="journey" id="stage">
+ <svg class="rd-svg" id="roadsvg" aria-hidden="true" focusable="false"></svg>
+ <div class="rig" id="rig" aria-hidden="true"><i class="ex"></i><i class="ex d2"></i><div class="rig-in"><div class="rig-g"></div></div></div>
+ <span class="wp" id="wpMedan" aria-hidden="true"><i></i><b>via Medan</b></span>
+ <span class="wp" id="wpSibolga" aria-hidden="true"><i></i><b>Sibolga</b></span>
+
+ <div class="wrap hero">
+  <section class="cover" aria-labelledby="t">
+   <h1 id="t"><span data-l="id"><span class="sr">Setiap wilayah punya cerita.</span><span class="w">Setiap wilayah</span><span class="w">punya</span><span class="w">cerita.</span></span><span data-l="en"><span class="sr">Every region has a story.</span><span class="w">Every region</span><span class="w">has a</span><span class="w">story.</span></span></h1>
+   <p class="lede"><span data-l="id">Jelajahi lima wilayah unggulan Sumatera Utara melalui kekayaan alam, kuliner, budaya, dan cerita lokal yang membuat setiap perjalanan terasa berbeda.</span><span data-l="en">Explore five standout regions of North Sumatra through their natural wealth, food, culture and local stories that make every journey feel different.</span></p>
+   <p class="src"><span data-l="id">Pemilihan wilayah merujuk pada</span><span data-l="en">Regions chosen after</span> <a href="https://disbudparekraf.sumutprov.go.id/" target="_blank" rel="noopener">Disbudparekraf Sumut <span aria-hidden="true">↗</span></a></p>
+   <div class="cta">
+    <button class="go go1" type="button" data-go="medan"><span data-l="id">Mulai dari Medan</span><span data-l="en">Start from Medan</span><i aria-hidden="true">→</i></button>
+    <button class="go go2" type="button" data-go="toba"><span data-l="id">Lompat ke Toba</span><span data-l="en">Skip to Toba</span><i aria-hidden="true">→</i></button>
+   </div>
+  </section>
+   <ol class="how" aria-label="Cara singgah">
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29 C8 20 6 15 6 12 a10 10 0 0 1 20 0 c0 3-2 8-10 17Z"/><circle cx="16" cy="12" r="3.5"/></svg><div><b><span data-l="id">Pilih etape</span><span data-l="en">Pick a stage</span></b><span data-l="id">Mulai dari Medan, atau lompat ke mana saja.</span><span data-l="en">Start in Medan, or jump anywhere.</span></div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21 V14 l4-6 h13 l5 6 h4 v7"/><circle cx="10" cy="22" r="3"/><circle cx="23" cy="22" r="3"/><path d="M2 12 h-1 M3 9 h-2"/></svg><div><b><span data-l="id">Cerita budaya, cara baru</span><span data-l="en">Culture, Told Differently</span></b><span data-l="id">Tradisi dan sejarah lokal lewat sajian visual yang menyenangkan</span><span data-l="en">Explore local traditions and history through fresh storytelling.</span></div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="15" r="9"/><path d="M11 15 l4 4 l7-8"/><path d="M8 28 h16"/></svg><div><b><span data-l="id">Kumpulkan cap</span><span data-l="en">Collect stamps</span></b><span data-l="id">Selesaikan misi kecil di tiap etape, kumpulkan cap nya!</span><span data-l="en">Finish a small mission on each stage, collect the stamps!</span></div></li>
+   </ol>
+  <p class="scrollhint" aria-hidden="true"><span data-l="id">Gulir menyusuri jalan</span><span data-l="en">Scroll down the road</span> <i>↓</i></p>
+ </div>
+
+ <section class="sec legsec" id="peta" aria-labelledby="peta-h">
+  <div class="wrap">
+   <h2 id="peta-h"><span data-l="id">Pilih <em>etape</em></span><span data-l="en">Pick a <em>stage</em></span></h2>
+   <ol class="legs">
+    <li class="stop r" data-s="medan" data-veh="betor" style="--c:var(--c-medan);">
+     <div class="tkt"><span class="no" aria-hidden="true">01</span>
+      <div><h3>Medan</h3><span class="say">Ahoi!</span><span class="art"><span data-l="id">Kartu menu kedai kopi</span><span data-l="en">Coffee-shop menu card</span></span></div>
+      <div class="go"><span class="vh" aria-hidden="true"></span><button class="pill" type="button" data-go="medan"><span data-l="id">Buka</span><span data-l="en">Open</span><span class="sr"> <span data-l="id">Medan</span><span data-l="en">Medan</span></span> →</button></div></div>
+     <span class="mkb" data-go="medan" style="--dl:0s" aria-hidden="true"><span class="mk" aria-hidden="true"><span class="nb">1</span><svg viewBox="0 0 64 64" focusable="false"><path class="n" d="M2 56H62"/><path class="p" d="M7 56V42H23V56Z"/><path class="f" d="M9 42a6 6 0 0 1 12 0Z"/><path class="n" d="M15 36V32"/><path class="f" d="M24 56V12H40V56Z"/><path class="n" d="M32 12V3"/><path class="p" d="M42 56V28H58V56Z"/><rect class="w tw" x="11" y="47" width="3" height="3"/><rect class="w tw" x="17" y="47" width="3" height="3"/><rect class="wc tw" x="28" y="18" width="3" height="3"/><rect class="wc tw" x="34" y="18" width="3" height="3"/><rect class="wc tw" x="28" y="26" width="3" height="3"/><rect class="wc tw" x="34" y="26" width="3" height="3"/><rect class="wc tw" x="28" y="34" width="3" height="3"/><rect class="wc tw" x="34" y="34" width="3" height="3"/><rect class="wc tw" x="28" y="42" width="3" height="3"/><rect class="wc tw" x="34" y="42" width="3" height="3"/><rect class="w tw" x="46" y="33" width="3" height="3"/><rect class="w tw" x="52" y="33" width="3" height="3"/><rect class="w tw" x="46" y="41" width="3" height="3"/><rect class="w tw" x="52" y="41" width="3" height="3"/></svg></span></span>
+    </li>
+    <li class="seg pl"><div class="plate"><b>Medan → Bukit Lawang</b><span><span data-l="id">±2 j 40 m · bus atau mobil</span><span data-l="en">±2 h 40 · bus or car</span></span>
+     <details><summary><span data-l="id">Detail rute</span><span data-l="en">Route detail</span></summary><p><span data-l="id">±68–120 km (sumber berbeda). Bus 3–4 jam via Binjai, mobil sekitar 2 jam 40 menit.</span><span data-l="en">About 68–120 km (sources differ). Bus 3–4 h via Binjai, car about 2 h 40.</span></p></details></div></li>
+    <li class="stop l" data-s="lawang" data-veh="bus" style="--c:var(--c-lawang);--t:#fff;">
+     <div class="tkt"><span class="no" aria-hidden="true">02</span>
+      <div><h3>Bukit Lawang</h3><span class="say">Selamat datang!</span><span class="art"><span data-l="id">Buku catatan lapangan</span><span data-l="en">Field notebook</span></span></div>
+      <div class="go"><span class="vh" aria-hidden="true"></span><button class="pill" type="button" data-go="lawang"><span data-l="id">Buka</span><span data-l="en">Open</span><span class="sr"> <span data-l="id">Bukit Lawang</span><span data-l="en">Bukit Lawang</span></span> →</button></div></div>
+     <span class="mkb" data-go="lawang" style="--dl:.7s" aria-hidden="true"><span class="mk" aria-hidden="true"><span class="nb">2</span><svg viewBox="0 0 64 64" focusable="false"><path class="k" d="M28 56V32H35V56Z"/><g class="cn"><circle class="s" cx="20" cy="28" r="11.2"/><circle class="s" cx="44" cy="27" r="12.2"/><circle class="s" cx="32" cy="15" r="13.2"/><circle class="g" cx="20" cy="28" r="10"/><circle class="g" cx="44" cy="27" r="11"/><circle class="g" cx="32" cy="15" r="12"/></g><g class="vn"><path class="n" d="M47 36V46"/><circle class="og" cx="47" cy="49" r="4.5"/><circle class="p" cx="47" cy="50" r="2.1" style="stroke-width:1"/></g><path class="n wv" d="M2 59q5-4 10 0t10 0t10 0t10 0t10 0t10 0"/></svg></span></span>
+    </li>
+    <li class="seg pr"><div class="plate"><b>Bukit Lawang → Tanah Karo</b><span class="w"><span data-l="id">putar lewat Medan</span><span data-l="en">loop via Medan</span></span><span><span data-l="id">2–3 j naik dari Medan</span><span data-l="en">2–3 h climb from Medan</span></span>
+     <details><summary><span data-l="id">Kenapa memutar</span><span data-l="en">Why the loop</span></summary><p><span data-l="id">Jalan pintas Pamah Semelir rawan longsor, jadi rute realistis kembali ke Medan lalu naik lewat Jl. Jamin Ginting.</span><span data-l="en">The Pamah Semelir shortcut is landslide-prone, so the realistic route returns to Medan and climbs via Jl. Jamin Ginting.</span></p></details></div></li>
+    <li class="stop r" data-s="karo" data-veh="jip" style="--c:var(--c-karo);">
+     <div class="tkt"><span class="no" aria-hidden="true">03</span>
+      <div><h3>Tanah Karo</h3><span class="say">Mejuah-juah!</span><span class="art"><span data-l="id">Peta pasar dan label karung</span><span data-l="en">Market map and sack labels</span></span></div>
+      <div class="go"><span class="vh" aria-hidden="true"></span><button class="pill" type="button" data-go="karo"><span data-l="id">Buka</span><span data-l="en">Open</span><span class="sr"> <span data-l="id">Tanah Karo</span><span data-l="en">Tanah Karo</span></span> →</button></div></div>
+     <span class="mkb" data-go="karo" style="--dl:1.4s" aria-hidden="true"><span class="mk" aria-hidden="true"><span class="nb">3</span><svg viewBox="0 0 64 64" focusable="false"><path class="p" d="M32 56L47 28L62 56Z"/><path class="f" d="M3 56L23 13L43 56Z"/><g class="sm"><circle class="p" cx="23" cy="9" r="3" style="stroke-width:1.4"/><circle class="p" cx="27" cy="6" r="2.4" style="stroke-width:1.4"/><circle class="p" cx="20" cy="5" r="2" style="stroke-width:1.4"/></g><path class="n ms" d="M-2 44q10-5 20 0t20 0t20 0t12 0" style="stroke:#fff;stroke-width:4;opacity:.9"/><path class="n" d="M2 56H62"/></svg></span></span>
+    </li>
+    <li class="seg pl"><div class="plate"><b>Tanah Karo → Danau Toba</b><span><span data-l="id">dua koridor: barat atau timur</span><span data-l="en">two corridors: west or east</span></span>
+     <details><summary><span data-l="id">Detail rute</span><span data-l="en">Route detail</span></summary><p><span data-l="id">Barat lewat Merek, Tongging, Tele, Tano Ponggol. Timur lewat Seribudolok, Simarjarunjung, Parapat.</span><span data-l="en">West via Merek, Tongging, Tele, Tano Ponggol. East via Seribudolok, Simarjarunjung, Parapat.</span></p></details></div></li>
+    <li class="stop l" data-s="toba" data-veh="feri" style="--c:var(--c-toba);--t:#fff;">
+     <div class="tkt"><span class="no" aria-hidden="true">04</span>
+      <div><h3>Danau Toba</h3><span class="say">Horas!</span><span class="art"><span data-l="id">Peta kedalaman dan lembar ulos</span><span data-l="en">Depth chart and ulos sheet</span></span></div>
+      <div class="go"><span class="vh" aria-hidden="true"></span><button class="pill" type="button" data-go="toba"><span data-l="id">Buka</span><span data-l="en">Open</span><span class="sr"> <span data-l="id">Danau Toba, terpopuler</span><span data-l="en">Lake Toba, most popular</span></span> →</button></div></div>
+     <span class="mkb" data-go="toba" style="--dl:2.1s" aria-hidden="true"><span class="mk" aria-hidden="true"><span class="nb">4</span><svg viewBox="0 0 64 64" focusable="false"><path class="gr" d="M10 46Q20 27 34 29Q48 29 56 46Z"/><path class="p" d="M29 41V34H41V41Z"/><path class="f" d="M25 34Q28 28 33 31H37Q42 28 45 34Z"/><path class="wt" d="M2 46H62V54Q62 58 58 58H6Q2 58 2 54Z"/><path class="n wv" d="M6 51q4-3 8 0t8 0t8 0t8 0t8 0" style="stroke-width:1.6"/><path class="n wv" d="M14 55q4-3 8 0t8 0t8 0t8 0" style="stroke-width:1.6;animation-delay:calc(var(--dl) + .8s)"/></svg></span><span class="hot" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.5 4.8 17.4 6 11.6 1.6 7.6l5.9-.7z"/></svg><span data-l="id">Terpopuler</span><span data-l="en">Most popular</span></span></span>
+    </li>
+    <li class="seg pr"><div class="plate"><b>Danau Toba → Nias</b><span class="w"><span data-l="id">jalan, turun, laut</span><span data-l="en">road, descent, sea</span></span><span><span data-l="id">kapal cepat 3–3,5 j</span><span data-l="en">fast boat 3–3.5 h</span></span>
+     <details><summary><span data-l="id">Detail rute</span><span data-l="en">Route detail</span></summary><p><span data-l="id">Jalan berkelok Tarutung–Sibolga, lalu kapal cepat Senin–Sabtu (sekitar Rp300.000) atau feri 8–12 jam.</span><span data-l="en">The winding Tarutung–Sibolga road, then a fast boat Mon–Sat (about Rp300,000) or a ferry of 8–12 h.</span></p></details></div></li>
+    <li class="stop r" data-s="nias" data-veh="kapal" style="--c:var(--c-nias);">
+     <div class="tkt"><span class="no" aria-hidden="true">05</span>
+      <div><h3>Nias</h3><span class="say">Ya'ahowu!</span><span class="art"><span data-l="id">Katalog ekspedisi dan gosokan batu</span><span data-l="en">Expedition catalogue and stone rubbing</span></span></div>
+      <div class="go"><span class="vh" aria-hidden="true"></span><button class="pill" type="button" data-go="nias"><span data-l="id">Buka</span><span data-l="en">Open</span><span class="sr"> <span data-l="id">Nias</span><span data-l="en">Nias</span></span> →</button></div></div>
+     <span class="mkb" data-go="nias" style="--dl:2.8s" aria-hidden="true"><span class="mk" aria-hidden="true"><span class="nb">5</span><svg viewBox="0 0 64 64" focusable="false"><path class="n" d="M2 58H62"/><path class="f" d="M14 58V46H20V38H26V31H38V38H44V46H50V58Z"/><path class="n" d="M30 36l3 4l-2 4" style="stroke-width:1.4"/><g class="jp"><circle class="k" cx="32" cy="10" r="3.4"/><path class="n" d="M32 14V23M32 17L25 13M32 17L39 13M32 23L26 28M32 23L38 27"/></g></svg></span></span>
+    </li>
+   </ol>
+  </div>
+ </section>
+</div>
+
+<div class="wrap"><p class="draft"><span data-l="id">Konten draf dari riset berbantuan AI; foto dan audio menyusul.</span><span data-l="en">Draft content from AI-assisted research; photos and audio to follow.</span></p></div>
+
+ <section class="sec" id="musim" aria-labelledby="m-h" style="background:var(--paper2);border-block:1px solid var(--line)">
+  <div class="wrap">
+   <h2 id="m-h"><span data-l="id">Kapan <em>singgah</em></span><span data-l="en">When to <em>stop</em></span></h2>
+   <div class="mrd" id="mrd" data-sc="sun">
+    <svg viewBox="0 0 132 88" aria-hidden="true">
+     <g class="g-sun"><g class="rays"><path d="M66 6V16M66 62V72M30 39H40M92 39H102M40 13l7 7M85 58l7 7M92 13l-7 7M47 58l-7 7" stroke="#E6A81B" stroke-width="4" stroke-linecap="round"/></g><circle class="core" cx="66" cy="39" r="15" fill="#F2C13A" stroke="var(--ink)" stroke-width="2.5"/></g>
+     <g class="g-rain"><g class="cloud"><path d="M36 50a14 14 0 0 1 8-25 20 20 0 0 1 38-2 16 16 0 0 1 8 27z" fill="#C9D2DE" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/></g><path class="d1" d="M48 60v8" stroke="#3F5FD8" stroke-width="3" stroke-linecap="round"/><path class="d2" d="M64 60v8" stroke="#3F5FD8" stroke-width="3" stroke-linecap="round"/><path class="d3" d="M80 60v8" stroke="#3F5FD8" stroke-width="3" stroke-linecap="round"/></g>
+     <g class="g-wave"><path class="w1" d="M-20 64q10-12 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#3F5FD8" stroke-width="4" stroke-linecap="round"/><path class="w2" d="M-30 78q10-12 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#1E9E7A" stroke-width="4" stroke-linecap="round"/></g>
+    </svg>
+    <div class="mtx" aria-live="polite"><div class="mn" id="mn"></div><div class="mst" id="mst"></div><p class="mhint" id="mhint"></p></div>
+    <div class="mstep"><button class="pill" type="button" id="mpv" aria-label="Bulan sebelumnya / Previous month">‹</button><button class="pill" type="button" id="mnx" aria-label="Bulan berikutnya / Next month">›</button></div>
+   </div>
+   <div class="cal" role="img" aria-label="Kalender kunjungan: darat terbaik April sampai September, hindari Oktober sampai Desember. Laut ke Nias hindari November sampai Maret.">
+    <div class="row"><span></span><span class="m">J</span><span class="m">F</span><span class="m">M</span><span class="m">A</span><span class="m">M</span><span class="m">J</span><span class="m">J</span><span class="m">A</span><span class="m">S</span><span class="m">O</span><span class="m">N</span><span class="m">D</span></div>
+    <div class="row"><span><span data-l="id">Darat / Medan</span><span data-l="en">Land / Medan</span></span><i class="c ok" style="--k:0"></i><i class="c ok" style="--k:1"></i><i class="c ok" style="--k:2"></i><i class="c good" style="--k:3"></i><i class="c good" style="--k:4"></i><i class="c good" style="--k:5"></i><i class="c good" style="--k:6"></i><i class="c good" style="--k:7"></i><i class="c good" style="--k:8"></i><i class="c bad" style="--k:9"></i><i class="c bad now" style="--k:10"></i><i class="c bad" style="--k:11"></i></div>
+    <div class="row"><span><span data-l="id">Laut Sibolga–Nias</span><span data-l="en">Sea Sibolga–Nias</span></span><i class="c bad" style="--k:1"></i><i class="c bad" style="--k:2"></i><i class="c bad" style="--k:3"></i><i class="c good" style="--k:4"></i><i class="c good" style="--k:5"></i><i class="c good" style="--k:6"></i><i class="c good" style="--k:7"></i><i class="c good" style="--k:8"></i><i class="c good" style="--k:9"></i><i class="c ok" style="--k:10"></i><i class="c bad now" style="--k:11"></i><i class="c bad" style="--k:12"></i></div>
+   </div>
+   <div class="legend mono"><span><i style="background:var(--c-medan)"></i><span data-l="id">Baik</span><span data-l="en">Good</span></span><span><i style="background:#E6C766"></i><span data-l="id">Cukup</span><span data-l="en">Fair</span></span><span><i style="background:var(--ink2)"></i><span data-l="id">Hindari</span><span data-l="en">Avoid</span></span><span>▢ <span data-l="id">bulan ini</span><span data-l="en">this month</span></span></div>
+   <p style="max-width:52ch;margin-top:16px"><span data-l="id">Hujan puncak Oktober sampai Desember, angin barat November sampai Maret menaikkan gelombang di pesisir barat. Cek prakiraan BMKG sebelum berangkat.</span><span data-l="en">Peak rain runs October to December, and November–March west winds raise waves on the west coast. Check the BMKG forecast before you go.</span></p>
+  </div>
+ </section>
+
+ <section class="sec" aria-labelledby="my-h">
+  <div class="wrap myth">
+   <div>
+    <h2 id="my-h"><span data-l="id">Mitos atau <em>fakta</em></span><span data-l="en">Myth or <em>fact</em></span></h2>
+    <p style="max-width:34ch"><span data-l="id">Ketuk kartu untuk membaliknya.</span><span data-l="en">Tap the card to flip it.</span></p>
+   </div>
+   <div class="card" id="mythcard">
+    <button type="button" aria-pressed="false" aria-label="Balik kartu / Flip card">
+     <div class="face a"><span class="mono"><span data-l="id">Mitos</span><span data-l="en">Myth</span></span>
+      <h3 style="margin-top:12px"><span data-l="id">"Semua orang Medan itu Batak."</span><span data-l="en">"Everyone in Medan is Batak."</span></h3>
+      <p class="hand" style="margin-top:24px"><span data-l="id">benarkah? ketuk →</span><span data-l="en">is it? tap →</span></p></div>
+     <div class="face b"><span class="mono"><span data-l="id">Fakta · Sensus BPS 2010</span><span data-l="en">Fact · BPS Census 2010</span></span>
+      <h3 style="margin-top:12px"><span data-l="id">Jawa terbesar di Medan.</span><span data-l="en">Javanese are Medan's largest group.</span></h3>
+      <div class="bars"><div><span>Jawa</span><i style="width:35%"></i><span>35,03%</span></div><div><span>Batak</span><i style="width:33.4%"></i><span>33,39%</span></div><div><span>Melayu</span><i style="width:6.6%"></i><span>6,59%</span></div></div></div>
+    </button>
+   </div>
+  </div>
+ </section>
+ <section class="sec mates" aria-labelledby="mt-h">
+  <div class="wrap">
+   <span class="mono"><span data-l="id">Buku saku dari tim Bit2Bit</span><span data-l="en">More pocket guides from team Bit2Bit</span></span>
+   <h2 id="mt-h"><span data-l="id">Masih ingin <em>singgah</em> lagi?</span><span data-l="en">Want to <em>stop by</em> somewhere else?</span></h2>
+   <p style="max-width:56ch"><span data-l="id">Singgah Lah mengikuti satu jalur dari Medan ke Nias. Dua situs teman satu projek ini membuka sisi lain: kuliner, budaya, dan tradisi di seluruh Sumatera Utara, lalu perjalanan ke Aceh.</span><span data-l="en">Singgah Lah follows one route from Medan to Nias. Two sibling sites from the same project open other sides: food, culture and traditions across North Sumatra, then onward to Aceh.</span></p>
+   <ul class="mt-list">
+    <li><a class="mt ns" href="https://northsumatra-discovery.site.je/" target="_blank" rel="noopener"><span class="mono">Bit2Bit · Sumatera Utara</span><b>North Sumatra Discovery</b><span><span data-l="id">Jelajahi kuliner, budaya, dan tradisi Sumatera Utara.</span><span data-l="en">Explore North Sumatra's food, culture and traditions.</span></span><i><span data-l="id">Buka situs</span><span data-l="en">Open site</span> ↗</i></a></li>
+    <li><a class="mt ac" href="https://aceh-discovery.site.je/" target="_blank" rel="noopener"><span class="mono">Bit2Bit · Aceh</span><b>Aceh Discovery</b><span><span data-l="id">Portal eksplorasi kuliner, warisan budaya, dan destinasi Aceh.</span><span data-l="en">A portal for Aceh's food, cultural heritage and destinations.</span></span><i><span data-l="id">Buka situs</span><span data-l="en">Open site</span> ↗</i></a></li>
+   </ul>
+   <p class="mono" style="margin-top:14px;opacity:.75"><span data-l="id">Situs lain, dibuka di tab baru. Isinya dikelola timnya sendiri.</span><span data-l="en">External sites, open in a new tab. Content is run by their own team.</span></p>
+  </div>
+ </section>
+</main>
+<footer class="foot"><div class="wrap"><span data-l="id">Proyek tugas RPL 2. Harga dan jam buka cepat berubah.</span><span data-l="en">RPL 2 course project. Prices and opening hours change often.</span></div></footer>
+
+<script src="js/api.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/ui.js"></script>
+<script>
+(function(){
+  var reduce=window.SL&&SL.reduce;
+  /* huruf judul: gelombang pelan, tiap huruf bisa disentuh / title letters: slow wave, each reacts to touch */
+  var i=0;[].forEach.call(document.querySelectorAll('#t .w'),function(w){
+    var t=w.textContent;w.setAttribute('aria-hidden','true');w.textContent='';
+    t.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i++);s.textContent=c;w.appendChild(s)});
+  });
+  if(reduce)[].forEach.call(document.querySelectorAll('.ch'),function(c){c.style.animation='none'});
+  /* ikon kendaraan tiap etape / each stage's vehicle icon */
+  [].forEach.call(document.querySelectorAll('.stop'),function(s){var v=s.querySelector('.vh');if(v&&window.SL)v.innerHTML=SL.VEH[s.dataset.veh]});
+  var mc=document.getElementById('mythcard'),mb=mc&&mc.querySelector('button');
+  if(mb)mb.addEventListener('click',function(){mc.classList.toggle('flip');mb.setAttribute('aria-pressed',mc.classList.contains('flip'))});
+
+  /* ===== Jalan panjang: satu pengendali (posisi gulir -> kendaraan, cap, sapaan) =====
+     Jalan digambar dari posisi landmark di layar, jadi tetap pas di semua lebar.
+     Satu loop rAF hanya berjalan sementara kendaraan masih mengejar posisi gulir. */
+  var J=document.getElementById('stage');if(!J||!window.SL)return;
+  var NS='http://www.w3.org/2000/svg',svg=document.getElementById('roadsvg'),rig=document.getElementById('rig'),
+      rg=rig.querySelector('.rig-g'),hero=J.querySelector('.hero'),stops=[].slice.call(J.querySelectorAll('.stop')),
+      wpM=document.getElementById('wpMedan'),wpS=document.getElementById('wpSibolga'),mq=matchMedia('(max-width:860px)'),
+      RIDE=['betor','bus','jip','jip','jip'],pfs=[],pads=[],seen=[false,false,false,false,false],
+      G=null,jt=0,cur=0,tgt=0,vel=0,raf=0,dir=1,lastY=scrollY,ride='',fx=1,trail=0,sched=0;
+  for(var q=0;q<6;q++){var pf=document.createElement('i');pf.className='pf';var sz=6+q*2.4;pf.style.width=pf.style.height=sz+'px';pf.style.margin=(-sz/2)+'px 0 0 '+(-sz/2)+'px';J.appendChild(pf);pfs.push(pf)}
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+  function pos(e){var x=0,y=0;while(e&&e!==J){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x:x,y:y}}
+  function P(p){return p.x.toFixed(1)+' '+p.y.toFixed(1)}
+  function bz(c,t){var u=1-t,a=u*u*u,b=3*u*u*t,d=3*u*t*t,e=t*t*t;return{x:a*c[0].x+b*c[1].x+d*c[2].x+e*c[3].x,y:a*c[0].y+b*c[1].y+d*c[2].y+e*c[3].y}}
+  function split(c,t){var L=function(a,b){return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}},
+    p01=L(c[0],c[1]),p12=L(c[1],c[2]),p23=L(c[2],c[3]),p012=L(p01,p12),p123=L(p12,p23),p=L(p012,p123);
+    return[[c[0],p01,p012,p],[p,p123,p23,c[3]]]}
+
+  function build(){
+    var W=J.offsetWidth,H=J.offsetHeight,mob=mq.matches;
+    jt=J.getBoundingClientRect().top+scrollY;
+    var A=stops.map(function(s){var m=s.querySelector('.mkb'),z=m.offsetWidth,p=pos(m);return{x:p.x+z/2,y:p.y+z*.92,z:z}});
+    var a0=mob?{x:A[0].x,y:pos(hero).y+hero.offsetHeight-6}:{x:A[0].x-56,y:-30};
+    var pts=[a0].concat(A),xs=[],ys=[],ls=[],legL=[],anchL=[],d='',acc=0,N=44,k=mob?.36:.42,sea=null,shore=null,seaL=0,c2=null;
+    function add(c,skip){for(var i=skip?1:0;i<=N;i++){var p=bz(c,i/N),n=xs.length;if(n)acc+=Math.hypot(p.x-xs[n-1],p.y-ys[n-1]);xs.push(p.x);ys.push(p.y);ls.push(acc)}}
+    for(var i=0;i<5;i++){
+      var P0=pts[i],P3=pts[i+1],dy=P3.y-P0.y,s=mob?(i%2?-1:1)*16:0,
+          c=[P0,{x:P0.x+s,y:P0.y+dy*k},{x:P3.x-s,y:P3.y-dy*k},P3];
+      legL[i]=acc;if(i===2)c2=c;
+      if(i===4){var sp=split(c,.6);add(sp[0],true);d+=' C'+P(sp[0][1])+','+P(sp[0][2])+','+P(sp[0][3]);seaL=acc;sea=sp[1];shore=sp[0][3];add(sp[1],true)}
+      else{if(i===0)d+='M'+P(c[0]);d+=' C'+P(c[1])+','+P(c[2])+','+P(c[3]);add(c,i>0)}
+      anchL[i]=acc;
+    }
+    G={xs:xs,ys:ys,ls:ls,legL:legL,anchL:anchL,pts:pts,seaL:seaL,total:acc};
+    /* laut: dua garis bergelombang menyusuri potongan terakhir */
+    var s1='',s2='',M=72;
+    for(var j=0;j<=M;j++){var t=j/M,p=bz(sea,t),pa=bz(sea,Math.max(0,t-.012)),pb=bz(sea,Math.min(1,t+.012)),tx=pb.x-pa.x,ty=pb.y-pa.y,nl=Math.hypot(tx,ty)||1,nx=-ty/nl,ny=tx/nl,
+      env=Math.min(1,j/6,(M-j)/6),o1=env*5*Math.sin(j*.55),o2=env*5*Math.sin(j*.55+2.4)+(mob?7:10)*env;
+      s1+=(j?' L':'M')+(p.x+nx*o1).toFixed(1)+' '+(p.y+ny*o1).toFixed(1);s2+=(j?' L':'M')+(p.x+nx*o2).toFixed(1)+' '+(p.y+ny*o2).toFixed(1)}
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    svg.appendChild(el('path',{d:d,'class':'rd-sh',transform:'translate(5 6)'}));
+    svg.appendChild(el('path',{d:d,'class':'rd-band'}));
+    svg.appendChild(el('path',{d:d,'class':'rd-mid'}));
+    svg.appendChild(el('path',{d:s1,'class':'rd-sea'}));svg.appendChild(el('path',{d:s2,'class':'rd-sea b'}));
+    pads=A.map(function(a,i){var g=el('g',{'class':'rd-g'+(seen[i]?' seen':''),style:'--c:var(--c-'+stops[i].dataset.s+')'}),r=a.z*.5;
+      g.appendChild(el('circle',{'class':'rd-pad',cx:a.x.toFixed(1),cy:a.y.toFixed(1),r:r}));
+      g.appendChild(el('circle',{'class':'rd-ring',cx:a.x.toFixed(1),cy:a.y.toFixed(1),r:r-8}));svg.appendChild(g);return g});
+    var wm=bz(c2,.5);wpM.style.left=wm.x+'px';wpM.style.top=wm.y+'px';wpS.style.left=shore.x+'px';wpS.style.top=shore.y+'px';
+  }
+  function lenAt(y){var A=G.pts;if(y<=A[0].y)return 0;for(var i=0;i<5;i++)if(y<=A[i+1].y){var u=(y-A[i].y)/(A[i+1].y-A[i].y);return G.legL[i]+u*(G.anchL[i]-G.legL[i])}return G.total}
+  function at(L){var lo=0,hi=G.ls.length-1;while(hi-lo>1){var m=(lo+hi)>>1;if(G.ls[m]<=L)lo=m;else hi=m}
+    var a=G.ls[lo],b=G.ls[hi],t=b>a?(L-a)/(b-a):0;return{x:G.xs[lo]+(G.xs[hi]-G.xs[lo])*t,y:G.ys[lo]+(G.ys[hi]-G.ys[lo])*t,dx:G.xs[hi]-G.xs[lo]}}
+  function legAt(L){for(var i=0;i<4;i++)if(L<=G.anchL[i])return i;return 4}
+  function measure(){tgt=lenAt(scrollY+innerHeight*.55-jt)}
+  function apply(){
+    if(!G)return;
+    var p=at(cur);rig.style.translate=p.x.toFixed(1)+'px '+p.y.toFixed(1)+'px';
+    var r=cur>=G.seaL-1?'kapal':RIDE[legAt(cur)];
+    if(r!==ride){ride=r;rg.innerHTML=SL.VEH[r];if(!reduce){rig.classList.remove('sw');void rig.offsetWidth;rig.classList.add('sw')}}
+    var f=(p.dx>=0?1:-1)*dir;if(f!==fx){fx=f;rig.style.setProperty('--fx',f)}
+    for(var i=0;i<5;i++){var on=reduce||cur>=G.anchL[i]-6;if(on!==seen[i]){seen[i]=on;stops[i].classList.toggle('seen',on);if(pads[i])pads[i].classList.toggle('seen',on);
+      if(on&&!reduce&&dir>0){var s=stops[i];s.classList.remove('arr');void s.offsetWidth;s.classList.add('arr');setTimeout(function(s){return function(){s.classList.remove('arr')}}(s),760)}}}
+    trail+=((reduce?0:Math.min(1,Math.abs(vel)/26))-trail)*.18;
+    for(var q=0;q<pfs.length;q++){var Lq=Math.max(0,Math.min(G.total,cur-dir*(10+q*13))),pq=at(Lq),e=pfs[q];
+      e.style.translate=pq.x.toFixed(1)+'px '+pq.y.toFixed(1)+'px';e.style.opacity=(trail*(.85-q*.12)).toFixed(2)}
+  }
+  function tick(){raf=0;var d=tgt-cur;vel=d*.16;cur+=vel;if(Math.abs(d)<.4){cur=tgt;vel=0}apply();if(cur!==tgt||trail>.02)raf=requestAnimationFrame(tick)}
+  function relayout(){sched=0;build();if(reduce){cur=tgt=G.anchL[0]}else{measure();cur=tgt}apply();rig.classList.add('on')}
+  function plan(){if(!sched)sched=requestAnimationFrame(relayout)}
+  if(!reduce)addEventListener('scroll',function(){var y=scrollY;if(Math.abs(y-lastY)>1)dir=y>lastY?1:-1;lastY=y;if(!G)return;measure();if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+  if('ResizeObserver' in window)new ResizeObserver(plan).observe(J);else addEventListener('resize',plan);
+  addEventListener('load',plan);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(plan);
+  relayout();
+})();
+
+</script>
+
+
+
+<script>
+(function(){
+  var cal=document.querySelector('#musim .cal');if(!cal)return;
+  var rows=[].slice.call(cal.querySelectorAll('.row')),hd=[].slice.call(rows[0].querySelectorAll('.m')),data=rows.slice(1).map(function(r){return [].slice.call(r.querySelectorAll('.c'))});
+  var MN=[['Januari','January'],['Februari','February'],['Maret','March'],['April','April'],['Mei','May'],['Juni','June'],['Juli','July'],['Agustus','August'],['September','September'],['Oktober','October'],['November','November'],['Desember','December']];
+  var W={good:['Baik','Good'],ok:['Cukup','Fair'],bad:['Hindari','Avoid']},LB=[['Darat','Land'],['Laut Nias','Sea to Nias']];
+  function T(a,b){return '<span data-l="id">'+a+'</span><span data-l="en">'+b+'</span>'}
+  function st(r,m){var c=data[r][m];return !c?'ok':c.classList.contains('bad')?'bad':c.classList.contains('good')?'good':'ok'}
+  var at=-1,box=document.getElementById('mrd');
+  function sel(m){
+    m=(m+12)%12;if(m===at)return;at=m;
+    data.forEach(function(r){r.forEach(function(c,i){c.classList.toggle('sel',i===m)})});hd.forEach(function(x,i){x.classList.toggle('sel',i===m)});
+    var l=st(0,m),s=st(1,m),sc=l==='bad'?'rain':s==='bad'?'wave':'sun',hint;
+    if(l==='bad'&&s==='bad')hint=['Hujan puncak dan gelombang tinggi. Tunda, atau beri banyak waktu cadangan.','Peak rain and high waves. Postpone, or leave plenty of spare time.'];
+    else if(l==='bad')hint=['Hujan puncak di darat. Bawa jas hujan dan waktu cadangan.','Peak rain on land. Bring a raincoat and spare time.'];
+    else if(s==='bad')hint=['Darat nyaman, tapi gelombang pesisir barat tinggi. Tunda kapal ke Nias.','Land is comfortable, but west-coast waves run high. Postpone the boat to Nias.'];
+    else if(l==='good'&&s==='good')hint=['Waktu terbaik: jalur darat lancar dan laut ke Nias tenang.','Best window: roads run smoothly and the sea to Nias is calm.'];
+    else hint=['Cukup baik. Cek prakiraan BMKG sebelum berangkat.','Fair. Check the BMKG forecast before you go.'];
+    box.dataset.sc=sc;var mn=document.getElementById('mn');mn.innerHTML=T(MN[m][0],MN[m][1]);mn.classList.remove('pop');void mn.offsetWidth;mn.classList.add('pop');
+    document.getElementById('mst').innerHTML=[l,s].map(function(k,i){return '<span>'+T(LB[i][0],LB[i][1])+'<b class="'+k+'">'+T(W[k][0],W[k][1])+'</b></span>'}).join('');
+    document.getElementById('mhint').innerHTML=T(hint[0],hint[1]);
+  }
+  data.forEach(function(r){r.forEach(function(c,i){c.addEventListener('mouseenter',function(){sel(i)});c.addEventListener('click',function(){sel(i)})})});
+  hd.forEach(function(x,i){x.addEventListener('click',function(){sel(i)})});
+  document.getElementById('mpv').addEventListener('click',function(){sel(at-1)});document.getElementById('mnx').addEventListener('click',function(){sel(at+1)});
+  var now=new Date().getMonth(),rm=window.SL&&SL.reduce;
+  if(rm||!('IntersectionObserver' in window)){sel(now);return}
+  sel(0);var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var k=0,t=setInterval(function(){if(k>=now){clearInterval(t);return}sel(++k)},110)},{threshold:.5});io.observe(cal);
+})();
+</script>
+
+
+</body>
+</html>

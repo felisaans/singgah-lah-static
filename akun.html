@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id" data-lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Singgah Lah · Akunku</title>
+<meta name="description" content="Akun Singgah Lah.">
+<script>window.SL_BOOT = {"user":null,"mine":null,"photos":true,"routes":{"home":"index.html","akun":"akun.html","admin":"admin.html","kredit":"kredit.html","galat403":"galat.html?kode=403","etape":{"medan":"medan.html","lawang":"lawang.html","karo":"karo.html","toba":"toba.html","nias":"nias.html"}}};</script>
+<link rel="stylesheet" href="css/shared.css">
+
+</head>
+<body  data-page="akun" >
+<a class="skip" href="#main">Lompat ke isi / Skip to content</a>
+<header class="bar"><div class="wrap">
+ <a class="brand" href="index.html" aria-label="Singgah Lah"><i>SL</i><span>Singgah Lah</span></a>
+ <nav aria-label="Utama">
+  <a class="pill hide-s" href="index.html"><span data-l="id">Beranda</span><span data-l="en">Home</span></a>
+  <button class="pill" type="button" data-setlang="id" aria-pressed="true">ID</button>
+  <button class="pill" type="button" data-setlang="en" aria-pressed="false">EN</button>
+ </nav></div></header>
+<main id="main">
+<div class="wrap auth">
+ <h1><span data-l="id">Akunku</span><span data-l="en">My account</span></h1>
+ <div class="ac-grid">
+  <div class="auth-card"><p><b id="acName"></b><br><span class="conf" id="acEmail"></span></p>
+   <h2 style="font-size:28px;margin:18px 0 8px"><span data-l="id">Cap paspor</span><span data-l="en">Passport stamps</span></h2>
+   <ul class="ac-stamps" id="acStamps"></ul>
+   <button class="pill" type="button" id="logoutBtn"><span data-l="id">Keluar</span><span data-l="en">Sign out</span></button></div>
+  <div class="auth-card">
+   <h2 style="font-size:28px;margin:0 0 4px"><span data-l="id">Ubah nama</span><span data-l="en">Change name</span></h2>
+   <form id="nameForm" novalidate><label class="f" for="nm"><span data-l="id">Nama</span><span data-l="en">Name</span></label><input id="nm" name="name" type="text" maxlength="50" autocomplete="nickname">
+    <div class="fe" data-fe="name" role="alert"></div><div class="rv-row"><button class="btn" type="submit"><span data-l="id">Simpan</span><span data-l="en">Save</span></button></div><div class="rv-status" id="nameStatus" role="status" aria-live="polite"></div></form>
+   <h2 style="font-size:28px;margin:26px 0 4px"><span data-l="id">Ganti kata sandi</span><span data-l="en">Change password</span></h2>
+   <form id="pwForm" novalidate><label class="f" for="po"><span data-l="id">Kata sandi lama</span><span data-l="en">Current password</span></label><input id="po" name="old" type="password" autocomplete="current-password">
+    <div class="fe" data-fe="old" role="alert"></div>
+    <label class="f" for="pn"><span data-l="id">Kata sandi baru (min. 8)</span><span data-l="en">New password (min. 8)</span></label><input id="pn" name="password" type="password" autocomplete="new-password">
+    <div class="fe" data-fe="password" role="alert"></div><div class="rv-row"><button class="btn" type="submit"><span data-l="id">Ganti</span><span data-l="en">Change</span></button></div><div class="rv-status" id="pwStatus" role="status" aria-live="polite"></div></form>
+  </div>
+ </div>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><span data-l="id">Proyek tugas RPL 2. Harga dan jam buka cepat berubah.</span><span data-l="en">RPL 2 course project. Prices and opening hours change often.</span></div></footer>
+
+<script src="js/api.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/ui.js"></script>
+
+</body>
+</html>

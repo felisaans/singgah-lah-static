@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="id" data-lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Singgah Lah · Nias</title>
+<meta name="description" content="Etape Nias sebagai katalog ekspedisi: gosok lempeng batu, lompat batu, dan jalan laut dari Sibolga.">
+<script>window.SL_BOOT = {"user":null,"mine":null,"photos":true,"routes":{"home":"index.html","akun":"akun.html","admin":"admin.html","kredit":"kredit.html","galat403":"galat.html?kode=403","etape":{"medan":"medan.html","lawang":"lawang.html","karo":"karo.html","toba":"toba.html","nias":"nias.html"}}};</script>
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&display=swap">
+<style>
+:root{--paper:#E4DFD0;--paper2:#D5CFBC;--ink:#23211C;--ink2:#9A6A0C;--text:#23211C;--muted:#5C574B;--stone:#BDB7A6;--f-big:'Big Shoulders Display','Impact','Arial Narrow',sans-serif}
+body{background:var(--paper)}
+a{color:var(--ink2)}
+h1,h2,h3{font-family:var(--f-big);font-stretch:100%;text-transform:uppercase;font-weight:900;letter-spacing:0}
+.top{padding-block:clamp(30px,6vw,80px) 30px}
+.cat{font:500 12.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+.top h1{font-size:clamp(150px,34vw,520px);line-height:.74;color:var(--ink);margin:10px 0 0 -.04em;letter-spacing:-.02em;animation:slow 2.2s var(--ease) both}
+@keyframes slow{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.hi{font:900 clamp(34px,5.5vw,76px)/1 var(--f-big);text-transform:uppercase;color:var(--ink2);margin-top:14px}
+.top p{max-width:56ch;margin:14px 0 0}
+.facts{display:flex;gap:clamp(18px,5vw,64px);flex-wrap:wrap;margin-top:26px;border-top:4px solid var(--ink);padding-top:16px}
+.facts div b{font:900 clamp(40px,6vw,80px)/1 var(--f-big);display:block}
+.facts div span{font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.warn{margin-top:22px;max-width:64ch;border:3px solid var(--ink);padding:12px 16px;background:var(--paper2);font-size:15px}
+.warn b{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);display:block;margin-bottom:2px}
+.blk{padding-block:clamp(50px,8vw,110px);border-top:4px solid var(--ink)}
+.blk h2{font-size:clamp(54px,9vw,140px);line-height:.85;margin-bottom:20px}
+/* sea route */
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:3px solid var(--ink);margin-top:20px}
+.act{padding:20px;border-right:3px solid var(--ink)}
+.act:last-child{border-right:0}
+.act h3{font-size:clamp(34px,4.6vw,60px);line-height:.9;margin:6px 0 10px}
+.act p{margin:0 0 8px;font-size:15.5px}
+.prof{width:100%;max-width:1000px;margin:26px 0 0;display:block}
+.prof .l{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 4.5s var(--ease) .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.prof .sea{fill:rgba(35,33,28,.12)}
+.prof text{font:500 12px var(--f-mono);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:26px}
+.modes article{border:3px solid var(--ink);padding:16px;background:var(--paper2)}
+.modes h3{font-size:34px;margin-bottom:6px}
+.modes p{margin:0 0 6px;font-size:15px}
+/* gosokan */
+.entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:center;padding-block:28px;border-bottom:2px dashed rgba(35,33,28,.35)}
+.entry:nth-child(even) .plate{order:2}
+.plate{position:relative;border:6px solid var(--ink);aspect-ratio:3/2;background:var(--stone);background-image:radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.25) 1px,transparent 1.5px);background-size:7px 7px,11px 11px;background-position:0 0,3px 4px;overflow:hidden;box-shadow:0 6px 0 rgba(35,33,28,.4)}
+.plate canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.plate .st{position:absolute;right:8px;bottom:6px;font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--paper);border:2px solid var(--ink);padding:3px 8px;z-index:2}
+.plate.done .st{background:var(--ink);color:var(--paper)}
+.plate .tip{position:absolute;left:10px;top:8px;font:700 1.25rem var(--f-hand);color:var(--paper);mix-blend-mode:normal;background:var(--ink);padding:2px 10px;z-index:2;transform:rotate(-2deg);transition:opacity .6s}
+.plate.touched .tip{opacity:0}
+.entry h3{font-size:clamp(44px,6vw,88px);line-height:.88;margin:0 0 10px}
+.entry p{margin:0 0 10px;max-width:52ch}
+.entry .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.rub{font:500 12.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;margin:6px 0 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+/* jump */
+.jump{border:4px solid var(--ink);background:var(--paper2);padding:clamp(14px,3vw,28px);max-width:900px}
+.jump svg{width:100%;display:block;max-height:300px}
+.jump .gd{stroke:var(--ink);stroke-width:4}
+.jump .bk{fill:var(--stone);stroke:var(--ink);stroke-width:3}
+.jump .fg{fill:var(--ink)}
+.ctl{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.meter{flex:1 1 220px;height:26px;border:3px solid var(--ink);background:var(--paper);position:relative;min-width:160px}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ink2)}
+.meter u{position:absolute;top:-6px;bottom:-6px;left:62%;border-left:4px solid var(--ink);text-decoration:none}
+.meter span{position:absolute;left:calc(62% + 8px);top:2px;font:500 10.5px var(--f-mono);letter-spacing:.05em}
+.res{min-height:3.4em;margin:12px 0 0;font-size:16px;max-width:60ch}
+.jump .btn{touch-action:none;user-select:none}
+/* food */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0;border:3px solid var(--ink)}
+.menu article{padding:18px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);margin:0 -3px -3px 0;background:var(--paper)}
+.menu h3{font-size:36px;line-height:.9;margin-bottom:6px}
+.menu p{margin:0 0 8px;font-size:15px}
+.menu .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.menu .pill[aria-pressed="true"]{background:var(--ink2);border-color:var(--ink2);color:#fff}
+.tag.alk{color:#9a2a1e}
+/* colour + language */
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border:3px solid var(--ink)}
+.sw div{padding:18px;min-height:190px;border-right:3px solid var(--ink)}
+.sw div:last-child{border-right:0}
+.sw b{font:900 40px/1 var(--f-big);text-transform:uppercase;display:block;margin-bottom:6px}
+.sw .m{height:14px;margin-bottom:12px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:3px solid var(--ink)}
+.vocab div{padding:12px 14px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);margin:0 -3px -3px 0}
+.vocab b{font:900 26px/1 var(--f-big);text-transform:uppercase;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.cards article{border:3px solid var(--ink);padding:16px;background:var(--paper2)}
+.cards h3{font-size:34px;margin:8px 0}
+.cards p{margin:0;font-size:15.5px}
+.mm{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;max-width:600px;margin:10px 0 4px;font:500 11px var(--f-mono);text-align:center}
+.mm i{display:block;height:26px;background:rgba(35,33,28,.18)}
+.mm .g{background:#2f7d52}.mm .b{background:#a8261c}
+.fin{border:4px solid var(--ink);padding:clamp(18px,4vw,40px);background:var(--paper2)}
+.fin h2{margin-bottom:12px}
+@media (max-width:860px){
+ .acts{grid-template-columns:minmax(0,1fr)}.act{border-right:0;border-bottom:3px solid var(--ink)}.act:last-child{border-bottom:0}
+ .entry{grid-template-columns:minmax(0,1fr)}.entry:nth-child(even) .plate{order:0}
+ .sw div{border-right:0;border-bottom:3px solid var(--ink)}.sw div:last-child{border-bottom:0}
+}
+
+/* ===== v3: tagline Nias selalu terlihat, di atas judul raksasa ===== */
+.top{padding-top:clamp(34px,6vw,84px)}
+.cat{position:relative;z-index:3;display:block;margin-bottom:clamp(30px,5vw,72px)}
+.cat-n{display:block;font:500 12.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.top .mot{display:flex;align-items:flex-start;gap:clamp(14px,3vw,44px);flex-wrap:wrap;margin:10px 0 0;max-width:none}
+.mot span{display:grid;gap:4px}
+.mot b{white-space:nowrap;font:900 clamp(38px,6.4vw,96px)/.9 var(--f-big);text-transform:uppercase;color:var(--ink);letter-spacing:.01em}
+.mot span:last-child b{color:var(--ink2)}
+.mot small{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mot i{width:clamp(14px,2vw,22px);height:clamp(14px,2vw,22px);background:var(--ink);rotate:45deg;margin-top:clamp(14px,2.4vw,38px)}
+.top h1{position:relative;z-index:1;margin-top:0;padding-top:.06em}
+.top .hi{position:relative;z-index:2}
+@media (max-width:560px){.mot i{display:none}}
+
+/* gosokan foto: lapisan batu di atas foto, digosok hingga foto terlihat */
+.plate .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.plate canvas{z-index:1;transition:opacity .9s}
+.plate.done canvas{opacity:0;pointer-events:none}
+
+/* bekal: slot foto 1:1 di atas tiap kartu. Ganti <div class="ph empty">...</div> dengan <div class="ph"><img src="img/nama.jpg" alt="..."></div> */
+.menu .ph{aspect-ratio:1/1;width:100%;border:2px solid var(--ink);overflow:hidden;margin-bottom:14px;background:var(--paper2)}
+.menu .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.menu .ph.empty{display:flex;align-items:center;justify-content:center;text-align:center;border-style:dashed;background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(0,0,0,.05) 9px 10px);font:500 11px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* ===== bagian bawah: lempeng batu megalit ===== */
+body[data-etape="nias"] .rvw{background:linear-gradient(var(--paper2),var(--paper));border-top:4px solid var(--ink)}
+body[data-etape="nias"] .rvw h2{font-family:var(--f-big);font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+body[data-etape="nias"] .rv-avg{font:900 clamp(56px,7.4vw,92px)/1 var(--f-big);color:var(--ink2)}
+body[data-etape="nias"] .rv-item,body[data-etape="nias"] .rv-card{background:var(--stone);border:3px solid var(--ink);border-radius:0;box-shadow:inset 0 0 0 5px rgba(255,255,255,.2),5px 5px 0 var(--ink)}
+body[data-etape="nias"] .rv-item::before,body[data-etape="nias"] .rv-card::before{content:"";display:block;height:12px;background:linear-gradient(135deg,var(--ink) 25%,transparent 25%) -6px 0/12px 12px,linear-gradient(225deg,var(--ink) 25%,transparent 25%) -6px 0/12px 12px;margin-bottom:12px}
+body[data-etape="nias"] .rv-name,body[data-etape="nias"] .rv-card h3{font-family:var(--f-big);font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+body[data-etape="nias"] .rv-tag{background:var(--ink);color:var(--paper);border-radius:0}
+body[data-etape="nias"] .fin{background:var(--stone);border-width:4px;box-shadow:inset 0 0 0 6px rgba(255,255,255,.2),6px 6px 0 var(--ink)}
+body[data-etape="nias"] .fin .btn{background:var(--ink);color:var(--paper);border:0;border-radius:0;font-family:var(--f-big);font-weight:800;text-transform:uppercase;letter-spacing:.04em;clip-path:polygon(0 0,calc(100% - 14px) 0,calc(100% - 14px) 14px,100% 14px,100% 100%,0 100%)}
+body[data-etape="nias"] .fin .btn:hover{background:var(--ink2)}
+</style>
+
+
+</head>
+<body  data-etape="nias" >
+<a class="skip" href="#katalog">Lompat ke katalog / Skip to catalogue</a>
+<header class="bar"><div class="wrap">
+ <a class="brand" href="index.html"><i>SL</i><span>Singgah Lah</span></a>
+ <nav aria-label="Utama">
+  <a class="pill" href="index.html"><span data-l="id">Beranda</span><span data-l="en">Home</span></a>
+  <button class="pill" type="button" data-setlang="id" aria-pressed="true">ID</button>
+  <button class="pill" type="button" data-setlang="en" aria-pressed="false">EN</button>
+ </nav></div></header>
+<nav class="chap" id="chap" aria-label="Bab / Chapters"></nav>
+
+<main>
+ <div class="wrap">
+  <section class="top" aria-labelledby="h1">
+   <div class="cat"><span class="cat-n"><span data-l="id">Katalog ekspedisi · etape 5</span><span data-l="en">Expedition catalogue · stage 5</span></span>
+    <p class="mot"><span lang="nia"><b>Tanö Niha</b><small><span data-l="id">tanah Nias</span><span data-l="en">land of Nias</span></small></span><i aria-hidden="true"></i><span lang="nia"><b>Ono Niha</b><small><span data-l="id">orang Nias</span><span data-l="en">people of Nias</span></small></span></p></div>
+   <h1 id="h1">Nias</h1>
+   <div class="hi">Ya'ahowu!</div>
+   <p><span data-l="id">Gugusan 132 pulau di Samudra Hindia dengan bahasa, hukum adat, dan arsitektur sendiri. Di sini ritmenya melambat. Gosok lempeng batu untuk membaca katalognya.</span><span data-l="en">An archipelago of 132 islands in the Indian Ocean with its own language, customary law and architecture. The rhythm slows here. Rub the stone plates to read the catalogue.</span></p>
+   <div class="facts">
+    <div><b>132</b><span><span data-l="id">pulau</span><span data-l="en">islands</span></span></div>
+    <div><b>±128 km</b><span><span data-l="id">dari daratan Sumatera</span><span data-l="en">from mainland Sumatra</span></span></div>
+    <div><b>±2 m</b><span><span data-l="id">tinggi batu fahombo</span><span data-l="en">height of a fahombo stone</span></span></div>
+   </div>
+   <div class="warn"><b><span data-l="id">Cuaca laut hari ini</span><span data-l="en">Sea conditions now</span></b><span data-l="id">Angin barat November sampai Maret menaikkan gelombang di pesisir barat Sumatera. Peringatan BMKG akhir November 2026 menyebut hujan lebat dan angin kencang di koridor Sibolga. Cek jadwal kapal sebelum berangkat.</span><span data-l="en">West winds from November to March raise waves on Sumatra's west coast. BMKG's late-November 2026 warning mentions heavy rain and strong winds in the Sibolga corridor. Check boat schedules before you go.</span></div>
+  </section>
+ </div>
+
+ <section class="blk" aria-labelledby="r-h"><div class="wrap">
+  <h2 id="r-h"><span data-l="id">Tiga babak ke pulau</span><span data-l="en">Three acts to the island</span></h2>
+  <div class="acts">
+   <div class="act"><span class="mono" style="color:var(--ink2)"><span data-l="id">Babak jalan</span><span data-l="en">Act: road</span></span><h3><span data-l="id">Jalan</span><span data-l="en">Road</span></h3><p><span data-l="id">Dari Parapat atau Balige menuju Tarutung, di dataran tinggi sekitar Danau Toba.</span><span data-l="en">From Parapat or Balige toward Tarutung, in the highlands around Lake Toba.</span></p></div>
+   <div class="act"><span class="mono" style="color:var(--ink2)"><span data-l="id">Babak turun</span><span data-l="en">Act: descent</span></span><h3><span data-l="id">Turun</span><span data-l="en">Descent</span></h3><p><span data-l="id">Ruas Tarutung–Sibolga berkelok tajam menuruni tebing Bukit Barisan sampai pelabuhan di tepi pantai.</span><span data-l="en">The Tarutung–Sibolga road winds sharply down the Bukit Barisan slopes to a port on the coast.</span></p></div>
+   <div class="act"><span class="mono" style="color:var(--ink2)"><span data-l="id">Babak laut</span><span data-l="en">Act: sea</span></span><h3><span data-l="id">Laut</span><span data-l="en">Sea</span></h3><p><span data-l="id">Sibolga ke Gunungsitoli menyeberangi laut lepas menuju perbukitan sempit Nias.</span><span data-l="en">Sibolga to Gunungsitoli crosses open sea toward Nias's narrow hills.</span></p></div>
+  </div>
+  <svg class="prof" viewBox="0 0 1000 200" role="img" aria-label="Profil perjalanan: dari dataran tinggi turun ke laut, lalu ke pulau / Route profile from highlands down to the sea, then the island">
+   <rect class="sea" x="0" y="140" width="1000" height="60"/>
+   <path class="l" d="M10 40 L180 40 C260 40 280 60 330 80 L420 128 C470 150 500 140 560 140 L900 140 C930 140 950 120 975 112"/>
+   <text x="10" y="24"><tspan data-l="id">dataran tinggi toba</tspan><tspan data-l="en">toba highlands</tspan></text>
+   <text x="340" y="110">Tarutung</text><text x="470" y="170">Sibolga</text><text x="880" y="170">Gunungsitoli</text>
+  </svg>
+  <p class="conf"><span data-l="id">Skema, bukan skala. Tidak ada data jarak dan durasi untuk ruas darat Toba–Sibolga dalam riset Nias.</span><span data-l="en">Schematic, not to scale. The Nias research has no distance or duration data for the Toba–Sibolga road leg.</span></p>
+  <div class="modes">
+   <article><span class="mono"><span data-l="id">Kapal cepat</span><span data-l="en">Fast boat</span></span><h3>Wira Fast 9</h3><p><span data-l="id">Sibolga 09.00, Senin sampai Sabtu. Sekitar 3 sampai 3,5 jam. Tarif sekitar Rp300.000 sampai Rp310.000.</span><span data-l="en">Departs Sibolga 09:00, Monday to Saturday. About 3 to 3.5 hours. Fare around Rp300,000 to Rp310,000.</span></p><span class="conf">[Kuat]</span></article>
+   <article><span class="mono"><span data-l="id">Feri Ro-Ro</span><span data-l="en">Ro-Ro ferry</span></span><h3>ASDP</h3><p><span data-l="id">Lebih dari 10 jam, biasanya berangkat malam. Tarif resmi dewasa Rp93.100 (SK Gubernur 2025). Reservasi lewat aplikasi Ferizy.</span><span data-l="en">More than 10 hours, usually overnight. Official adult fare Rp93,100 (2025 governor's decree). Book through the Ferizy app.</span></p><span class="conf">[Kuat]</span></article>
+   <article><span class="mono"><span data-l="id">Pesawat</span><span data-l="en">Flight</span></span><h3>KNO → GNS</h3><p><span data-l="id">Kualanamu ke Binaka, Gunungsitoli, ATR Wings Air, 1 jam 5 menit, sampai 5 jadwal sehari. Tarif mulai sekitar Rp1,44 juta (Nov–Des 2026, agregator).</span><span data-l="en">Kualanamu to Binaka, Gunungsitoli, Wings Air ATR, 1 h 5 min, up to 5 a day. Fares from about Rp1.44 million (Nov–Dec 2026, aggregator).</span></p><span class="conf">[Kuat]</span></article>
+  </div>
+ </div></section>
+
+ <section class="blk" id="katalog" aria-labelledby="k-h"><div class="wrap">
+  <h2 id="k-h"><span data-l="id">Katalog gosokan</span><span data-l="en">Rubbing catalogue</span></h2>
+  <p style="max-width:58ch"><span data-l="id">Seret jari atau kursor di atas lempeng batu seperti menggosok kertas dengan arang. Foto muncul di bawah gosokan. Teks katalog di sebelahnya sudah terbaca tanpa menggosok.</span><span data-l="en">Drag a finger or cursor across a stone plate as if rubbing paper with charcoal. A photo appears under the rubbing. The catalogue text beside it is readable without rubbing.</span></p>
+  <div class="rub"><span id="rubCount" aria-live="polite">0/6 <span data-l="id">gosokan tersalin</span><span data-l="en">rubbings copied</span></span><button class="pill" type="button" id="rubAll"><span data-l="id">Tampilkan semua</span><span data-l="en">Reveal all</span></button></div>
+
+  <article class="entry"><div class="plate" data-t="FAHOMBO"><img class="pic" src="img/nias-fahombo.jpg" alt="Fahombo, seorang pemuda melompati susunan batu setinggi sekitar dua meter di depan penonton berbusana adat" style="object-position:center 25%" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas><span class="tip"><span data-l="id">gosok di sini</span><span data-l="en">rub here</span></span><span class="st"><span data-l="id">belum</span><span data-l="en">not yet</span></span></div>
+   <div><h3>Fahombo</h3><p><span data-l="id">Melompati susunan batu setinggi sekitar 2 meter, hanya di desa tertentu di Nias Selatan seperti Bawömataluo, Hilisimaetanö, dan Orahili Fau. Dulu latihan perang antarkampung, kini penanda kedewasaan pemuda dan atraksi budaya. Keberhasilan dirayakan orang tua dengan menyembelih ternak.</span><span data-l="en">Leaping over a stack of stones about 2 metres high, only in certain villages of South Nias such as Bawömataluo, Hilisimaetanö and Orahili Fau. Once war training between villages, now a coming-of-age rite for young men and a cultural attraction. A success is celebrated by parents slaughtering livestock.</span></p><span class="conf">[Kuat] · <span data-l="id">berisiko cedera, hanya di batu khusus desa</span><span data-l="en">risk of injury, only on a village's special stones</span></span></div></article>
+
+  <article class="entry"><div class="plate" data-t="OMO HADA"><img class="pic" src="img/nias-omo-hada.jpg" alt="Omo hada, rumah adat Nias berkayu dengan atap tinggi dan deretan batu megalitik di halamannya" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas><span class="tip"><span data-l="id">gosok di sini</span><span data-l="en">rub here</span></span><span class="st"><span data-l="id">belum</span><span data-l="en">not yet</span></span></div>
+   <div><h3>Omo Hada</h3><p><span data-l="id">Rumah kayu tanpa paku. Tiang vertikal dan diagonal meredam gempa, atap rumbia berjendela lawa-lawa. Omo Sebua adalah rumah besar raja dan bangsawan. Di Nias Selatan bentuknya meniru perahu (lasara). Warisan Budaya Takbenda sejak 2014.</span><span data-l="en">A wooden house without nails. Vertical and diagonal posts absorb earthquakes; the thatch roof has lawa-lawa windows. Omo Sebua is the great house of kings and nobles. In South Nias its form echoes a boat (lasara). Intangible Cultural Heritage since 2014.</span></p><span class="conf">[Kuat]</span></div></article>
+
+  <article class="entry"><div class="plate" data-t="BAWÖMATALUO"><img class="pic" src="img/nias-bawomataluo.jpg" alt="Pemandangan udara Desa Bawömataluo, deretan rumah beratap merah di tengah hutan" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas><span class="tip"><span data-l="id">gosok di sini</span><span data-l="en">rub here</span></span><span class="st"><span data-l="id">belum</span><span data-l="en">not yet</span></span></div>
+   <div><h3>Bawömataluo</h3><p><span data-l="id">"Bukit Matahari", desa di atas bukit di Fanayama, Nias Selatan, lengkap dengan Omo Sebua, batu megalit lasara, dan tradisi fahombo. Daftar Tentatif UNESCO sejak 2009 dan diusulkan lagi April 2026. Masih dihuni, jadi bersikap sebagai tamu. Tiket resmi tidak ditemukan.</span><span data-l="en">"Sun Hill", a hilltop village in Fanayama, South Nias, with Omo Sebua, lasara megaliths and the fahombo tradition. On UNESCO's Tentative List since 2009 and proposed again in April 2026. Still inhabited, so behave as a guest. No official ticket price was found.</span></p><span class="conf">[Kuat]</span></div></article>
+
+  <article class="entry"><div class="plate" data-t="SORAKE"><img class="pic" src="img/nias-sorake.jpg" alt="Peselancar menaklukkan ombak besar di Pantai Sorake" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas><span class="tip"><span data-l="id">gosok di sini</span><span data-l="en">rub here</span></span><span class="st"><span data-l="id">belum</span><span data-l="en">not yet</span></span></div>
+   <div><h3>Pantai Sorake</h3><p><span data-l="id">Teluk Dalam, Nias Selatan. Ombak panjang yang dilaporkan bergulung hingga 11 kali. Klaim "terbaik kedua di dunia" diperdebatkan. Peselancar profesional datang Juni dan Juli, pemula disarankan pagi hari. Buka 24 jam, tiket tidak ditemukan.</span><span data-l="en">Teluk Dalam, South Nias. Long waves reported to roll up to 11 times. The "second best in the world" claim is disputed. Professional surfers come in June and July; beginners are advised to go in the morning. Open 24 hours, ticket not found.</span></p><span class="conf">[Kuat · <span data-l="id">klaim peringkat diperdebatkan</span><span data-l="en">ranking claim disputed</span>]</span></div></article>
+
+  <article class="entry"><div class="plate" data-t="TÖGI NDRAWA"><img class="pic" src="img/nias-togi-ndrawa.jpg" alt="Pengunjung berjalan menuju mulut gua Tögi Ndrawa yang diterangi cahaya jingga" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas><span class="tip"><span data-l="id">gosok di sini</span><span data-l="en">rub here</span></span><span class="st"><span data-l="id">belum</span><span data-l="en">not yet</span></span></div>
+   <div><h3>Gua Tögi Ndrawa</h3><p><span data-l="id">Gua hunian manusia dari era Mesolitikum yang dihuni lebih dari 12.000 tahun lalu sampai sekitar 700 tahun lalu, 4 km dari Gunungsitoli. Uji DNA kromosom-Y tidak menemukan garis keturunan penghuninya pada orang Nias masa kini.</span><span data-l="en">A Mesolithic human dwelling cave, occupied from over 12,000 years ago until about 700 years ago, 4 km from Gunungsitoli. Y-chromosome DNA tests found no line of descent from its residents in present-day Nias people.</span></p><span class="conf">[Kuat]</span></div></article>
+
+  <article class="entry"><div class="plate" data-t="PUSAKA NIAS"><img class="pic" src="img/nias-museum-pusaka.jpg" alt="Halaman Museum Pusaka Nias dengan dua bangunan beratap merah dan patung batu" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas><span class="tip"><span data-l="id">gosok di sini</span><span data-l="en">rub here</span></span><span class="st"><span data-l="id">belum</span><span data-l="en">not yet</span></span></div>
+   <div><h3>Museum Pusaka Nias</h3><p><span data-l="id">Jl. Yos Sudarso 134 A, Gunungsitoli. Menyimpan patung leluhur adu zatua, temuan Gua Tögi Ndrawa, dan rumah adat contoh. Senin–Sabtu 08.00–18.00, Minggu 12.00–18.00. Tiket dewasa sekitar Rp4.000 sampai Rp5.000, mancanegara Rp20.000 (direktori daring tanpa tahun).</span><span data-l="en">Jl. Yos Sudarso 134 A, Gunungsitoli. Holds adu zatua ancestor statues, finds from Tögi Ndrawa cave and sample houses. Mon–Sat 08:00–18:00, Sun 12:00–18:00. Adult ticket around Rp4,000 to Rp5,000, foreign visitors Rp20,000 (online directory, undated).</span></p><span class="conf">[Kuat]</span></div></article>
+  <p class="conf" style="margin-top:12px"><span data-l="id">Lempeng ini memakai huruf generik, bukan motif ukir Nias. Motif adat tidak dijadikan hiasan.</span><span data-l="en">These plates use plain lettering, not Nias carved motifs. Customary motifs are not used as decoration.</span></p>
+ </div></section>
+
+ <section class="blk" aria-labelledby="j-h"><div class="wrap">
+  <h2 id="j-h"><span data-l="id">Batu setinggi dada</span><span data-l="en">Chest-high stone</span></h2>
+  <p style="max-width:62ch"><span data-l="id">Simulasi sederhana tentang tenaga dan waktu. Tahan tombol sampai pengukur melewati garis tebal, lalu lepas sebelum garis putus-putus. Berhasil 3 kali untuk mendapat cap paspor. Fahombo yang asli adalah ritus dan berisiko cedera, bukan permainan, dan hanya dilakukan di batu desa.</span><span data-l="en">A simple simulation of power and timing. Hold the button until the meter passes the solid line, then release before the dashed line. Clear it 3 times to earn the passport stamp. The real fahombo is a rite with a risk of injury, not a game, and is done only on village stones.</span></p>
+  <div class="jump">
+   <svg viewBox="0 0 600 240" role="img" aria-label="Sosok melompati susunan batu / A figure leaping over a stack of stones">
+    <line class="gd" x1="0" y1="200" x2="600" y2="200"/>
+    <g><rect class="bk" x="268" y="150" width="64" height="50"/><rect class="bk" x="274" y="100" width="52" height="50"/><rect class="bk" x="280" y="60" width="40" height="40"/></g>
+    <g id="fig"><circle class="fg" cx="70" cy="150" r="10"/><path d="M70 160 V186 M70 168 L56 180 M70 168 L84 180 M70 186 L58 200 M70 186 L82 200" stroke="#23211C" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+    <text x="340" y="56" font-family="DM Mono,monospace" font-size="12" fill="#5C574B">±2 m</text>
+   </svg>
+   <div class="ctl"><button class="btn" type="button" id="jbtn"><span data-l="id">Tahan, lalu lepas</span><span data-l="en">Hold, then release</span></button><div class="meter" aria-hidden="true"><i id="pw"></i><u></u><u class="mx" style="left:92%;border-left-style:dashed"></u><span><span data-l="id">cukup</span><span data-l="en">enough</span></span></div><span class="mono">✔ <b id="ok">0</b></span></div>
+   <div id="mp" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px"></div>
+<p class="res" id="res" aria-live="polite"><span data-l="id">Spasi atau Enter juga bisa ditahan.</span><span data-l="en">Space or Enter can be held too.</span></p>
+  </div>
+  <p class="conf" style="margin-top:12px"><span data-l="id">Di Hilisimaetanö, anak-anak berlatih berkala di sanggar dengan replika batu yang lebih rendah.</span><span data-l="en">In Hilisimaetanö, children train regularly at a studio with lower replica stones.</span></p>
+ </div></section>
+
+ <section class="blk" aria-labelledby="f-h"><div class="wrap">
+  <h2 id="f-h"><span data-l="id">Bekal dari pulau</span><span data-l="en">Provisions from the island</span></h2>
+  <p style="max-width:62ch"><span data-l="id">Pulau berbukit dengan beras yang dulu sulit didapat, jadi dapurnya bertumpu pada ubi, sagu, kelapa, babi, dan hasil laut musiman. Riset hanya menemukan Cafe Bola di Teluk Dalam (makanan laut segar, harga terjangkau). Nama tempat lain dan harga tidak ditemukan.</span><span data-l="en">A hilly island where rice was once scarce, so its kitchen rests on tubers, sago, coconut, pork and seasonal seafood. The research found only Cafe Bola in Teluk Dalam (fresh seafood, affordable). Other venues and prices were not found.</span></p>
+  <div class="menu">
+   <article><div class="ph"><img src="img/nias-kuliner-gowi-nifufu.jpg" alt="Gowi nifufu" loading="lazy" decoding="async"></div><h3>Gowi nifufu</h3><p><span data-l="id">Ubi ditumbuk sebagai makanan pokok, untuk mengurangi nasi saat beras sulit dijangkau.</span><span data-l="en">Pounded tubers as a staple, to cut down on rice when it was hard to afford.</span></p><div class="row"><span class="tag halal"><span data-l="id">bahan halal</span><span data-l="en">halal base</span></span><span class="conf">[Kuat]</span><button class="pill" type="button" data-rantang="Gowi Nifufu" aria-pressed="false"><span data-l="id">Rantang</span><span data-l="en">Lunchbox</span></button></div></article>
+   <article><div class="ph"><img src="img/nias-kuliner-ni-owuru.jpg" alt="Ni'owuru" loading="lazy" decoding="async"></div><h3>Ni'owuru</h3><p><span data-l="id">Daging babi diawetkan dengan garam.</span><span data-l="en">Pork preserved in salt.</span></p><div class="row"><span class="tag non">non-halal</span><span class="conf">[Kuat]</span><button class="pill" type="button" data-rantang="Ni'owuru" aria-pressed="false"><span data-l="id">Rantang</span><span data-l="en">Lunchbox</span></button></div></article>
+   <article><div class="ph"><img src="img/nias-kuliner-harinake.jpg" alt="Harinake" loading="lazy" decoding="async"></div><h3>Harinake</h3><p><span data-l="id">Lauk daging babi cincang halus.</span><span data-l="en">A side of finely chopped pork.</span></p><div class="row"><span class="tag non">non-halal</span><span class="conf">[Sedang]</span><button class="pill" type="button" data-rantang="Harinake" aria-pressed="false"><span data-l="id">Rantang</span><span data-l="en">Lunchbox</span></button></div></article>
+   <article><div class="ph"><img src="img/nias-kuliner-silio-guro.jpg" alt="Siliö guro" loading="lazy" decoding="async"></div><h3>Siliö guro</h3><p><span data-l="id">Udang giling dengan kelapa, dibungkus daun pisang dan dipanggang di atas bara.</span><span data-l="en">Ground prawn with coconut, wrapped in banana leaf and grilled over embers.</span></p><div class="row"><span class="tag halal">halal</span><span class="conf">[Sedang]</span><button class="pill" type="button" data-rantang="Siliö Guro" aria-pressed="false"><span data-l="id">Rantang</span><span data-l="en">Lunchbox</span></button></div></article>
+   <article><div class="ph"><img src="img/nias-kuliner-lehedalo-nifange.jpg" alt="Lehedalö nifange" loading="lazy" decoding="async"></div><h3>Lehedalö nifange</h3><p><span data-l="id">Daun talas dimasak dengan teknik rendang, lauk pesisir.</span><span data-l="en">Taro leaves cooked in a rendang style, a coastal side dish.</span></p><div class="row"><span class="tag halal">halal</span><span class="conf">[Sedang]</span><button class="pill" type="button" data-rantang="Lehedalö Nifange" aria-pressed="false"><span data-l="id">Rantang</span><span data-l="en">Lunchbox</span></button></div></article>
+   <article><div class="ph"><img src="img/nias-kuliner-babae.jpg" alt="Babae" loading="lazy" decoding="async"></div><h3>Babae</h3><p><span data-l="id">Hidangan dari kacang putih atau kacang beras (harita fakhe). Bahan tambahan tidak tercatat.</span><span data-l="en">A dish of white beans or rice beans (harita fakhe). Extra ingredients are not recorded.</span></p><div class="row"><span class="tag var"><span data-l="id">bervariasi</span><span data-l="en">varies</span></span><span class="conf">[Sedang]</span><button class="pill" type="button" data-rantang="Babae" aria-pressed="false"><span data-l="id">Rantang</span><span data-l="en">Lunchbox</span></button></div></article>
+   <article><div class="ph"><img src="img/nias-kuliner-hambae-nititi-bato-hambae.jpg" alt="Hambae nititi · Bato hambae" loading="lazy" decoding="async"></div><h3>Hambae nititi · Bato hambae</h3><p><span data-l="id">Daging kepiting bersantan sampai kering, dan versi dibentuk lalu diasapi. Hanya dibuat pada musim kepiting Mei–Juli di Kepulauan Hinako, Nias Barat.</span><span data-l="en">Crab meat cooked dry in coconut milk, and a version shaped and smoked. Made only in the May–July crab season in the Hinako Islands, West Nias.</span></p><div class="row"><span class="tag halal">halal</span><span class="conf">[Sedang]</span><button class="pill" type="button" data-rantang="Hambae Nititi" aria-pressed="false"><span data-l="id">Rantang</span><span data-l="en">Lunchbox</span></button></div></article>
+   <article><div class="ph"><img src="img/nias-kuliner-kofo-kofo-saku-nisolo.jpg" alt="Köfö-köfö · Saku nisölö" loading="lazy" decoding="async"></div><h3>Köfö-köfö · Saku nisölö</h3><p><span data-l="id">Ikan tanpa duri bersantan atau goreng, dan tepung sagu digongseng disiram santan sebagai pengganti nasi. Dari Pulau-Pulau Batu, Nias Selatan.</span><span data-l="en">Boneless fish in coconut milk or fried, and roasted sago flour in coconut milk as a rice substitute. From Pulau-Pulau Batu, South Nias.</span></p><div class="row"><span class="tag halal">halal</span><span class="conf">[Sedang]</span><button class="pill" type="button" data-rantang="Köfö-köfö" aria-pressed="false"><span data-l="id">Rantang</span><span data-l="en">Lunchbox</span></button></div></article>
+   <article><div class="ph"><img src="img/nias-kuliner-tuo-nifaro.jpg" alt="Tuo nifarö" loading="lazy" decoding="async"></div><h3>Tuo nifarö</h3><p><span data-l="id">Tuak kelapa atau aren yang disuling, bening, kadar alkohol tinggi. Hadir dalam penjamuan adat. Tidak bisa masuk rantang.</span><span data-l="en">Distilled coconut or palm toddy, clear and high in alcohol. Present at customary hospitality. It cannot go in the lunchbox.</span></p><div class="row"><span class="tag alk"><span data-l="id">beralkohol</span><span data-l="en">alcoholic</span></span><span class="conf">[Kuat]</span></div></article>
+  </div>
+ </div></section>
+
+ <section class="blk" aria-labelledby="c-h"><div class="wrap">
+  <h2 id="c-h"><span data-l="id">Warna dan salam</span><span data-l="en">Colour and greeting</span></h2>
+  <div class="sw">
+   <div><div class="m" style="background:#A8261C"></div><b><span data-l="id">Merah</span><span data-l="en">Red</span></b><span data-l="id">Warna suci rakyat desa yang berstatus orang merdeka.</span><span data-l="en">A sacred colour of ordinary free villagers.</span> <span class="conf">[Kuat]</span></div>
+   <div><div class="m" style="background:#C48A12"></div><b><span data-l="id">Kuning emas</span><span data-l="en">Gold</span></b><span data-l="id">Warna suci penanda kepala desa, pemangku jabatan adat, dan bangsawan.</span><span data-l="en">A sacred colour marking village heads, customary officeholders and nobles.</span> <span class="conf">[Kuat]</span></div>
+   <div><div class="m" style="background:#23211C"></div><b><span data-l="id">Hitam</span><span data-l="en">Black</span></b><span data-l="id">Peringatan keras akan kematian atau bencana bagi pelanggar adat, dan pakaian pemuka adat atau ere.</span><span data-l="en">A stern warning of death or disaster for those who break custom, and the dress of customary leaders or ere.</span> <span class="conf">[Kuat]</span></div>
+  </div>
+  <p class="conf" style="margin:12px 0 28px;max-width:70ch"><span data-l="id">Di situs ini emas hanya menjadi warna tinta aksen. Ukiran kepala lasara khusus rumah raja dan bangsawan, serta kain kuning ni'obakola dan busana hitam ere, penanda status, sehingga tidak dipakai sebagai hiasan.</span><span data-l="en">On this site gold is only an accent ink colour. The lasara head carving is reserved for houses of kings and nobles, and the yellow ni'obakola cloth and the black dress of the ere mark status, so none is used as decoration.</span></p>
+  <div class="cols" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:30px">
+   <div><h3 style="font-size:clamp(40px,5vw,72px);color:var(--ink2);line-height:.9">Ya'ahowu</h3><p><span data-l="id">"Biarlah engkau diberkati." Diucapkan kapan saja saat berjumpa, dengan jabat tangan erat. Dalam penyambutan adat, tuan rumah menyuguhkan sirih pinang (afo) sebagai tanda tamu dihormati (fame afo). Bola nafo adalah Warisan Budaya Takbenda sejak 2014.</span><span data-l="en">"May you be blessed." Said any time you meet, with a firm handshake. In customary welcomes the host offers betel (afo) as a sign the guest is honoured (fame afo). Bola nafo has been Intangible Cultural Heritage since 2014.</span></p><span class="conf">[Kuat] · <span data-l="id">panduan pengucapan dan audio tidak ditemukan</span><span data-l="en">no pronunciation guide or audio found</span></span></div>
+   <div><h3 style="font-size:clamp(34px,4vw,56px);line-height:.9"><span data-l="id">Fondrakö</span><span data-l="en">Fondrakö</span></h3><p><span data-l="id">Hukum adat lisan sekaligus forum musyawarah yang mengatur hidup Ono Niha dari kelahiran sampai kematian. Pelembagaan masa kininya diperdebatkan.</span><span data-l="en">Oral customary law and a deliberative forum governing Ono Niha life from birth to death. How far it persists today is disputed.</span></p><span class="conf">[Kuat · <span data-l="id">masa kini diperdebatkan</span><span data-l="en">present day disputed</span>]</span></div>
+  </div>
+  <div class="vocab">
+   <div><b>Ya'ahowu zi hulöwongi</b><span data-l="id">Selamat pagi</span><span data-l="en">Good morning</span></div>
+   <div><b>Ya'ahowu zibongi</b><span data-l="id">Selamat malam</span><span data-l="en">Good evening</span></div>
+   <div><b>Saohagölö</b><span data-l="id">Terima kasih</span><span data-l="en">Thank you</span></div>
+   <div><b>Hadia duria?</b><span data-l="id">Apa kabar?</span><span data-l="en">How are you?</span></div>
+   <div><b>Manga · Badu</b><span data-l="id">Makan · minum</span><span data-l="en">Eat · drink</span></div>
+   <div><b>Sökhi · Baga</b><span data-l="id">Bagus, baik</span><span data-l="en">Good, fine</span></div>
+  </div>
+  <p class="conf" style="margin-top:10px"><span data-l="id">Kosakata Li Niha dari satu daftar daring, keyakinan Sedang. Frasa untuk memesan makanan, menanyakan harga, atau arah tidak ditemukan.</span><span data-l="en">Li Niha vocabulary from one online list, Medium confidence. Phrases for ordering food, asking prices or directions were not found.</span></p>
+ </div></section>
+
+ <section class="blk" aria-labelledby="s-h"><div class="wrap">
+  <h2 id="s-h"><span data-l="id">Cerita pulau</span><span data-l="en">Island stories</span></h2>
+  <div class="cards">
+   <article><span class="mono" style="color:var(--ink2)"><span data-l="id">Legenda</span><span data-l="en">Legend</span></span><h3>Sigaru Tora'a</h3><p><span data-l="id">Di dunia atas, Lowalangi menciptakan pohon kehidupan Sigaru Tora'a. Buahnya dierami laba-laba emas sembilan bulan hingga menetas sepasang dewa pertama, sebelum leluhur diturunkan ke Nias.</span><span data-l="en">In the upper world, Lowalangi made the tree of life, Sigaru Tora'a. A golden spider incubated its fruit for nine months until the first pair of gods hatched, before the ancestors were sent down to Nias.</span></p></article>
+   <article><span class="mono" style="color:var(--ink2)"><span data-l="id">Fakta tercatat</span><span data-l="en">Recorded fact</span></span><h3><span data-l="id">Dua pantai, satu samudra</span><span data-l="en">Two beaches, one ocean</span></h3><p><span data-l="id">Sorake bergulung ombak panjang, sementara Pantai Tureloto di Nias Utara tenang karena gugusan karang di tepinya. Pulau Asu di Hinako tidak punya mobil sama sekali.</span><span data-l="en">Sorake rolls long waves, while Tureloto Beach in North Nias is calm thanks to reefs along its edge. Asu Island in Hinako has no cars at all.</span></p></article>
+   <article><span class="mono" style="color:var(--ink2)"><span data-l="id">Fakta tercatat</span><span data-l="en">Recorded fact</span></span><h3><span data-l="id">Pesta nikah</span><span data-l="en">The wedding feast</span></h3><p><span data-l="id">Mempelai pria wajib menggelar pesta pernikahan di desanya. Bila tidak, ia tidak dianggap anak dan tidak berhak bersuara di desa.</span><span data-l="en">A groom must hold a wedding feast in his village. If not, he is not counted as a son and has no voice in the village.</span></p><span class="conf">[Sedang]</span></article>
+  </div>
+ </div></section>
+
+ <section class="blk" aria-labelledby="m-h"><div class="wrap">
+  <h2 id="m-h"><span data-l="id">Kapan berlabuh</span><span data-l="en">When to land</span></h2>
+  <p style="max-width:62ch"><span data-l="id">Juni dan Juli terbaik untuk selancar di Sorake, dan Mei sampai Juli musim kepiting di Hinako. Hujan tertinggi sekitar September–Oktober, lalu angin barat November sampai Maret menaikkan gelombang di Sibolga–Nias.</span><span data-l="en">June and July are best for surfing at Sorake, and May to July is crab season in Hinako. Rain peaks around September–October, then November–March west winds raise waves on Sibolga–Nias.</span></p>
+  <div class="mm" role="img" aria-label="Juni dan Juli baik; September sampai Maret dihindari"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i></i><i class="g"></i><i class="g"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i></div>
+  <span class="conf"><span data-l="id">Hijau: baik. Merah: hindari. Abu-abu: belum dinilai.</span><span data-l="en">Green: good. Red: avoid. Grey: not rated.</span></span>
+ </div></section>
+
+ <section class="blk" id="ulasan" data-ulasan="nias" aria-labelledby="ulasan-h"></section>
+<section class="blk"><div class="wrap"><div class="fin">
+  <h2><span data-l="id">Ujung roadbook</span><span data-l="en">End of the roadbook</span></h2>
+  <p id="finmsg" style="max-width:56ch"><span data-l="id">Selesaikan misi batu setinggi dada di atas untuk mendapat cap terakhir.</span><span data-l="en">Complete the chest-high stone mission above to earn the last stamp.</span></p>
+  <div class="row" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px"><a class="btn ghost" href="index.html"><span data-l="id">Kembali ke peta</span><span data-l="en">Back to the map</span></a></div>
+  <p class="conf" style="margin-top:18px;max-width:60ch"><span data-l="id">Roadbook Sumatera Utara selesai? Lanjut ke Aceh bersama tim Bit2Bit: </span><span data-l="en">Done with the North Sumatra roadbook? Carry on to Aceh with team Bit2Bit: </span><a href="https://aceh-discovery.site.je/" target="_blank" rel="noopener">Aceh Discovery ↗</a></p>
+ </div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><span data-l="id">Konten draf dari riset berbantuan AI dan perlu dicek warga Nias sebelum rilis. Tarif, jadwal, dan tiket cepat berubah. Hari ini 26 November 2026.</span><span data-l="en">Draft content from AI-assisted research; Nias people should review it before release. Fares, schedules and tickets change quickly.</span></div></footer>
+
+<script src="js/api.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/ui.js"></script>
+<script>
+(function(){
+  var L=function(){return document.documentElement.lang==='en'};
+  // ---------- stone rubbing plates ----------
+  var plates=[].slice.call(document.querySelectorAll('.plate')),done=0;
+  var count=document.getElementById('rubCount');
+  function setCount(){var n=plates.filter(function(p){return p.classList.contains('done')}).length;
+    count.firstChild.textContent=n+'/'+plates.length+' ';}
+  function Plate(host){
+    var cv=host.querySelector('canvas'),cx=cv.getContext('2d'),W,H,small,sm,ready=false,drawing=false,last=null,dirty=0;
+    var label=host.dataset.t;
+    function build(){
+      var r=host.getBoundingClientRect();if(!r.width)return;var d=Math.min(2,window.devicePixelRatio||1);
+      W=cv.width=Math.round(r.width*d);H=cv.height=Math.round(r.height*d);
+      cx.globalCompositeOperation='source-over';
+      cx.fillStyle=(getComputedStyle(document.documentElement).getPropertyValue('--stone')||'#BDB7A6').trim();cx.fillRect(0,0,W,H);
+      var n=Math.round(W*H/90),i;
+      for(i=0;i<n;i++){cx.fillStyle=Math.random()<.5?'rgba(0,0,0,.10)':'rgba(255,255,255,.22)';cx.fillRect(Math.random()*W,Math.random()*H,2*d,2*d)}
+      cx.strokeStyle='rgba(35,33,28,.4)';cx.lineWidth=W*.008;cx.strokeRect(W*.04,H*.07,W*.92,H*.86);
+      var fs=Math.min(H*.3,W*1.55/Math.max(5,label.length)*.9),fam='"Big Shoulders Display",Impact,"Arial Narrow",sans-serif';
+      cx.textAlign='center';cx.textBaseline='middle';cx.font='900 '+fs+'px '+fam;
+      while(cx.measureText(label).width>W*.8&&fs>8){fs-=2;cx.font='900 '+fs+'px '+fam}
+      cx.fillStyle='rgba(255,255,255,.4)';cx.fillText(label,W/2+2*d,H*.46+2*d);
+      cx.fillStyle='rgba(35,33,28,.6)';cx.fillText(label,W/2,H*.46);
+      cx.font='500 '+(H*.06)+'px "DM Mono",monospace';cx.fillStyle='rgba(35,33,28,.55)';cx.fillText('SINGGAH LAH · NIAS',W/2,H*.8);
+      small=document.createElement('canvas');small.width=80;small.height=54;sm=small.getContext('2d');
+      ready=true;
+    }
+    function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
+    function stroke(a,b){
+      var rad=W*.05;
+      cx.globalCompositeOperation='destination-out';cx.lineCap='round';cx.lineJoin='round';
+      cx.strokeStyle='rgba(0,0,0,.6)';cx.lineWidth=rad*2;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0]+.01,b[1]);cx.stroke();
+      cx.fillStyle='#000';
+      for(var k=0;k<14;k++){var ang=Math.random()*6.283,rr=rad*(.8+Math.random()*.5),x=(a[0]+b[0])/2+Math.cos(ang)*rr,y=(a[1]+b[1])/2+Math.sin(ang)*rr;cx.fillRect(x,y,2.5,2.5)}
+      cx.globalCompositeOperation='source-over';dirty++;
+    }
+    function coverage(){
+      sm.clearRect(0,0,80,54);sm.drawImage(cv,0,0,80,54);var vd=sm.getImageData(0,0,80,54).data,tot=0,hit=0;
+      for(var i=3;i<vd.length;i+=4){tot++;if(vd[i]<110)hit++}
+      return tot?hit/tot:0;
+    }
+    function finish(){if(host.classList.contains('done'))return;host.classList.add('done');
+      host.querySelector('.st').innerHTML='<span data-l="id">tersalin</span><span data-l="en">copied</span>';setCount()}
+    cv.addEventListener('pointerdown',function(e){if(!ready)build();drawing=true;host.classList.add('touched');cv.setPointerCapture(e.pointerId);last=pt(e);stroke(last,last)});
+    cv.addEventListener('pointermove',function(e){if(!drawing)return;var p=pt(e);stroke(last,p);last=p;if(dirty%8===0&&coverage()>.5)finish()});
+    var up=function(){drawing=false;if(ready&&coverage()>.5)finish()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    this.reveal=function(){if(!ready)build();host.classList.add('touched');finish()};
+    this.build=build;
+    build();
+    return this;
+  }
+  var objs=plates.map(function(p){return new Plate(p)});
+  var fontsReady=document.fonts&&document.fonts.ready;
+  if(fontsReady)fontsReady.then(function(){objs.forEach(function(o){if(!o.rebuilt){o.rebuilt=1}})});
+  document.getElementById('rubAll').addEventListener('click',function(){objs.forEach(function(o){o.reveal()})});
+  var rz=window.innerWidth;addEventListener('resize',function(){if(Math.abs(window.innerWidth-rz)>80){rz=window.innerWidth;objs.forEach(function(o){var h=o;h.build&&h.build()});plates.forEach(function(p){p.classList.remove('done')});setCount()}});
+  // ---------- stone leap ----------
+  var btn=document.getElementById('jbtn'),pw=document.getElementById('pw'),fig=document.getElementById('fig'),res=document.getElementById('res'),okc=document.getElementById('ok'),n=0,holding=false,busy=false;
+  var M=SL.mission('nias',document.getElementById('mp'),3); /* misi: 3 lompatan berhasil = cap / mission: 3 clean leaps = stamp */
+function say(id,en){res.innerHTML='<span data-l="id">'+id+'</span><span data-l="en">'+en+'</span>'}
+  function start(){if(holding||busy)return;holding=true;pw.style.transition='width 1.9s linear';pw.style.width='100%'}
+  function release(){
+    if(!holding)return;holding=false;var p=pw.getBoundingClientRect().width/pw.parentNode.getBoundingClientRect().width;
+    pw.style.transition='none';pw.style.width=(p*100)+'%';busy=true;
+    var win=p>=.62&&p<=.92,h=40+p*130,dist=win?400:90+p*140;
+    var reduce=window.SL&&SL.reduce;
+    var anim=fig.animate([{transform:'translate(0,0)'},{transform:'translate('+dist*.5+'px,'+(-h)+'px)',offset:.5},{transform:'translate('+dist+'px,0)'}],{duration:reduce?1:1500,easing:'cubic-bezier(.4,0,.5,1)',fill:'forwards'});
+    anim.onfinish=function(){
+      if(win){n++;okc.textContent=n;M.hit();say('Berhasil melewati batu. Ritus aslinya dirayakan seluruh desa. Tekan lagi untuk mengulang.','You cleared the stone. The real rite is celebrated by the whole village. Press again to repeat.')}
+      else if(p>.92)say('Terlalu kuat, kamu melambung melewati batu. Lepas sebelum pengukur penuh.','Too strong, you sailed past the stone. Release before the meter fills.');else say('Belum cukup tinggi. Tahan sedikit lebih lama sampai melewati garis.','Not high enough. Hold a little longer until you pass the line.');
+      setTimeout(function(){anim.cancel();pw.style.transition='width 1.2s var(--ease)';pw.style.width='0';busy=false},reduce?0:1100);
+    };
+  }
+  btn.addEventListener('pointerdown',function(e){e.preventDefault();btn.setPointerCapture(e.pointerId);start()});
+  btn.addEventListener('pointerup',release);btn.addEventListener('pointercancel',release);
+  btn.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();start()}});
+  btn.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();release()}});
+  // ---------- finale ----------
+  function fin(){var m=document.getElementById('finmsg'),c=Object.keys(SL.passport()).length;
+    if(c>=5)m.innerHTML='<span data-l="id">Lima etape sudah dicap. Roadbook selesai. Bujur, Horas, Mejuah-juah, Ya\'ahowu.</span><span data-l="en">All five stages stamped. The roadbook is complete. Bujur, Horas, Mejuah-juah, Ya\'ahowu.</span>';
+    else m.innerHTML='<span data-l="id">'+c+' dari 5 etape sudah dicap. Selesaikan misi Nias untuk menutup perjalanan, atau kembali ke peta untuk etape yang terlewat.</span><span data-l="en">'+c+' of 5 stages stamped. Complete the Nias mission to close the journey, or go back to the map for any you skipped.</span>'}
+  document.addEventListener('sl:stamped',function(){setTimeout(fin,50)});
+  setTimeout(fin,200);
+})();
+</script>
+
+
+</body>
+</html>

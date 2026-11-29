@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="id" data-lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Singgah Lah · Danau Toba</title>
+<meta name="description" content="Etape Danau Toba: peta kedalaman yang bisa dikelilingi, lembar ulos yang dilipat beserta proses menenunnya, lapo, dan kamus Batak Toba.">
+<script>window.SL_BOOT = {"user":null,"mine":null,"photos":true,"routes":{"home":"index.html","akun":"akun.html","admin":"admin.html","kredit":"kredit.html","galat403":"galat.html?kode=403","etape":{"medan":"medan.html","lawang":"lawang.html","karo":"karo.html","toba":"toba.html","nias":"nias.html"}}};</script>
+<link rel="stylesheet" href="css/shared.css">
+<style>
+/* === Kulit Toba / Toba skin: batu abu, tinta hitam, merah ulos, biru danau === */
+:root{--paper:#EAE5D8;--paper2:#DDD6C4;--ink:#1B1B1B;--ink2:#A3221C;--text:#1B1B1B;--muted:#58554A;--lake:#2D5163;--lake2:#C9D5D1;--f-page:'Young Serif',Georgia,serif}
+a{color:var(--ink2)}
+/* ---- hero: peta kedalaman / bathymetric chart ---- */
+.top{position:relative;padding-block:clamp(26px,5vw,64px) 36px;overflow:hidden}
+.chart{position:absolute;width:min(640px,80vw);height:auto;opacity:.96;pointer-events:none;z-index:0;filter:drop-shadow(0 14px 22px rgba(20,60,80,.28));animation:lkf 9s ease-in-out infinite alternate}
+@keyframes lkf{from{transform:rotate(-.8deg) scale(1)}to{transform:rotate(.8deg) scale(1.015)}}
+@media (prefers-reduced-motion:reduce){.chart{animation:none}}
+.top>*:not(.chart){position:relative;z-index:1}
+.hi{font:800 clamp(30px,4.4vw,60px)/1 var(--f-disp);font-stretch:68%;text-transform:uppercase;color:var(--ink2)}
+.top h1{margin:4px 0 16px;font-family:var(--f-page);font-weight:400;letter-spacing:-.035em;line-height:.8}
+.top h1 .s{display:block;font:500 clamp(18px,2.6vw,30px)/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.top h1 .b{display:block;font-size:clamp(120px,27vw,400px);color:var(--ink);margin-left:-.04em}
+.lede{max-width:46ch;font-size:clamp(17px,1.5vw,20px);margin:0 0 6px}
+.facts{display:flex;flex-wrap:wrap;gap:6px clamp(18px,4vw,56px);border-top:3px solid var(--ink);margin-top:26px;padding-top:14px;max-width:780px;background:rgba(228,239,240,.8)}
+.facts b{display:block;font:400 clamp(30px,4.4vw,56px)/1 var(--f-page);color:var(--lake)}
+.facts span{font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* ---- keliling danau: lingkaran persinggahan / circuit ---- */
+.blk{padding-block:clamp(48px,7vw,100px);border-top:2px dashed var(--line)}
+.blk h2{font:400 clamp(42px,6.4vw,88px)/.95 var(--f-page);letter-spacing:-.02em;margin-bottom:12px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,60px);align-items:start;margin-top:20px}
+.dial{position:sticky;top:70px;width:100%;max-width:560px;margin-inline:auto;aspect-ratio:1}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:3 7}
+.lk{fill:none;stroke:var(--lake);stroke-width:1.2}.lk.f{fill:var(--lake2);stroke-width:2}
+.isl{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+#boat{transition:transform 1.1s var(--ease)}
+.bob{animation:bob 3.2s ease-in-out infinite;fill:var(--ink2)}
+@keyframes bob{0%,100%{transform:translateY(-1.5px) rotate(-3deg)}50%{transform:translateY(2px) rotate(3deg)}}
+.pin{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:600 13px var(--f-mono);cursor:pointer;display:grid;place-items:center;transition:transform .2s var(--ease),background .2s,color .2s}
+.pin:hover{transform:translate(-50%,-50%) scale(1.14);background:var(--ink);color:var(--paper)}
+.pin[aria-current="true"]{background:var(--ink2);border-color:var(--ink2);color:#fff;transform:translate(-50%,-50%) scale(1.2)}
+.dcap{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--lake);text-align:center;width:90%}
+.panel{min-height:440px}
+.panel .p[hidden]{display:none}
+.panel h3{font:400 clamp(36px,4.6vw,60px)/.95 var(--f-page);margin:6px 0 14px}
+.tk{border-left:4px solid var(--lake);background:rgba(255,255,255,.35);padding:10px 14px;margin:0 0 12px}
+.tk h4{font:800 clamp(20px,2.2vw,26px)/1 var(--f-disp);font-stretch:72%;text-transform:uppercase;margin:0 0 5px}
+.tk p{margin:0 0 6px;font-size:15.5px}
+.nav2{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.stops{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;margin-top:6px}
+.stops .pill{white-space:nowrap}.stops .pill[aria-current="true"]{background:var(--ink2);border-color:var(--ink2);color:#fff}
+.adab{border:2px solid var(--ink);background:rgba(255,255,255,.4);padding:4px 18px;margin-top:30px;max-width:860px}
+.adab summary{cursor:pointer;font:800 24px/1 var(--f-disp);font-stretch:72%;text-transform:uppercase;padding:14px 0;min-height:48px}
+.adab ul{margin:0 0 14px;padding-left:20px}.adab li{margin:0 0 8px;font-size:15.5px}
+/* ---- lapo ---- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 22px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.dish{background:#F4F0E4;border:2px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .25s var(--ease)}
+.dish:hover{transform:translateY(-4px) rotate(-.5deg)}
+.dish[hidden]{display:none}
+.dish h3{font:400 28px/1 var(--f-page)}
+.dish p{margin:0;font-size:15px}.dish .conf{margin-top:auto}
+.dish .rare{font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--ink2);color:#fff;padding:2px 7px;align-self:flex-start}
+.dish .pill[aria-pressed="true"]{background:var(--ink2);border-color:var(--ink2);color:#fff;align-self:flex-start}
+/* ---- lembar ulos: tiga lipatan ---- */
+.fold{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));perspective:1600px;margin-top:26px;max-width:980px}
+.pn{background:#F4F0E4;border:2px solid var(--ink);padding:0 0 22px;transition:transform 1s var(--ease),filter 1s;backface-visibility:hidden;min-height:300px}
+.pn:nth-child(1){transform-origin:right center}.pn:nth-child(2){transform-origin:center}.pn:nth-child(3){transform-origin:left center}
+.fold.closed .pn:nth-child(1){transform:rotateY(78deg)}.fold.closed .pn:nth-child(3){transform:rotateY(-78deg)}.fold.closed .pn:nth-child(2){transform:scaleX(.8);filter:brightness(.9)}
+/* garis aksen saja, bukan motif / accent stripe only, no ulos motif */
+.stripe{height:14px;border-bottom:2px solid var(--ink);background:var(--c,var(--ink))}
+.pn h3{font:400 30px/1 var(--f-page);margin:18px 18px 6px}
+.pn .mono{margin:0 18px;color:var(--ink2);display:block}
+.pn p{margin:10px 18px 0;font-size:15.5px}
+.note{border-left:4px solid var(--ink2);padding:8px 12px;background:rgba(163,34,28,.06);font-size:15px;margin:16px 0;max-width:78ch}
+/* ---- cerita ---- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.cd{background:#F4F0E4;border:2px solid var(--ink);padding:16px}
+.cd h3{font:400 26px/1 var(--f-page);margin:8px 0}
+.bg{font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;color:#fff;background:var(--ink2);display:inline-block}
+.bg.fa{background:var(--lake)}
+.cd p{margin:0 0 10px;font-size:15.5px}.cd .fact{border-top:2px dashed var(--line);padding-top:10px;animation:opn .45s var(--ease)}
+.cd .fact[hidden]{display:none}
+@keyframes opn{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
+/* ---- kamus ---- */
+.kamus{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kamus div{background:#F4F0E4;border:1.5px solid var(--ink);padding:14px}
+.kamus b{font:400 24px/1.05 var(--f-page);display:block}
+.kamus .mono{color:var(--ink2);display:block;margin:4px 0 6px}
+.horas{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;margin-bottom:26px}
+.horas .big{font:400 clamp(72px,13vw,170px)/.9 var(--f-page);color:var(--ink2)}
+/* ---- perjalanan ---- */
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.routes div{border:2px solid var(--ink);padding:14px 16px;background:#F4F0E4;font-size:15px}
+.routes b{font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);display:block;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px dotted var(--line);vertical-align:top}
+th{font:500 11.5px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tbl{overflow-x:auto;max-width:640px}
+.season{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;max-width:560px;margin-top:10px}
+.season i{height:28px;border-radius:2px;display:block}.season .good{background:#2f7d52}.season .ok{background:#d6c98d}.season .bad{background:#b5432b}.season .now{outline:3px solid var(--ink);outline-offset:1px}
+.season span{font:500 11px var(--f-mono);text-align:center;color:var(--muted)}
+.finale{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:18px}
+@media (max-width:900px){
+ .stage{grid-template-columns:minmax(0,1fr)}.dial{position:relative;top:0;max-width:460px}
+ .pin{width:34px;height:34px;font-size:12px}
+ .fold{grid-template-columns:minmax(0,1fr);gap:0}.fold.closed .pn:nth-child(1),.fold.closed .pn:nth-child(3){transform:none}
+ .fold.closed .pn{max-height:34px;overflow:hidden;min-height:0;transform:none}.pn{min-height:0;transition:max-height .8s var(--ease)}.fold:not(.closed) .pn{max-height:480px}
+ .horas{grid-template-columns:minmax(0,1fr)}
+}
+/* ---- gerak Toba / Toba motion ---- */
+.pin::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--ink2);opacity:0;pointer-events:none}
+.pin.rip::after{animation:rip .9s var(--ease)}
+@keyframes rip{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(2.3)}}
+.panel .p:not([hidden])>*{animation:up .5s var(--ease) both}
+.panel .p>:nth-child(2){animation-delay:60ms!important}.panel .p>:nth-child(3){animation-delay:120ms!important}.panel .p>:nth-child(4){animation-delay:180ms!important}.panel .p>:nth-child(5){animation-delay:240ms!important}.panel .p>:nth-child(n+6){animation-delay:300ms!important}
+.shuf{animation:up .4s var(--ease) both}
+@keyframes up{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+
+/* === v2: struktur & kohesi / structure & cohesion === */
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,56px);align-items:center;overflow:visible}
+.chart{position:relative;right:auto;top:auto;width:100%;max-width:520px;justify-self:center;order:2}
+.tcol{order:1;min-width:0}.top h1 .b{font-size:clamp(96px,17vw,250px)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;max-width:none;background:none}
+.facts b{font-size:clamp(26px,3.4vw,46px)}
+.jump2{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.chap{position:sticky;top:0;z-index:15;display:flex;gap:6px;overflow-x:auto;padding:8px 0;background:var(--paper);border-bottom:2px dashed var(--line);transition:top .45s var(--ease);scrollbar-width:none}
+body:has(.bar:not(.hide)) .chap{top:54px}
+.chap a{flex:none;font:500 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:var(--muted);border:1.5px solid transparent;padding:6px 10px;border-radius:var(--r);transition:background .2s,color .2s}
+.chap a b{color:var(--ink2);margin-right:6px}.chap a:hover{background:var(--paper2)}
+.chap a[aria-current="true"]{color:var(--ink);border-color:var(--ink);background:var(--paper2)}
+.blk{scroll-margin-top:110px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.sh .no{font:500 13px var(--f-mono);color:#fff;background:var(--ink2);padding:2px 8px;border-radius:2px}
+.sh .pl{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--lake)}
+.sh::after{content:"";flex:1;border-top:2px dashed var(--line)}
+.adab,.fold,.note,.tbl{max-width:none}.adab ul{columns:2;column-gap:36px}.adab li{break-inside:avoid}
+.menu{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}
+.tlw{position:relative;--yw:clamp(84px,13vw,160px);margin-top:26px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tlw::before,.tlw::after{content:"";position:absolute;left:calc(var(--yw) + 14px);top:0;bottom:0;border-left:3px dashed var(--line)}
+.tlw::after{border-left:3px solid var(--ink2);transform-origin:top;transform:scaleY(var(--p,0))}
+.tboat{position:absolute;left:calc(var(--yw) + 14.5px);top:0;width:34px;margin-left:-17px;z-index:3;fill:var(--ink2);translate:0 var(--by,0px)}
+.ev{display:grid;grid-template-columns:var(--yw) 28px minmax(0,1fr);align-items:start}
+.ev .yr{font:400 clamp(24px,3.4vw,42px)/1 var(--f-page);color:var(--lake);text-align:right;padding-right:8px}
+.ev .nd{width:16px;height:16px;margin:6px auto 0;border:3px solid var(--ink2);border-radius:50%;background:var(--paper);position:relative;z-index:2;transition:background .2s}
+.ev:hover .nd{background:var(--ink2)}
+.evc{background:#F4F0E4;border:2px solid var(--ink);padding:14px 16px;margin:0 0 18px 8px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;transition:transform .25s var(--ease)}
+.evc:hover{transform:translateX(4px)}.evc.d{border-style:dashed}
+.evc h3{font:400 clamp(22px,2.4vw,28px)/1.05 var(--f-page)}.evc p{margin:0;font-size:15.5px}
+.era{margin:26px 0 12px;font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--lake);justify-self:start;padding:3px 10px;position:relative;z-index:2;display:block;width:max-content}
+.mc{background:#F4F0E4;border:2px solid var(--ink);padding:16px;position:relative;display:flex;flex-direction:column;gap:10px;align-items:flex-start;transition:transform .25s var(--ease)}
+.mc:hover{transform:translateY(-3px) rotate(-.4deg)}
+.mc q{font:400 25px/1.15 var(--f-page);quotes:"“" "”";background:linear-gradient(var(--ink2),var(--ink2)) 0 58%/0 3px no-repeat;transition:background-size .6s var(--ease),color .4s;padding-right:64px}
+.mc.on q{background-size:100% 3px;color:var(--muted)}
+.mc .stamp{position:absolute;right:10px;top:10px;font:800 14px/1 var(--f-disp);font-stretch:70%;text-transform:uppercase;color:var(--ink2);border:3px double var(--ink2);padding:4px 7px;rotate:-10deg;opacity:0}
+.mc.on .stamp{animation:stp .5s .15s var(--ease) forwards}
+@keyframes stp{from{opacity:0;scale:2.2}60%{opacity:.95;scale:.92}to{opacity:.95;scale:1}}
+.mc .tr{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease);width:100%}.mc.on .tr{grid-template-rows:1fr}.mc .tr>div{overflow:hidden}
+.mc .tr p{margin:4px 0 8px;font-size:15.5px}
+@media (max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.chart{max-width:300px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.menu{grid-template-columns:repeat(2,minmax(0,1fr))}.adab ul{columns:1}}
+@media (max-width:640px){.menu{grid-template-columns:minmax(0,1fr)}.tlw{--yw:0px}.ev{grid-template-columns:28px minmax(0,1fr)}.ev .yr{grid-column:2;text-align:left;padding:0 0 4px 8px}.ev .nd{grid-column:1;grid-row:1}.evc{grid-column:2;margin-left:8px}.tlw::before,.tlw::after,.tboat{left:14px}}
+
+/* ===== v3: lebih lega, alami, berkarakter. Konsep (peta kedalaman, perahu solu, lipatan ulos) tetap ===== */
+:root{--paper:#EFE9DA;--paper2:#E4DBC6;--lakeT:#DCE9E4;--ink2:#C21D2A;--lake:#1F5A73}
+body{overflow-x:clip}
+.blk{border-top:0;padding-block:clamp(76px,11vw,160px);position:relative;scroll-margin-top:90px}
+.blk::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:var(--lake);opacity:.4;
+ -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='12'><path d='M0 6 Q11 -1 22 6 T44 6' fill='none' stroke='black' stroke-width='2'/></svg>") repeat-x;
+ mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='12'><path d='M0 6 Q11 -1 22 6 T44 6' fill='none' stroke='black' stroke-width='2'/></svg>") repeat-x}
+#keliling::after{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1}
+#keliling::after{background-color:var(--lakeT);background-image:repeating-radial-gradient(circle at 88% 30%,transparent 0 34px,rgba(31,90,115,.1) 34px 36px)}
+.sh{display:none}
+.blk h2{margin-bottom:22px}
+.blk>p,.blk>.stage+*{max-width:60ch}
+/* bab: tautan teks biasa, tanpa nomor */
+.chap{background:rgba(228,239,240,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);gap:2px}
+.chap a b{display:none}
+.chap a{padding:6px 12px;border:0;border-radius:20px;letter-spacing:.04em}
+.chap a:hover{background:rgba(31,90,115,.12)}
+.chap a[aria-current="true"]{background:var(--ink);color:var(--paper);border:0}
+.chap a{padding:6px 10px;font-size:11.5px;letter-spacing:.02em}.chap{gap:4px}
+.top{padding-block:clamp(40px,7vw,96px) clamp(40px,6vw,80px)}
+.facts{border-top:0;gap:22px clamp(24px,5vw,64px);margin-top:34px;padding-top:0}
+.facts b{color:var(--lake)}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.6;max-width:44ch}
+/* petunjuk persinggahan: tanpa kotak */
+.stage{gap:clamp(32px,6vw,96px);margin-top:44px}
+.tk{background:none;border:0;padding:0;margin:0 0 22px}
+.tk+.tk{border-top:1px solid var(--line);padding-top:20px}
+.tk h4{font-size:clamp(20px,2vw,24px);letter-spacing:0}
+.panel{min-height:480px}
+.stops{padding-top:26px}
+.adab{border:0;border-left:4px solid var(--ink2);background:none;padding:2px 0 2px 24px;margin-top:56px}
+.adab summary{font-size:22px}
+/* lapo: daftar menu dua kolom, bukan kartu */
+.menu{display:block;columns:2;column-gap:clamp(36px,6vw,96px)}
+.dish{break-inside:avoid;background:none;border:0;border-bottom:1px dotted var(--ink);padding:24px 0;margin:0;gap:6px;position:relative}
+.dish:hover{transform:none}
+.dish h3{font-size:clamp(26px,2.6vw,34px);transition:translate .3s var(--ease),color .2s}
+.dish:hover h3{translate:8px 0;color:var(--ink2)}
+.dish .rare{background:none;color:var(--ink2);padding:0 0 0 14px;position:relative;letter-spacing:.08em}
+.dish .rare::before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--ink2)}
+.dish .pill{margin-top:6px}
+.chips{margin-bottom:34px}
+/* ulos: kain kertas dengan bayangan lipatan, garis aksen lebih tebal */
+.fold{max-width:none;margin-top:40px}
+.pn{border:0;background:#F8F3E6;box-shadow:0 22px 34px -26px rgba(0,0,0,.55);min-height:340px}
+.pn:nth-child(1){background:linear-gradient(90deg,#F8F3E6 70%,#E9E1CC)}.pn:nth-child(3){background:linear-gradient(270deg,#F8F3E6 70%,#E9E1CC)}
+.stripe{height:22px;border-bottom:0}
+.pn[style*="#fff"] .stripe{box-shadow:inset 0 0 0 2px var(--ink)}
+.note{background:none;border-left:4px solid var(--ink2);padding:6px 0 6px 20px;margin-top:36px}
+/* cerita: kolom teks lepas */
+.cards{display:block;columns:2;column-gap:clamp(36px,6vw,96px)}
+.cd,.mc{break-inside:avoid;background:none;border:0;border-top:3px solid var(--ink);padding:18px 0 0;margin:0 0 52px;transition:none}
+.cd:hover,.mc:hover{transform:none}
+.cd h3{font-size:clamp(26px,2.8vw,34px)}
+.bg{background:none;color:var(--ink2);padding:0;letter-spacing:.1em}.bg.fa{background:none;color:var(--lake)}
+.cd .fact{border-top:1px solid var(--line)}
+.mc q{font-size:clamp(24px,2.6vw,32px);padding-right:0}
+.mc .stamp{top:16px;right:0}
+/* linimasa */
+.evc{background:none;border:0;padding:0 0 10px;margin:0 0 26px 10px}
+.evc:hover{transform:none}.evc.d h3{font-style:italic}
+.evc h3{font-size:clamp(22px,2.4vw,30px)}
+.era{background:none;color:var(--lake);padding:0;font-size:13px;margin:46px 0 14px}
+.tlw::before{border-left-width:2px}
+/* kamus & rute */
+.kamus{gap:34px 30px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.kamus div{background:none;border:0;border-top:2px solid var(--ink);padding:14px 0 0}
+.kamus b{font-size:28px}
+.routes{gap:34px 40px}
+.routes div{background:none;border:0;border-top:2px solid var(--ink);padding:14px 0 0}
+.horas{margin-bottom:56px}
+.tbl{max-width:560px}
+.facts b{white-space:nowrap;font-size:clamp(24px,2.8vw,40px)}.facts span{display:block;line-height:1.5}
+@media (max-width:900px){.menu,.cards{columns:1}.blk{padding-block:68px}}
+
+/* lapo: foto 1:1 di kiri, teks di kanan, tombol rantang kecil */
+.dish{display:grid;grid-template-columns:clamp(96px,13vw,150px) minmax(0,1fr);gap:0 clamp(16px,2.4vw,28px);align-items:start}
+.dish .dt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dish .dph{aspect-ratio:1/1;width:100%;border:2px solid var(--ink);overflow:hidden;background:#F4F0E4;margin-top:4px}
+.dish .dph img{width:100%;height:100%;object-fit:cover;display:block}
+.dish .dph.empty{display:flex;align-items:center;justify-content:center;text-align:center;border-style:dashed;background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(0,0,0,.05) 9px 10px);font:500 11px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dish .pill{align-self:flex-start;margin-top:4px;padding:2px 9px;min-height:24px;font-size:10.5px;letter-spacing:.06em}
+@media (max-width:520px){.dish{grid-template-columns:84px minmax(0,1fr)}}
+
+/* === Proses menenun ulos: foto kecil, jelas === */
+.proses{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.stp{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;background:#F4F0E4;border:2px solid var(--ink);padding:10px;align-items:start;transition:transform .25s var(--ease)}
+.stp:hover{transform:translateY(-2px)}
+.pf{position:relative;width:116px;height:116px;padding:0;border:2px solid var(--ink);background:repeating-linear-gradient(45deg,#E4DCC6 0 6px,#ECE5D2 6px 12px);cursor:zoom-in;overflow:hidden;display:block}
+.pf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .35s var(--ease)}
+.pf:hover img{scale:1.07}
+.pf .no{position:absolute;left:0;top:0;z-index:2;background:var(--ink2);color:#fff;font:500 12px var(--f-mono);padding:2px 7px}
+.pf .ph{position:absolute;inset:0;display:grid;place-items:center;font:500 10px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;padding:6px}
+.stp h3{font:400 22px/1.1 var(--f-page);margin:0 0 2px}
+.stp .lc{font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);display:block}
+.stp p{margin:6px 0 0;font-size:15px;line-height:1.4}
+dialog.uz{border:2px solid var(--ink);padding:10px;background:#F4F0E4;max-width:min(92vw,720px)}
+.uz::backdrop{background:rgba(20,18,12,.72)}
+.uz img{display:block;max-width:100%;max-height:76vh;margin:0 auto}
+.uzc{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font:500 12.5px var(--f-mono);letter-spacing:.05em;text-transform:uppercase}
+@media (max-width:900px){.proses{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.stp{grid-template-columns:92px minmax(0,1fr)}.pf{width:92px;height:92px}}
+
+/* budaya */
+.axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0 28px;max-width:900px}
+.axes>div{border:2px solid var(--ink);background:#F4F0E4;padding:14px 18px}
+.axes h3{font:400 28px/1 var(--f-page);margin:4px 0 10px}
+.axes .mono{color:var(--ink2)}
+.axes ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px}
+.axes li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.axes li i{width:14px;height:14px;border:2px solid var(--ink);background:var(--c);flex:none;align-self:center}
+.bud{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.bc{background:#F4F0E4;border:2px solid var(--ink);display:flex;flex-direction:column;transition:translate .25s var(--ease)}
+.bc:hover{translate:0 -4px}
+.bph{aspect-ratio:4/3;border-bottom:2px dashed var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(0,0,0,.05) 9px 10px);font:500 11px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);overflow:hidden}
+.bph img{width:100%;height:100%;object-fit:cover;display:block}
+.bt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bt h3{font:400 30px/1 var(--f-page);margin:2px 0 0}
+.bt p{margin:0;font-size:15.5px}
+.bt .hook{font:italic 400 17px/1.35 var(--f-page);color:var(--lake)}
+.bt details{border-top:1px solid var(--line);padding-top:8px}
+.bt summary{cursor:pointer;font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);min-height:32px;display:flex;align-items:center}
+.bt details p{margin-top:6px;font-size:15px}
+.bt .conf{margin-top:auto}
+@media (max-width:640px){.axes{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.bc{transition:none}.bc:hover{translate:none}}
+
+
+/* ulos + proses menenun: satu bab, dua napas / one chapter, two beats */
+.weave-h{font:400 clamp(28px,3.2vw,42px)/1.1 var(--f-page);margin:clamp(56px,8vw,96px) 0 8px;color:var(--ink)}
+.weave-h::before{content:"";display:block;height:12px;width:min(260px,60%);margin-bottom:22px;border:2px solid var(--ink);background:linear-gradient(90deg,#A3221C 0 33.34%,#fff 33.34% 66.67%,#1B1B1B 66.67%)}
+.weave-p{margin:0 0 4px;max-width:62ch;color:var(--muted)}
+#ulos{margin-top:clamp(64px,9vw,120px)}
+#ulos .weave-h:first-child{margin-top:0}
+#ulos .note{margin-top:clamp(40px,6vw,64px)}
+#ulos .weave-h.sub{border-top:2px dashed var(--line);padding-top:clamp(36px,5vw,56px)}
+#ulos .weave-h.sub::before{display:none}
+
+/* ===== bagian bawah: jalur ulos tiga warna ===== */
+body[data-etape="toba"] .rvw{background:none}
+body[data-etape="toba"] .rvw h2{font-family:var(--f-page);font-weight:400}
+body[data-etape="toba"] .rv-avg{font:400 clamp(56px,7.4vw,92px)/1 var(--f-page);color:var(--lake)}
+body[data-etape="toba"] .rv-item,body[data-etape="toba"] .rv-card{background:#F4F0E4;border:2px solid var(--ink);border-radius:0;box-shadow:none}
+body[data-etape="toba"] .rv-item::before,body[data-etape="toba"] .rv-card::before{content:"";display:block;height:12px;border-bottom:2px solid var(--ink);background:linear-gradient(90deg,#A3221C 0 33.34%,#fff 33.34% 66.67%,#1B1B1B 66.67%)}
+body[data-etape="toba"] .rv-item::before{margin:-14px -16px 12px}
+body[data-etape="toba"] .rv-card::before{margin:calc(-1*clamp(16px,3vw,28px)) calc(-1*clamp(16px,3vw,28px)) 16px}
+body[data-etape="toba"] .rv-name,body[data-etape="toba"] .rv-card h3{font-family:var(--f-page);font-weight:400}
+body[data-etape="toba"] .rv-tag{border-color:var(--ink2);color:var(--ink2);border-radius:0}
+body[data-etape="toba"] .finale{margin-bottom:22px}
+body[data-etape="toba"] .finale .btn{position:relative;background:var(--lake);color:#fff;border:2px solid var(--ink);border-radius:0}
+body[data-etape="toba"] .finale .btn::after{content:"";position:absolute;left:6px;right:6px;top:100%;height:12px;background:repeating-linear-gradient(90deg,var(--ink2) 0 2px,transparent 2px 6px)}
+
+/* ===== nuansa danau: air, kabut, kedalaman (beda dari batu Nias) ===== */
+:root{--paper:#E4EFF0;--paper2:#CFE2E6;--ink:#10303F;--text:#10303F;--muted:#4A6672;--line:rgba(16,48,63,.2);--lake:#1F6F8B;--lakeT:#D3E8EA}
+body{background:linear-gradient(180deg,#EAF4F3 0,#DCEBEC 22%,#C9DFE4 55%,#AFCFD8 100%);background-attachment:scroll;color:var(--text)}
+.blk{border-top:0;position:relative}
+.blk::before{content:"";position:absolute;left:0;right:0;top:-7px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 7Q15 0 30 7T60 7T90 7T120 7' fill='none' stroke='%231F6F8B' stroke-width='2' opacity='.6'/%3E%3C/svg%3E") repeat-x;animation:ripl 9s linear infinite}
+@keyframes ripl{to{background-position-x:120px}}
+.top h1 .b{background:linear-gradient(180deg,#1F6F8B 25%,#7DBBCB 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top::after{content:"";position:absolute;left:-10vw;right:-10vw;bottom:0;height:120px;background:linear-gradient(transparent,rgba(31,111,139,.16));pointer-events:none}
+@media (prefers-reduced-motion:reduce){.blk::before{animation:none}}
+
+/* misi: langkah jelas, kartu petunjuk, titik persinggahan berdenyut saat misi aktif */
+.how3{counter-reset:h;list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.how3 li{counter-increment:h;display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.35;color:var(--muted)}
+.how3 li::before{content:counter(h);flex:none;display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--ink);font:700 12px var(--f-mono);color:var(--ink);background:transparent}
+#mis[data-s="0"] .how3 li:nth-child(1),#mis[data-s="1"] .how3 li:nth-child(n+2){color:var(--ink)}
+#mis[data-s="0"] .how3 li:nth-child(1)::before,#mis[data-s="1"] .how3 li:nth-child(n+2)::before{background:var(--ink2);border-color:var(--ink2);color:#fff}
+#mis[data-s="1"] .how3 li:nth-child(1)::before{content:"\2713";background:var(--lake);border-color:var(--lake);color:#fff}
+#mis .mq{border-left:4px solid var(--lake);padding-left:14px;font:400 clamp(17px,2vw,20px)/1.4 var(--f-page);font-weight:400}
+#mis .mq .cl{display:block;font:700 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+#mis .mq .tp{display:block;margin-top:6px;font:500 13px var(--f-mono);color:var(--muted)}
+#mis.shk{animation:shk .4s}
+@keyframes shk{20%{translate:-6px 0}40%{translate:6px 0}60%{translate:-4px 0}80%{translate:4px 0}}
+#dial.ask #pins [data-i]{animation:pinp 1.6s ease-out infinite}
+@keyframes pinp{0%{box-shadow:0 0 0 0 rgba(194,29,42,.55)}100%{box-shadow:0 0 0 14px rgba(194,29,42,0)}}
+@media (max-width:640px){.how3{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media (prefers-reduced-motion:reduce){#mis.shk,#dial.ask #pins [data-i]{animation:none}}
+
+#mis[data-s="1"] .how3{display:none}
+#mis .mmsg{min-height:1.5em;margin-top:8px}
+#mis{background:var(--paper);box-shadow:0 10px 24px -14px rgba(16,48,63,.5)}
+</style>
+
+
+</head>
+<body  data-etape="toba" >
+<a class="skip" href="#keliling">Lompat ke peta danau / Skip to the lake chart</a>
+<header class="bar"><div class="wrap">
+ <a class="brand" href="index.html"><i>SL</i><span>Singgah Lah</span></a>
+ <nav aria-label="Utama">
+  <a class="pill" href="index.html"><span data-l="id">Beranda</span><span data-l="en">Home</span></a>
+  <button class="pill" type="button" data-setlang="id" aria-pressed="true">ID</button>
+  <button class="pill" type="button" data-setlang="en" aria-pressed="false">EN</button>
+ </nav></div></header>
+
+<main>
+ <div class="wrap">
+  <section class="top" aria-labelledby="h1">
+   <!-- peta kedalaman yang "bernapas" pelan / slow-breathing depth contours (idle state) -->
+   <img class="chart" src="img/toba-danau.png" width="745" height="690" alt="" aria-hidden="true" decoding="async">
+   <div class="tcol"><div class="hi">Horas!</div>
+   <h1 id="h1"><span class="s"><span data-l="id">kaldera</span><span data-l="en">caldera</span></span><span class="b">Toba</span></h1>
+   <p class="lede"><span data-l="id">Kaldera supervolcano yang terisi air, dengan Pulau Samosir terangkat di tengahnya. Tujuh persinggahan mengelilingi danau, dari tebing utara di Tongging sampai kampung penenun di barat.</span><span data-l="en">A supervolcano caldera filled with water, with Samosir Island pushed up in its middle. Seven stops circle the lake, from the northern cliff at Tongging to the weavers’ villages in the west.</span></p>
+   <p class="jump2"><a class="pill" href="#linimasa"><span data-l="id">Baca linimasanya →</span><span data-l="en">Read the timeline →</span></a><a class="pill" href="#salah"><span data-l="id">Danau Toba di Medan? →</span><span data-l="en">Lake Toba in Medan? →</span></a></p>
+   <div class="facts" role="list">
+    <div role="listitem"><b>±75.000</b><span><span data-l="id">tahun lalu meletus</span><span data-l="en">years since the eruption</span></span></div>
+    <div role="listitem"><b>904 m</b><span><span data-l="id">di atas laut</span><span data-l="en">above sea level</span></span></div>
+    <div role="listitem"><b>±505 m</b><span><span data-l="id">kedalaman maks.</span><span data-l="en">max. depth</span></span></div>
+    <div role="listitem"><b>100×30</b><span><span data-l="id">km, panjang × lebar</span><span data-l="en">km, length × width</span></span></div>
+   </div>
+   <p class="conf" style="margin-top:8px"><span data-l="id">Keyakinan Kuat. Ukuran bervariasi tipis antar sumber (kedalaman 505 sampai 508 m).</span><span data-l="en">Strong confidence. Figures vary slightly between sources (depth 505 to 508 m).</span></p></div>
+  </section>
+ </div>
+ <nav class="chap" id="chap" aria-label="Bab / Chapters"></nav>
+ <div class="wrap">
+
+  <section class="blk" id="keliling" aria-labelledby="k-h">
+   <h2 id="k-h"><span data-l="id">Keliling danau</span><span data-l="en">Around the lake</span></h2>
+   <p style="max-width:60ch"><span data-l="id">Peta skema, bukan skala. Ketuk sebuah persinggahan, atau pakai tombol panah, dan perahu solu akan melaju ke sana.</span><span data-l="en">A schematic chart, not to scale. Tap a stop, or use the arrow keys, and the solu boat sails there.</span></p>
+   <!-- MISI: kartu misi tepat di atas peta supaya petunjuk dan titik persinggahan terlihat bersamaan / mission card sits right above the chart so clue and stops are visible together -->
+   <div class="mis" id="mis" style="margin:16px 0 20px">
+    <div class="mhd"><b><span data-l="id">Misi: Tebak persinggahan</span><span data-l="en">Mission: Guess the stop</span></b><span id="mp"></span><button class="btn" type="button" id="mgo"><span data-l="id">Mulai misi</span><span data-l="en">Start mission</span></button></div>
+    <ol class="how3" id="how3"><li><span data-l="id">Tekan <b>Mulai misi</b></span><span data-l="en">Press <b>Start mission</b></span></li><li><span data-l="id">Baca <b>petunjuk</b></span><span data-l="en">Read the <b>clue</b></span></li><li><span data-l="id">Ketuk <b>titik persinggahan</b> yang cocok di peta atau daftar</span><span data-l="en">Tap the matching <b>stop</b> on the chart or list</span></li></ol><p class="mq" id="mq"><span data-l="id">Baca petunjuk, lalu ketuk titik persinggahan yang cocok. Perahu solu (perahu dayung besar Batak) akan berlayar ke sana. 3 tepat = 1 cap paspor.</span><span data-l="en">Read the clue, then tap the stop that fits. The solu boat (the big Batak rowing boat) sails there. 3 right = 1 passport stamp.</span></p>
+    <p class="mmsg" id="mm" aria-live="polite"></p>
+   </div>
+   <div class="stage">
+    <div class="dial" id="dial">
+     <svg viewBox="0 0 400 400" aria-hidden="true">
+      <circle class="ring" cx="200" cy="200" r="165"/>
+      <g transform="rotate(40 200 200)"><ellipse class="lk f" cx="200" cy="200" rx="104" ry="34"/><ellipse class="lk" cx="200" cy="200" rx="86" ry="27"/><ellipse class="lk" cx="200" cy="200" rx="68" ry="20"/><ellipse class="isl" cx="198" cy="200" rx="44" ry="17"/></g>
+      <g id="boat"><g class="bob"><path d="M-13 0 Q0 10 13 0 L10 -4 H-10Z"/><path d="M-1 -4 V-13 L7 -6Z"/></g></g>
+     </svg>
+     <div id="pins" role="group" aria-label="Persinggahan / Stops"></div>
+     <div class="dcap" id="dcap"></div>
+    </div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+   </div>
+   <div class="stops" id="stops" aria-label="Daftar persinggahan / Stop list"></div>
+   <details class="adab" open>
+    <summary><span data-l="id">Adab berkunjung</span><span data-l="en">Visiting etiquette</span></summary>
+    <ul>
+     <li><span data-l="id">Minta izin sebelum masuk area rumah atau memotret kegiatan pribadi warga di pemukiman adat.</span><span data-l="en">Ask permission before entering a house compound or photographing residents’ private activities in traditional villages.</span></li>
+     <li><span data-l="id">Pertunjukan Sigale-gale untuk wisata boleh ditonton, difoto, dan diikuti manortor. Aturan foto untuk bagian sakral gondang, ulos, dan ritual lain tidak ditemukan di sumber, jadi ikuti arahan penyelenggara.</span><span data-l="en">Tourist Sigale-gale shows may be watched, photographed and joined in manortor. Written photo rules for sacred gondang, ulos and other rituals are not found in the sources, so follow the organisers’ lead.</span></li>
+     <li><span data-l="id">Mangokal holi, pemindahan tulang leluhur, adalah upacara sangat sakral di bawah pengawasan gereja bagi keluarga Kristen. Ia bukan tontonan.</span><span data-l="en">Mangokal holi, moving ancestors’ bones, is a deeply sacred ceremony, supervised by the church for Christian families. It is not a spectacle.</span></li>
+     <li><span data-l="id">Motif gorga dan tiga warnanya jangan dipakai sebagai hiasan tanpa memahami maknanya. Situs ini hanya memakainya sebagai garis aksen.</span><span data-l="en">Do not use gorga motifs and their three colours as decoration without understanding their meaning. This site uses them only as accent stripes.</span></li>
+    </ul>
+   </details>
+  </section>
+
+  <section class="blk" id="linimasa" aria-labelledby="t-h">
+   <h2 id="t-h"><span data-l="id">Linimasa</span><span data-l="en">Timeline</span></h2>
+   <p><span data-l="id">Dari letusan purba sampai kampung ulos hari ini. Perahu mengikuti skrolmu. Tombol “Di peta” membawamu ke persinggahannya di danau.</span><span data-l="en">From the ancient eruption to today’s ulos villages. The boat follows your scroll. The “On the map” button takes you to its stop on the lake.</span></p>
+   <div class="tlw" id="tlw"><svg class="tboat" id="tboat" viewBox="-16 -16 32 26" aria-hidden="true"><g class="bob"><path d="M-13 0 Q0 10 13 0 L10 -4 H-10Z"/><path d="M-1 -4 V-13 L7 -6Z"/></g></svg><ol class="tl" id="tl"></ol></div>
+  </section>
+  <section class="blk" id="salah" aria-labelledby="m-h">
+   <h2 id="m-h"><span data-l="id">Salah kaprah</span><span data-l="en">Common misconceptions</span></h2>
+   <p><span data-l="id">Hal-hal yang sering dibawa pendatang, diluruskan warga setempat. Ketuk kartu untuk meluruskan.</span><span data-l="en">Things visitors often bring along, set straight by locals. Tap a card to set it straight.</span></p>
+   <div class="cards" id="myths"></div>
+  </section>
+
+
+  <section class="blk" id="cerita" aria-labelledby="c-h">
+   <h2 id="c-h"><span data-l="id">Legenda dan fakta</span><span data-l="en">Legend and fact</span></h2>
+   <p style="max-width:60ch"><span data-l="id">Setiap kartu memisahkan tutur lisan dari yang tercatat. Ketuk untuk membuka faktanya.</span><span data-l="en">Each card separates oral tradition from the record. Tap to open the fact.</span></p>
+   <div class="cards" id="cards"></div>
+  </section>
+  <section class="blk" id="lapo" aria-labelledby="l-h">
+   <h2 id="l-h">Lapo</h2>
+   <p style="max-width:60ch"><span data-l="id">Sembilan sajian, dimulai dari makanan lokal yang jarang disorot. Saring menurut status halal sebelum memilih.</span><span data-l="en">Nine dishes, starting with a local food seldom noticed. Filter by halal status before you choose.</span></p>
+   <div class="chips" id="chips" role="group" aria-label="Saring / Filter"></div>
+   <div class="menu" id="menu"></div>
+   <p class="conf" style="margin-top:14px"><span data-l="id">Harga dan status halal cepat berubah. Nama warung yang masih beroperasi sebagian besar tidak ditemukan di riset.</span><span data-l="en">Prices and halal status change quickly. Most currently operating stall names are not found in the research.</span></p>
+  </section>
+
+  <section class="blk" id="budaya" aria-labelledby="bd-h">
+   <h2 id="bd-h"><span data-l="id">Adat dan budaya</span><span data-l="en">Custom and culture</span></h2>
+   <p style="max-width:62ch"><span data-l="id">Tujuh tradisi di sekitar danau ini tampak berbeda, tetapi berpegang pada dua poros yang sama: hubungan ke atas dengan Debata Mulajadi Na Bolon, dan hubungan ke samping lewat Dalihan Na Tolu.</span><span data-l="en">The seven traditions around this lake look different, yet hang on the same two axes: the vertical bond with Debata Mulajadi Na Bolon, and the horizontal bond of Dalihan Na Tolu.</span></p>
+   <div class="axes">
+    <div><span class="mono"><span data-l="id">poros vertikal</span><span data-l="en">vertical axis</span></span><h3><span data-l="id">Tiga dunia</span><span data-l="en">Three worlds</span></h3>
+     <ul><li style="--c:#fff"><i></i><b>Banua Ginjang</b> <span data-l="id">dunia atas</span><span data-l="en">upper world</span></li><li style="--c:#A3221C"><i></i><b>Banua Tonga</b> <span data-l="id">dunia manusia</span><span data-l="en">human world</span></li><li style="--c:#1B1B1B"><i></i><b>Banua Toru</b> <span data-l="id">dunia bawah</span><span data-l="en">lower world</span></li></ul></div>
+    <div><span class="mono"><span data-l="id">poros horizontal</span><span data-l="en">horizontal axis</span></span><h3>Dalihan Na Tolu</h3>
+     <ul><li><b>Somba</b> <span data-l="id">marhula-hula: hormat kepada pemberi istri</span><span data-l="en">marhula-hula: honour the wife-givers</span></li><li><b>Manat</b> <span data-l="id">mardongan tubu: jaga kerukunan semarga</span><span data-l="en">mardongan tubu: keep peace within the clan</span></li><li><b>Elek</b> <span data-l="id">marboru: lembut kepada pihak menantu</span><span data-l="en">marboru: be gentle with the wife-takers</span></li></ul></div>
+   </div>
+   <div class="bud">
+<article class="bc"><div class="bph"><span><span data-l="id">foto</span><span data-l="en">photo</span><br>4:3</span></div><div class="bt"><span class="bg"><span data-l="id">Arsitektur</span><span data-l="en">Architecture</span></span><h3>Rumah Bolon dan Gorga</h3><p class="hook"><span data-l="id">Rumah besar yang dianggap berjiwa</span><span data-l="en">A great house that is believed to have a soul</span></p><p><span data-l="id">Atap melengkung adalah Banua Ginjang, tempat benda pusaka. Badan rumah adalah Banua Tonga, tempat hidup sehari-hari. Kolong setinggi 1,5 sampai 2 m adalah Banua Toru, kandang kerbau dan ruang menenun. Tidak ada sebatang paku pun: hanya pasak kayu, rotan, dan ijuk.</span><span data-l="en">The curved roof is Banua Ginjang, home of heirlooms. The body of the house is Banua Tonga, where daily life happens. The 1.5 to 2 m space underneath is Banua Toru, a buffalo pen and weaving room. Not a single nail: only wooden pegs, rattan and palm fibre.</span></p><details><summary><span data-l="id">Lebih dalam</span><span data-l="en">Go deeper</span></summary><p><span data-l="id">Tiang bertumpu di atas batu ojahan tanpa ditanam, jadi boleh bergeser pelan saat gempa. Pintunya rendah supaya tamu menunduk. Gorga memakai tiga warna: merah, putih, hitam. Singa-singa dan ulu paung dipasang sebagai penjaga.</span><span data-l="en">Posts rest on flat ojahan stones without being buried, so they can slide slightly in an earthquake. The doorway is low so guests bow. Gorga uses three colours: red, white, black. Singa-singa and ulu paung stand guard.</span></p></details><p class="conf"><span data-l="id">Keyakinan: Kuat</span><span data-l="en">Confidence: Strong</span></p></div></article>
+<article class="bc"><div class="bph"><span><span data-l="id">foto</span><span data-l="en">photo</span><br>4:3</span></div><div class="bt"><span class="bg"><span data-l="id">Musik dan tari</span><span data-l="en">Music and dance</span></span><h3>Tor-tor dan Gondang</h3><p class="hook"><span data-l="id">Menari setelah meminta izin kepada pemusik</span><span data-l="en">Dancing only after asking the musicians</span></p><p><span data-l="id">Tor-tor diiringi gondang sabangunan, ansambel delapan instrumen: taganing, gordang, sarune bolon, empat ogung, dan hesek. Sebelum menari, penari mangido gondang, meminta lagu kepada pemusik (pargonsi), yang duduk lebih tinggi daripada penari.</span><span data-l="en">Tor-tor is played with gondang sabangunan, an eight-instrument ensemble: taganing, gordang, sarune bolon, four ogung gongs and a hesek. Before dancing, dancers mangido gondang, asking the musicians (pargonsi) for a tune. The musicians sit higher than the dancers.</span></p><details><summary><span data-l="id">Lebih dalam</span><span data-l="en">Go deeper</span></summary><p><span data-l="id">Tangan kanan di atas tangan kiri berarti suami melindungi istri. Tangan tidak boleh diangkat melewati bahu karena dianggap sombong. Telapak ditangkupkan untuk hormat (manomba), ditengadahkan untuk memohon berkat (maneanea), dan dibentangkan untuk memberi berkat (mamasu-masu).</span><span data-l="en">Right hand over left means a husband protects his wife. Hands must not rise above the shoulders, which reads as arrogant. Palms pressed together show respect (manomba), turned up to ask for blessing (maneanea), and spread to give it (mamasu-masu).</span></p></details><p class="conf"><span data-l="id">Keyakinan: Kuat</span><span data-l="en">Confidence: Strong</span></p></div></article>
+<article class="bc"><div class="bph"><span><span data-l="id">foto</span><span data-l="en">photo</span><br>4:3</span></div><div class="bt"><span class="bg"><span data-l="id">Boneka kayu</span><span data-l="en">Wooden puppet</span></span><h3>Sigale-gale</h3><p class="hook"><span data-l="id">Boneka yang menari di samping peti</span><span data-l="en">The puppet that danced beside the coffin</span></p><p><span data-l="id">Boneka kayu seukuran orang dewasa dari Samosir. Dulu ia bagian upacara papurpur sapata bagi orang yang wafat tanpa anak laki-laki, menari tor-tor sebagai pengganti ahli waris. Kini ia tampil untuk wisatawan di Tomok dan Simanindo, digerakkan dua dalang dengan tali dari belakang.</span><span data-l="en">A life-size wooden puppet from Samosir. It was once part of the papurpur sapata rite for people who died without a son, dancing tor-tor as a stand-in heir. Today it performs for visitors in Tomok and Simanindo, worked from behind by two puppeteers with strings.</span></p><details><summary><span data-l="id">Lebih dalam</span><span data-l="en">Go deeper</span></summary><p><span data-l="id">Asal-usulnya punya dua versi: Raja Rahat dan putranya Manggale, atau pemahat Datu Panggana dan Nai Manggale. Pada 1930-an Raja Gayus Rumahorbo membuat mata boneka bisa meneteskan air. Satu pentas wisata dilaporkan sekitar Rp80.000, bisa berubah.</span><span data-l="en">Two origin tales exist: King Rahat and his son Manggale, or the carver Datu Panggana and Nai Manggale. In the 1930s Raja Gayus Rumahorbo made the puppet’s eyes shed water. A tourist show was reported at about Rp80,000, which may change.</span></p></details><p class="conf"><span data-l="id">Keyakinan: Sedang</span><span data-l="en">Confidence: Medium</span></p></div></article>
+<article class="bc"><div class="bph"><span><span data-l="id">foto</span><span data-l="en">photo</span><br>4:3</span></div><div class="bt"><span class="bg"><span data-l="id">Pelayaran</span><span data-l="en">Voyaging</span></span><h3>Mangebang Solu Bolon</h3><p class="hook"><span data-l="id">Perahu besar yang tidak boleh menyentuh tanah</span><span data-l="en">The great boat that must not touch the ground</span></p><p><span data-l="id">Solu bolon adalah perahu dayung raksasa yang mengangkut puluhan orang. Mangebang adalah peluncurannya yang pertama ke danau, dengan doa keselamatan. Dari hutan sampai tepi danau lambungnya dipikul bergantian, dan bila pemikul beristirahat, perahu ditopang balok.</span><span data-l="en">The solu bolon is a giant paddled boat that carries dozens of people. Mangebang is its first launch onto the lake, with prayers for safe passage. From forest to shore the hull is carried by turns, and when the bearers rest, it is propped on beams.</span></p><details><summary><span data-l="id">Lebih dalam</span><span data-l="en">Go deeper</span></summary><p><span data-l="id">Marga Simatupang membuat tujuh solu bolon pada 2013: 333 pemikul, 3.333 ulos, 77 penenun. Tradisi ini hidup lagi lewat Festival Danau Toba dan lomba dayung di Baktiraja. Jenis kayu dan cara sambungan papan tidak ditemukan di riset.</span><span data-l="en">The Simatupang clan built seven solu bolon in 2013: 333 bearers, 3,333 ulos, 77 weavers. The tradition lives again through the Lake Toba Festival and rowing races at Baktiraja. The wood species and plank joinery were not found in the research.</span></p></details><p class="conf"><span data-l="id">Keyakinan: Sedang</span><span data-l="en">Confidence: Medium</span></p></div></article>
+<article class="bc"><div class="bph"><span><span data-l="id">foto</span><span data-l="en">photo</span><br>4:3</span></div><div class="bt"><span class="bg"><span data-l="id">Kearifan perairan</span><span data-l="en">Lake wisdom</span></span><h3>Mardoton</h3><p class="hook"><span data-l="id">Menjaring dengan mata jaring yang sengaja besar</span><span data-l="en">Netting with a deliberately wide mesh</span></p><p><span data-l="id">Nelayan tradisional (pandaram) memakai jaring doton dari kain bermata besar supaya ikan kecil lolos dan tangkapan bisa diangkat hidup. Pusatnya di Desa Tuktuk Siadong, Samosir. Sebelum menurunkan perahu, mereka berdoa dan mempersembahkan sesajen kepada Namboru Saneang Naga Laut.</span><span data-l="en">Traditional fishers (pandaram) use doton nets of cloth with a wide mesh so small fish slip through and the catch can be lifted alive. The centre is Tuktuk Siadong village, Samosir. Before launching their boats they pray and make offerings to Namboru Saneang Naga Laut.</span></p><details><summary><span data-l="id">Lebih dalam</span><span data-l="en">Go deeper</span></summary><p><span data-l="id">Perayaannya jatuh pada Bulan Sipaha Sada, bulan pertama kalender Batak. Pelampung ramo menjaga letak jaring, tetapi jarak antar-ramo dan ukuran mata jaring tidak tercatat. Festival Mardoton kini juga memuat edukasi ekosistem dan pelepasan benih ikan.</span><span data-l="en">It is celebrated in Bulan Sipaha Sada, the first month of the Batak calendar. Ramo floats keep the net in place, but the spacing between ramo and the mesh size are not recorded. The Mardoton Festival now also offers ecosystem lessons and fish-seed releases.</span></p></details><p class="conf"><span data-l="id">Keyakinan: Sedang</span><span data-l="en">Confidence: Medium</span></p></div></article>
+<article class="bc"><div class="bph"><span><span data-l="id">foto</span><span data-l="en">photo</span><br>4:3</span></div><div class="bt"><span class="bg"><span data-l="id">Upacara kurban</span><span data-l="en">Sacrificial rite</span></span><h3>Mangalahat Horbo</h3><p class="hook"><span data-l="id">Kerbau, tiang hariara, dan tarian melingkar</span><span data-l="en">Buffalo, the hariara pole, and a circling dance</span></p><p><span data-l="id">Kerbau ditambatkan pada tiang borotan dari kayu hariara, pohon kosmis. Pemuka adat berdoa (tonggo-tonggo), seluruh kerabat menari mengelilinginya dengan gondang, lalu kerbau disembelih dan dagingnya dibagi menurut kedudukan (jambar juhut). Ritual ini hadir di pesta bius, upacara saur matua, dan perayaan Parmalim.</span><span data-l="en">The buffalo is tethered to a borotan pole of hariara wood, the cosmic tree. An elder prays (tonggo-tonggo), all kin dance around it to gondang, then the buffalo is slaughtered and the meat shared by standing (jambar juhut). The rite appears at bius feasts, saur matua funerals and Parmalim festivals.</span></p><details><summary><span data-l="id">Lebih dalam</span><span data-l="en">Go deeper</span></summary><p><span data-l="id">Di pesta pernikahan, rahang untuk hula-hula, dagu untuk boru, dan pangkal ekor untuk tuan rumah. Kini ia jarang dilakukan, dan pada acara Kristen lebih dipahami sebagai hidangan adat. Bagi keluarga Muslim, jambar bisa diganti kambing.</span><span data-l="en">At weddings the jaw goes to the hula-hula, the chin to the boru, and the tail base to the host. It is now rarer, and at Christian events it is understood more as a customary meal. For Muslim families the share can be a goat.</span></p></details><p class="conf"><span data-l="id">Keyakinan: Sedang</span><span data-l="en">Confidence: Medium</span></p></div></article>
+   </div>
+   <div class="ulos-part" id="ulos">
+   <h3 class="weave-h" id="u-h"><span data-l="id">Ulos, kain yang menghangatkan</span><span data-l="en">Ulos, the cloth that warms</span></h3>
+   <p style="max-width:62ch"><span data-l="id">Dua poros tadi bisa kamu pegang pada selembar kain. Ulos berarti selimut, salah satu dari tiga sumber kehangatan manusia selain matahari dan api. Tiga lipatan ini memakai tiga warna dasar (tiga bolit) dan Dalihan Na Tolu, jalinan tiga unsur kekerabatan. Buka dan lipat lembarnya, lalu ikuti bagaimana selembar ulos lahir dari benang.</span><span data-l="en">You can hold those two axes in a single cloth. Ulos means blanket, one of three sources of human warmth besides the sun and fire. These three folds follow the three base colours (tiga bolit) and Dalihan Na Tolu, the weave of three kinship roles. Unfold and fold the sheet, then follow how an ulos is born from yarn.</span></p>
+   <div class="fold" id="fold" style="margin-top:20px">
+    <article class="pn" style="--c:#1B1B1B"><div class="stripe"></div><h3>Hula-hula</h3><span class="mono"><span data-l="id">warna hitam · dunia bawah</span><span data-l="en">black · the lower world</span></span><p><span data-l="id">Hitam melambangkan kerahasiaan, wibawa, dan keteguhan, serta wakil Banua Toru, dunia roh leluhur. Pada ulos ia menjadi kain dasar.</span><span data-l="en">Black stands for secrecy, authority and steadfastness, and for Banua Toru, the world of ancestral spirits. In ulos it is the base cloth.</span></p><p class="conf"><span data-l="id">Warna: Kuat. Peran kerabat: perlu diverifikasi penutur.</span><span data-l="en">Colour: Strong. Kin role: to be verified by speakers.</span></p></article>
+    <article class="pn" style="--c:#fff"><div class="stripe"></div><h3>Dongan tubu</h3><span class="mono"><span data-l="id">warna putih · dunia atas</span><span data-l="en">white · the upper world</span></span><p><span data-l="id">Putih berarti kesucian dan ketulusan, wakil Banua Ginjang, dunia para dewa, dan unsur dongan sabutuha. Di ulos ia biasanya garis pembatas antara merah dan hitam.</span><span data-l="en">White means purity and sincerity, for Banua Ginjang, the world of the gods, and the dongan sabutuha role. In ulos it is usually the dividing line between red and black.</span></p><p class="conf"><span data-l="id">Warna: Kuat. Peran kerabat: perlu diverifikasi penutur.</span><span data-l="en">Colour: Strong. Kin role: to be verified by speakers.</span></p></article>
+    <article class="pn" style="--c:#A3221C"><div class="stripe"></div><h3>Boru</h3><span class="mono"><span data-l="id">warna merah · dunia tengah</span><span data-l="en">red · the middle world</span></span><p><span data-l="id">Merah berarti kekuatan dan keberanian, wakil Banua Tonga, dunia manusia. Dipilih untuk momen yang menuntut keteguhan hati, seperti pernikahan.</span><span data-l="en">Red means strength and courage, for Banua Tonga, the human world. Chosen for moments that need resolve, such as weddings.</span></p><p class="conf"><span data-l="id">Warna: Kuat. Peran kerabat: perlu diverifikasi penutur.</span><span data-l="en">Colour: Strong. Kin role: to be verified by speakers.</span></p></article>
+   </div>
+   <div style="margin-top:14px"><button class="btn ghost" type="button" id="foldBtn" aria-expanded="true" aria-controls="fold"><span data-l="id">Lipat</span><span data-l="en">Fold</span></button></div>
+
+   <h3 class="weave-h sub" id="pr-h"><span data-l="id">Dari benang ke selembar kain</span><span data-l="en">From yarn to a finished cloth</span></h3>
+   <p class="weave-p"><span data-l="id">Delapan tahap menenun ulos. Ketuk foto untuk memperbesar.</span><span data-l="en">Eight steps of weaving an ulos. Tap a photo to enlarge it.</span></p>
+   <ol class="proses">
+    <li class="stp"><button class="pf" type="button" data-z="1" aria-label="Perbesar foto tahap 1 / Enlarge photo of step 1"><span class="ph"><span data-l="id">foto menyusul</span><span data-l="en">photo soon</span></span><img src="img/proses-ulos-1.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="no">1</span></button>
+     <div><h3><span data-l="id">Perendaman dan perapian benang</span><span data-l="en">Soaking and tidying the yarn</span></h3><p><span data-l="id">Benang direndam (biasanya dalam air saringan nasi) agar kuat dan tidak lembek, lalu dikeringkan dan disikat supaya rapi.</span><span data-l="en">The yarn is soaked (usually in rice-rinsing water) so it is strong and not limp, then dried and brushed until tidy.</span></p></div></li>
+    <li class="stp"><button class="pf" type="button" data-z="2" aria-label="Perbesar foto tahap 2 / Enlarge photo of step 2"><span class="ph"><span data-l="id">foto menyusul</span><span data-l="en">photo soon</span></span><img src="img/proses-ulos-2.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="no">2</span></button>
+     <div><h3><span data-l="id">Pewarnaan benang</span><span data-l="en">Dyeing the yarn</span></h3><p><span data-l="id">Benang dicelupkan ke dalam pewarna alami (tumbuhan) atau pewarna tekstil, kemudian dijemur hingga kering.</span><span data-l="en">The yarn is dipped in natural plant dyes or textile dyes, then dried in the sun.</span></p></div></li>
+    <li class="stp"><button class="pf" type="button" data-z="3" aria-label="Perbesar foto tahap 3 / Enlarge photo of step 3"><span class="ph"><span data-l="id">foto menyusul</span><span data-l="en">photo soon</span></span><img src="img/proses-ulos-3.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="no">3</span></button>
+     <div><h3><span data-l="id">Pengikatan motif</span><span data-l="en">Tying the motif</span></h3><span class="lc">gatip</span><p><span data-l="id">Bagian tertentu pada benang diikat sebelum diwarnai atau ditenun agar membentuk pola motif yang diinginkan.</span><span data-l="en">Certain sections of yarn are tied before dyeing or weaving so they form the intended pattern.</span></p></div></li>
+    <li class="stp"><button class="pf" type="button" data-z="4" aria-label="Perbesar foto tahap 4 / Enlarge photo of step 4"><span class="ph"><span data-l="id">foto menyusul</span><span data-l="en">photo soon</span></span><img src="img/proses-ulos-4.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="no">4</span></button>
+     <div><h3><span data-l="id">Penggulungan benang</span><span data-l="en">Winding the yarn</span></h3><span class="lc">masorha</span><p><span data-l="id">Benang yang sudah siap digulung secara teratur menggunakan alat pemintal atau penggulung (pasorha).</span><span data-l="en">The ready yarn is wound neatly with a spinning or winding tool (pasorha).</span></p></div></li>
+    <li class="stp"><button class="pf" type="button" data-z="5" aria-label="Perbesar foto tahap 5 / Enlarge photo of step 5"><span class="ph"><span data-l="id">foto menyusul</span><span data-l="en">photo soon</span></span><img src="img/proses-ulos-5.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="no">5</span></button>
+     <div><h3><span data-l="id">Penganiaian benang</span><span data-l="en">Arranging the warp</span></h3><span class="lc">matubobok / ani</span><p><span data-l="id">Benang disusun dan diuntaikan memanjang sesuai ukuran panjang kain serta susunan warna motif.</span><span data-l="en">The yarn is laid out lengthwise to the cloth’s length and the colour order of the motif.</span></p></div></li>
+    <li class="stp"><button class="pf" type="button" data-z="6" aria-label="Perbesar foto tahap 6 / Enlarge photo of step 6"><span class="ph"><span data-l="id">foto menyusul</span><span data-l="en">photo soon</span></span><img src="img/proses-ulos-6.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="no">6</span></button>
+     <div><h3><span data-l="id">Pemasangan pada alat tenun</span><span data-l="en">Setting up the loom</span></h3><span class="lc">mangaras</span><p><span data-l="id">Untaian benang lungsin dipasang dan direntangkan pada alat tenun agar tegang dan siap dikerjakan.</span><span data-l="en">The warp strands are fitted and stretched on the loom until taut and ready to work.</span></p></div></li>
+    <li class="stp"><button class="pf" type="button" data-z="7" aria-label="Perbesar foto tahap 7 / Enlarge photo of step 7"><span class="ph"><span data-l="id">foto menyusul</span><span data-l="en">photo soon</span></span><img src="img/proses-ulos-7.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="no">7</span></button>
+     <div><h3><span data-l="id">Proses menenun</span><span data-l="en">Weaving</span></h3><span class="lc">martonun</span><p><span data-l="id">Benang pakan dimasukkan secara melintang di sela-sela benang lungsin hingga membentuk lembaran kain ulos.</span><span data-l="en">Weft yarn is passed crosswise between the warp threads until it forms the ulos sheet.</span></p></div></li>
+    <li class="stp"><button class="pf" type="button" data-z="8" aria-label="Perbesar foto tahap 8 / Enlarge photo of step 8"><span class="ph"><span data-l="id">foto menyusul</span><span data-l="en">photo soon</span></span><img src="img/proses-ulos-8.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="no">8</span></button>
+     <div><h3><span data-l="id">Pembuatan rumbai dan sirat</span><span data-l="en">Making fringe and sirat</span></h3><span class="lc">mangarambui dan manirat</span><p><span data-l="id">Ujung-ujung benang kain dirapikan menjadi rumbai (rambu) lalu diikat atau dianyam (sirat) agar tenunan tidak terurai.</span><span data-l="en">The thread ends are tidied into fringe (rambu), then tied or braided (sirat) so the weave does not unravel.</span></p></div></li>
+   </ol>
+   <div class="note"><span data-l="id"><b>Aturan mangulosi:</b> hanya pihak yang kedudukan adatnya lebih tinggi, misalnya orang tua kepada anak, yang memberi ulos, bukan sebaliknya. Ulos Sibolang untuk duka cita, Ragidup dan Pinuncaan bersifat sakral. Keluarga Batak sendiri berkonsultasi dengan tetua adat. Mangulosi tercatat sebagai Warisan Budaya Takbenda 2014.</span><span data-l="en"><b>The rule of mangulosi:</b> only the side with the higher adat standing, such as parents to a child, gives the ulos, never the reverse. Ulos Sibolang is for mourning, while Ragidup and Pinuncaan are sacred. Batak families themselves consult adat elders. Mangulosi was listed as Intangible Cultural Heritage in 2014.</span></div>
+   </div>
+   <div class="note"><span data-l="id"><b>Sakral atau tontonan?</b> Di pentas wisata urutan adat sering dipangkas, gondang langsung diganti rekaman, dan motif gorga diproduksi massal jadi suvenir. Bagian ritual yang sebenarnya, seperti saur matua atau mangalahat horbo, bukan tontonan. Ikuti arahan penyelenggara sebelum memotret.</span><span data-l="en"><b>Sacred or spectacle?</b> On tourist stages the adat sequence is often trimmed, live gondang is swapped for recordings, and gorga motifs are mass-produced as souvenirs. Real ritual occasions, such as saur matua or mangalahat horbo, are not shows. Follow the organisers’ lead before taking photos.</span></div>
+   <p class="conf" style="margin-top:10px"><span data-l="id">Sumber: telaah pustaka budaya Batak Toba (2026). Beberapa rincian teknis, seperti jenis kayu solu bolon dan rumus jarak jaring, tidak tercatat.</span><span data-l="en">Source: literature review of Toba Batak culture (2026). Some technical details, such as solu bolon timber and net spacing, are not recorded.</span></p>
+  </section>
+
+  <dialog class="uz" id="uz" aria-label="Foto proses / Process photo"><img id="uzi" alt=""><div class="uzc"><span id="uzt"></span><button class="pill" type="button" id="uzx"><span data-l="id">Tutup</span><span data-l="en">Close</span></button></div></dialog>
+  <section class="blk" id="kamus" aria-labelledby="b-h">
+   <h2 id="b-h"><span data-l="id">Kamus Batak Toba</span><span data-l="en">Toba Batak phrasebook</span></h2>
+   <div class="horas"><div class="big">Horas!</div><div><p style="margin:0 0 8px"><span data-l="id">Dibaca <em>ho-ras</em>, o bulat dan r bergetar. Batak Toba tidak punya salam menurut waktu seperti selamat pagi: Horas dipakai saat bertemu dan berpamitan, lazim diikuti lae, eda, tulang, amang, atau inang. Bentuk penuh: <em>Horas jala gabe ma di hita saluhutna</em>, kiranya kita semua selamat sejahtera.</span><span data-l="en">Said <em>ho-ras</em>, a round o and a rolled r. Toba Batak has no time-of-day greetings like good morning: Horas is used both to meet and to part, usually followed by lae, eda, tulang, amang or inang. Full form: <em>Horas jala gabe ma di hita saluhutna</em>, may we all be safe and well.</span></p><p class="conf"><span data-l="id">Keyakinan Kuat. Audio menunggu rekaman penutur asli. Bukan sapaan Karo (Mejuah-juah) atau Nias (Ya’ahowu).</span><span data-l="en">Strong confidence. Audio awaits recordings by native speakers. Not the Karo (Mejuah-juah) or Nias (Ya’ahowu) greeting.</span></p></div></div>
+   <div class="kamus" id="kamusg"></div>
+   <p class="conf" style="margin-top:12px"><span data-l="id">Frasa memesan menu tertentu dan menanyakan toilet tidak ditemukan di sumber, jadi tidak dikarang.</span><span data-l="en">Phrases for ordering specific dishes and asking for the toilet are not found in the sources, so none are invented.</span></p>
+  </section>
+
+  <section class="blk" id="jalan" aria-labelledby="j-h">
+   <h2 id="j-h"><span data-l="id">Menuju Toba</span><span data-l="en">Getting to Toba</span></h2>
+   <div class="routes">
+    <div><b><span data-l="id">Dari Tanah Karo</span><span data-l="en">From Tanah Karo</span></b><span data-l="id">Jalur pegunungan Sipiso-piso dan Tongging, sekitar 2,5 jam. Berangkat pagi.</span><span data-l="en">Mountain road via Sipiso-piso and Tongging, about 2.5 hours. Leave early.</span></div>
+    <div><b><span data-l="id">Dari Medan, darat</span><span data-l="en">From Medan, by road</span></b><span data-l="id">Sekitar 170 sampai 180 km. Tol dan travel 2,5 sampai 4 jam. Bus dari Terminal Amplas 4 sampai 5 jam, atau 5 sampai 6 jam lewat Sidamanik dan Simarjarunjung. Satu blog menulis 90 km, berbeda dari mayoritas sumber.</span><span data-l="en">About 170 to 180 km. Toll road and shuttle 2.5 to 4 hours. Bus from Amplas Terminal 4 to 5 hours, or 5 to 6 via Sidamanik and Simarjarunjung. One blog says 90 km, unlike most sources.</span></div>
+    <div><b><span data-l="id">Dari Medan, udara</span><span data-l="en">From Medan, by air</span></b><span data-l="id">Kualanamu ke Silangit sekitar 45 menit, lalu 30 menit ke Meat atau Balige, atau bus DAMRI sekitar 1 jam ke Ajibata dan Parapat.</span><span data-l="en">Kualanamu to Silangit about 45 minutes, then 30 minutes to Meat or Balige, or a DAMRI bus of about 1 hour to Ajibata and Parapat.</span></div>
+   </div>
+   <p class="mono" style="margin:26px 0 4px"><span data-l="id">Feri ke Samosir · jadwal akhir 2025</span><span data-l="en">Ferries to Samosir · late-2025 timetable</span></p>
+   <div class="tbl"><table><thead><tr><th><span data-l="id">Lintasan</span><span data-l="en">Crossing</span></th><th><span data-l="id">Jam</span><span data-l="en">Hours</span></th></tr></thead><tbody>
+    <tr><td>Ajibata → Tomok</td><td>05.30 - 21.00</td></tr>
+    <tr><td>Ajibata → Ambarita<br><span class="conf">KMP Ihan Batak, KMP Pora-Pora</span></td><td>07.30 - 21.15</td></tr>
+    <tr><td>Tigaras → Simanindo</td><td>07.00 - 20.30</td></tr>
+    <tr><td>Muara → Sipinggan</td><td>06.45, 16.00</td></tr></tbody></table></div>
+   <div class="note"><span data-l="id">BMKG akhir November 2026 memperingatkan hujan lebat, petir, dan angin kencang di perairan Danau Toba. Jadwal feri bergantung cuaca, konfirmasi ulang.</span><span data-l="en">BMKG’s late-November 2026 warning mentions heavy rain, lightning and strong winds over Lake Toba. Ferry times depend on weather; reconfirm.</span></div>
+   <p class="mono" style="margin:26px 0 0"><span data-l="id">Kapan singgah · Samosir</span><span data-l="en">When to stop · Samosir</span></p>
+   <div class="season" id="mo" role="img" aria-label="Juni dan Juli terkering dan terbaik. Hindari Maret sampai April dan Oktober sampai Desember."></div>
+   <p style="max-width:62ch;margin-top:12px"><span data-l="id">Juni sampai Juli paling kering (83 sampai 97 mm per bulan). Hujan memuncak Maret sampai April dan Oktober sampai Desember. Suhu rata-rata 20,6 sampai 22,1 °C, yang dalam kata Batak Toba disebut <em>ngali hian</em>, dingin sekali: bawa selimut atau jaket.</span><span data-l="en">June to July is driest (83 to 97 mm a month). Rain peaks March to April and October to December. Average temperature is 20.6 to 22.1 °C, which Toba Batak calls <em>ngali hian</em>, very cold: bring a blanket or jacket.</span></p>
+   <p class="conf"><span data-l="id">Keyakinan Sedang. Data curah hujan BMKG Samosir tahun 2007.</span><span data-l="en">Medium confidence. BMKG Samosir rainfall data from 2007.</span></p>
+  </section>
+
+  <section class="blk" id="ulasan" data-ulasan="toba" aria-labelledby="ulasan-h"></section>
+  <section class="blk" aria-labelledby="f-h">
+   <h2 id="f-h"><span data-l="id">Lanjut ke laut</span><span data-l="en">On to the sea</span></h2>
+   <p style="max-width:62ch"><span data-l="id">Ke Nias lewat tiga babak: jalan, turun, laut. Dari Parapat atau Balige ke Tarutung, turun berkelok ke Pelabuhan Sibolga, lalu kapal cepat 3 sampai 3,5 jam (Senin sampai Sabtu, 09.00, sekitar Rp300.000) atau feri malam 8 sampai 12 jam. Gelombang tinggi November sampai Maret.</span><span data-l="en">To Nias in three acts: road, descent, sea. From Parapat or Balige to Tarutung, down the winding road to Sibolga port, then a fast boat of 3 to 3.5 hours (Mon to Sat, 09:00, about Rp300,000) or an overnight ferry of 8 to 12 hours. High waves November to March.</span></p>
+   <div class="finale">
+    <button class="btn ghost" type="button" data-go="nias"><span data-l="id">Singgah lah ke Nias</span><span data-l="en">On to Nias</span> →</button>
+   </div>
+  </section>
+ </div>
+</main>
+<footer class="foot"><div class="wrap"><span data-l="id">Konten draf dari riset berbantuan AI. Tiket, jam buka, dan jadwal cepat berubah. Foto menyusul.</span><span data-l="en">Draft content from AI-assisted research. Tickets, hours and timetables change quickly. Photos to come.</span></div></footer>
+
+<script src="js/api.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/ui.js"></script>
+<script>
+(function(){
+  var T=function(a,b){return '<span data-l="id">'+a+'</span><span data-l="en">'+b+'</span>'};
+  var K='[Kuat / Strong]',S='[Sedang / Medium]',D='[Diperdebatkan / Disputed]';
+  /* === DATA persinggahan / stop data. bearing a = derajat dari utara / degrees from north.
+     GANTI DI SINI: harga, jam buka, dan nama tempat perlu dicek ulang sebelum rilis === */
+  var STOPS=[
+   {n:'Tongging',a:350,r:['Gerbang utara','Northern gate'],it:[
+    [T('Jalur dari Tanah Karo','Route from Tanah Karo'),['Lewat Air Terjun Sipiso-piso dan Tongging, atau Bukit Simarjarunjung, sekitar 2,5 jam dari Berastagi. Gundaling ke Sipiso-piso 40,5 km, 1 jam 19 menit. Berangkat pukul 06.00 sampai 07.00 agar lolos dari kabut tebal, dan bawa obat mabuk perjalanan.','Via the Sipiso-piso waterfall and Tongging, or Bukit Simarjarunjung, about 2.5 hours from Berastagi. Gundaling to Sipiso-piso is 40.5 km, 1 h 19 min. Leave between 06:00 and 07:00 to beat the thick fog, and pack motion-sickness tablets.'],S],
+    [T('Bentang pertama','The first view'),['Sipiso-piso berdiri di bibir tebing utara kaldera, membuka bentang luas perairan vulkanik Toba dan desa tepi air.','Sipiso-piso stands on the lip of the caldera’s northern cliff, opening a wide view of Toba’s volcanic water and its lakeside villages.'],S]]},
+   {n:'Simanindo',a:42,r:['Samosir utara','Northern Samosir'],it:[
+    [T('Museum Huta Bolon Simanindo','Huta Bolon Simanindo Museum'),['Bekas rumah Raja Batak, panggung gondang sabangunan, tortor, dan Sigale-gale. Datang saat jadwal tortor. Buka 07.00 sampai 17.00. Tiket Rp10.000, pertunjukan Rp50.000 (Tribunnews, November 2024).','A former Batak king’s house, and a stage for gondang sabangunan, tortor and Sigale-gale. Come when a tortor show is on. Open 07:00 to 17:00. Ticket Rp10,000, show Rp50,000 (Tribunnews, November 2024).'],K+' · Jl. Pelabuhan Simanindo'],
+    [T('Gondang sabangunan dan tortor','Gondang sabangunan and tortor'),['Lima gendang taganing yang sekaligus memberi aba-aba, sarune bolon, dan gong ogung. Tortor adalah tarian kolektif yang menyatu dengannya. Minat generasi muda pada sarune menurun. Gondang Pangurason dipercaya saat roh leluhur memberi berkat.','Five taganing drums that also lead the ensemble, the sarune bolon, and ogung gongs. Tortor is the collective dance bound to it. Young people’s interest in the sarune is declining. Gondang Pangurason is believed to be when ancestral spirits bless the dancers.'],K,'2013']]},
+   {n:'Tomok & Ambarita',a:88,r:['Samosir timur','Eastern Samosir'],it:[
+    [T('Huta Siallagan','Huta Siallagan'),['Kampung adat dengan kursi dan meja batu tempat sidang dan eksekusi hukum adat, rumah adat, dan tari Sigale-gale. Buka 06.00 sampai 18.00 (Minggu mulai 11.00). Tiket Rp2.000 sampai Rp10.000, pemandu Rp80.000 sampai Rp100.000.','A traditional village with stone chairs and tables where customary law was tried and carried out, plus adat houses and the Sigale-gale dance. Open 06:00 to 18:00 (Sundays from 11:00). Tickets Rp2,000 to Rp10,000, guide Rp80,000 to Rp100,000.'],K],
+    [T('Sigale-gale di Tomok','Sigale-gale in Tomok'),['Patung kayu yang digerakkan pangurdot dengan tali, menari tortor mengikuti sordam dan gondang. Asalnya bagian upacara papurpur sapata bagi yang wafat tanpa keturunan. Kini pertunjukan budaya yang boleh ditonton, difoto, dan diikuti manortor.','A wooden figure worked by a pangurdot with strings, dancing tortor to the sordam and gondang. It began as part of the papurpur sapata funeral rite for those who died without descendants. Today it is a cultural show you may watch, photograph and dance along with.'],K+' · '+T('dahulu ritual datu','once a datu ritual'),'1930']]},
+   {n:'Parapat & Ajibata',a:128,r:['Gerbang feri','Ferry gate'],it:[
+    [T('Naik kapal ke Samosir','Boarding for Samosir'),['Kapal penyeberangan dari Parapat atau Ajibata menuju Pelabuhan Tomok. Dari Silangit, bus DAMRI ke Ajibata dan Parapat sekitar 1 jam. Di tepi danau masih ada perahu kayu solu.','Ferries leave Parapat or Ajibata for Tomok port. From Silangit, a DAMRI bus to Ajibata and Parapat takes about 1 hour. Wooden solu boats are still seen on the shore.'],K],
+    [T('Batu Gantung','Batu Gantung'),['Tebing berbentuk perempuan yang menggantung di tepi danau, penanda bagi kapal ke Samosir. Legendanya melatari nama Parapat. Lihat kartu cerita di bawah.','A cliff shaped like a woman hanging at the lake’s edge, a landmark for boats to Samosir. Its legend explains the name Parapat. See the story cards below.'],K]]},
+   {n:'Balige',a:170,r:['Ujung selatan','Southern end'],it:[
+    [T('Museum Batak dan TB Silalahi Center','Batak Museum and TB Silalahi Center'),['Ribuan artefak enam puak Batak, replika huta, Tongkat Tunggal Panaluan, dan Galeri Sisingamangaraja XII, menghadap langsung ke danau. Buka 08.30 sampai 17.00, sekitar 2 jam. Tiket Rp10.000 sampai Rp20.000.','Thousands of artefacts from six Batak groups, a replica huta, the Tongkat Tunggal Panaluan and the Sisingamangaraja XII Gallery, facing the lake. Open 08:30 to 17:00, about 2 hours. Tickets Rp10,000 to Rp20,000.'],K+' · Jl. DR. TB. Silalahi, Pagar Batu No. 88','2011'],
+    [T('Makam Sisingamangaraja XII','Tomb of Sisingamangaraja XII'),['Makam Pahlawan Nasional ada di Silalahi Pagar Batu, dan Galeri Sisingamangaraja XII berada di museum yang sama. Kisah perlawanannya dirangkum di linimasa.','The National Hero’s tomb is at Silalahi Pagar Batu, and the Sisingamangaraja XII Gallery is in the same museum. His story of resistance is gathered in the timeline.'],K,'1876'],
+    [T('Lapo Balige','Balige lapo'),['Naniura, arsik, dan saksang ada di lapo. Rata-rata menu Rp25.000 sampai Rp50.000 (direktori OneToba). RM Khas Batak Malona mencatat arsik dan saksang Rp27.000 di GoFood. Saksang non-halal. Bandara Silangit dekat.','Naniura, arsik and saksang are on lapo menus. Menus average Rp25,000 to Rp50,000 (OneToba directory). RM Khas Batak Malona lists arsik and saksang at Rp27,000 on GoFood. Saksang is non-halal. Silangit airport is close.'],S]]},
+   {n:'Desa Meat',a:212,r:['Semenanjung penenun','Weavers’ peninsula'],it:[
+    [T('Desa Wisata Meat','Meat Tourist Village'),['Desa sekitar 900 jiwa di Tampahan, diapit bukit pinus dan sawah berundak. Ratusan perempuan menenun Ulos Ragi Hotang. Akhir pekan cocok untuk belajar menenun. Rumah adat berusia ratusan tahun disewakan Rp200.000 per malam. Event Seribu Tenda digelar tahunan.','A village of about 900 people at Tampahan, between pine hills and terraced rice fields. Hundreds of women weave Ulos Ragi Hotang. Weekends suit learning to weave. Century-old adat houses rent for Rp200,000 a night. The Seribu Tenda event is held yearly.'],K],
+    [T('Menuju Meat','Getting to Meat'),['20 km (sekitar 30 menit) dari Bandara Silangit atau 10 km dari Balige, dengan kendaraan pribadi atau sewaan. Angkutan umum minim, sinyal seluler kurang. Tiket masuk desa tidak ditemukan.','20 km (about 30 minutes) from Silangit Airport or 10 km from Balige, by private or hired vehicle. Public transport is minimal and mobile signal weak. A village entry fee is not found.'],K]]},
+   {n:'Pangururan',a:282,r:['Samosir barat','Western Samosir'],it:[
+    [T('Kampung Ulos Hutaraja','Hutaraja Ulos Village'),['Rumah Bolon autentik di tepi danau, dengan perempuan menenun ulos di depan rumah. Denting alat tenun terdengar dari teras. Tiket Rp5.000. Ulos benang biasa Rp300.000 sampai Rp500.000, benang sutra mulai Rp5 juta.','Authentic Rumah Bolon on the lakeshore, with women weaving ulos in front of the houses. The clack of looms carries to the porches. Ticket Rp5,000. Ulos in ordinary thread Rp300,000 to Rp500,000, silk thread from Rp5 million.'],K,'2022'],
+    [T('Aek Sipitu Dai, kaki Pusuk Buhit','Aek Sipitu Dai, foot of Pusuk Buhit'),['Mata air keramat tujuh pancuran, diyakini tempat mandi raja sejak zaman Si Raja Batak. Datang dengan hormat. Tiket dan jam buka tidak ditemukan.','A sacred spring with seven spouts, believed to be a king’s bathing place since the time of Si Raja Batak. Come with respect. Ticket and opening hours are not found.'],S],
+    [T('Danau Sidihoni','Lake Sidihoni'),['Danau ±5 hektare di ±1.300 mdpl, “danau di atas danau”, 8 km dari Pangururan. Datang pagi atau sore karena siang terik. Tiket diperdebatkan: gratis menurut satu laman, sekitar Rp5.000 menurut detikSumut.','A lake of about 5 hectares at about 1,300 m, the “lake above the lake”, 8 km from Pangururan. Come morning or afternoon, as midday is hot. Ticket disputed: free on one page, about Rp5,000 per detikSumut.'],S+' '+D],
+    [T('Bukit Sibea-bea','Sibea-bea Hill'),['Jalan berkelok ekstrem di punggung bukit berlatar kaldera, terbaik sore menjelang matahari terbenam. Tarif diperdebatkan: Rp5.000 per orang menurut satu sumber, Rp10.000 menurut yang lain.','A hairpin road along the ridge against the caldera, best in the late afternoon toward sunset. Fees disputed: Rp5,000 a person per one source, Rp10,000 per another.'],S+' '+D]]}
+  ];
+  var N=STOPS.length,R=165,cur=0;
+  var pins=document.getElementById('pins'),panel=document.getElementById('panel'),stops=document.getElementById('stops'),boat=document.getElementById('boat'),dcap=document.getElementById('dcap');
+  function pos(a,r){var t=a*Math.PI/180;return [200+r*Math.sin(t),200-r*Math.cos(t)]}
+  STOPS.forEach(function(s,i){
+    var p=pos(s.a,R),b=document.createElement('button');b.type='button';b.className='pin';b.dataset.i=i;b.textContent=i+1;
+    b.style.left=(p[0]/4)+'%';b.style.top=(p[1]/4)+'%';b.setAttribute('aria-label',(i+1)+'. '+s.n);pins.appendChild(b);
+    var d=document.createElement('div');d.className='p';d.hidden=true;
+    d.innerHTML='<span class="mono">'+(i+1)+' / '+N+' · '+T(s.r[0],s.r[1])+'</span><h3>'+s.n+'</h3>'+s.it.map(function(x){return '<article class="tk"><h4>'+x[0]+'</h4><p>'+T(x[1][0],x[1][1])+'</p><div class="conf">'+x[2]+'</div>'+(x[3]?'<a class="pill" href="#tl-'+x[3]+'">'+T('Linimasa '+x[3]+' →','Timeline '+x[3]+' →')+'</a>':'')+'</article>'}).join('')+
+      '<div class="nav2"><button class="btn ghost" type="button" data-st="-1">← '+T('Sebelumnya','Back')+'</button><button class="btn ghost" type="button" data-st="1">'+T('Berikutnya','Next')+' →</button></div>';
+    panel.appendChild(d);
+    var l=document.createElement('button');l.type='button';l.className='pill';l.dataset.i=i;l.textContent=(i+1)+' '+s.n;stops.appendChild(l);
+  });
+  function go(i){
+    cur=(i+N)%N;var p=pos(STOPS[cur].a,R-30);
+    boat.style.transform='translate('+p[0]+'px,'+p[1]+'px)';
+    [].forEach.call(panel.children,function(d,k){d.hidden=k!==cur});
+    [].forEach.call(document.querySelectorAll('#pins .pin,#stops .pill'),function(b){b.setAttribute('aria-current',+b.dataset.i===cur)});
+    dcap.textContent=(cur+1)+'. '+STOPS[cur].n;
+    var pn=pins.children[cur];pn.classList.remove('rip');void pn.offsetWidth;pn.classList.add('rip');
+  }
+  function onPick(e){var b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)}
+  pins.addEventListener('click',onPick);stops.addEventListener('click',onPick);
+  panel.addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(b)go(cur+ +b.dataset.st)});
+  document.getElementById('dial').addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();go(cur+1);pins.children[cur].focus()}
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();go(cur-1);pins.children[cur].focus()}
+  });
+  boat.style.transform='translate('+pos(STOPS[0].a,R-30)[0]+'px,'+pos(STOPS[0].a,R-30)[1]+'px)';go(0);
+
+  /* === Lapo: tag halal + filter. GANTI DI SINI: foto, harga, nama warung === */
+  var TG={halal:['halal','halal'],'var':['bervariasi','varies'],non:['non-halal','non-halal']};
+  var DISH=[
+   ['Tipa-tipa','halal',1,['Padi muda direndam, disangrai, lalu ditumbuk di lesung. Renyah, berbunyi “kret” saat digigit. Dimakan dengan gula, garam, dan kelapa parut, atau dicampur ke kopi dan susu seperti sereal.','Young rice is soaked, roasted, then pounded in a mortar. Crisp, it goes “kret” when bitten. Eaten with sugar, salt and grated coconut, or stirred into coffee and milk like cereal.'],'Desa Sibuntuon dan Marom, Kec. Uluan · harga tidak ditemukan · '+K],
+   ['Dali ni horbo','var',0,['“Keju Batak” dari susu kerbau yang digumpalkan air nanas atau daun pepaya. Lembut seperti tahu atau ricotta. Susu tidak diperah sebelum anak kerbau sebulan, dan hanya dari satu puting. Bahan halal, cek dapur lapo campuran.','The “Batak cheese” made of buffalo milk curdled with pineapple juice or papaya leaf. Soft like tofu or ricotta. Milk is not drawn until the calf is a month old, and only from one teat. Halal ingredients; check mixed lapo kitchens.'],'Rp10.000 sampai Rp15.000 · '+K+' · '+D],
+   ['Naniura','var',0,['Ikan mas mentah yang “dimasak” asam jungga atau jeruk purut sekitar tujuh jam, lalu dibumbui andaliman. Dahulu hidangan kehormatan raja. Bahan halal, cek dapur campuran.','Raw carp “cooked” by asam jungga or kaffir lime for about seven hours, then spiced with andaliman. Once a dish of honour for kings. Halal ingredients; check mixed kitchens.'],'Rp25.000 sampai Rp50.000 di lapo Balige · '+K],
+   ['Arsik','var',0,['Ikan mas dimasak perlahan dengan kunyit, lengkuas, serai, asam cikala, dan andaliman sampai bumbu meresap. Wajib di upacara perkawinan, kelahiran, sukacita, dan kematian. Banyak rumah makan juga mengolah “Babi Arsik”.','Carp slow-cooked with turmeric, galangal, lemongrass, asam cikala and andaliman until the spices sink in. A must at weddings, births, celebrations and funerals. Many eateries also make “Babi Arsik”.'],'Rp27.000 di RM Khas Batak Malona, Balige · '+K],
+   ['Pohulpohul & itak gurgur','halal',0,['Kue tepung beras, kelapa, dan gula merah. Pohulpohul dikepal erat hingga membekas telapak tangan, itak gurgur dicetak dengan tangan. Hadir di acara adat dan teman teh atau kopi.','Rice-flour cakes with coconut and palm sugar. Pohulpohul is squeezed tight until it keeps a palm print, itak gurgur is shaped by hand. Served at adat events and with tea or coffee.'],'harga tidak ditemukan · '+K],
+   ['Manuk napinadar','non',0,['Ayam panggang yang dimasak lagi dengan darah ayam, andaliman, dan bawang putih. Pedas menyengat, gurih pekat. Untuk perayaan adat. Non-halal karena darah.','Grilled chicken cooked again with chicken blood, andaliman and garlic. Sharp heat, deep savour. Made for adat celebrations. Non-halal because of the blood.'],'harga tidak ditemukan · '+K],
+   ['Saksang','non',0,['Daging, umumnya babi, berkuah kental gelap dengan rempah Batak, andaliman, dan darah. Dimakan dengan nasi dan sambal tuktuk. Menu harian lapo, juga dikenal lintas puak.','Meat, usually pork, in a thick dark gravy of Batak spices, andaliman and blood. Eaten with rice and sambal tuktuk. A daily lapo dish, known across Batak groups.'],'Rp27.000 di RM Khas Batak Malona · '+K],
+   ['Ombus-ombus & lapet','halal',0,['Kue kukus berbentuk limas dalam daun pisang dari tepung beras, kelapa, dan gula aren. “Ombus” berarti hembus: bagian dalamnya ditiup dulu karena masih panas.','Steamed pyramid cakes in banana leaf made of rice flour, coconut and palm sugar. “Ombus” means blow: you blow on the hot filling first.'],'harga tidak ditemukan · '+K],
+   ['Mie gomak','var',0,['Mi besar kenyal dengan kuah santan andaliman atau digoreng, dinamai dari cara mengambil mi dengan tangan (gomak). Status halal tergantung kaldu dan tempat. Sasagun, kudapan tepung beras dan kelapa sangrai, nabati.','Thick chewy noodles in andaliman coconut broth or fried, named for grabbing noodles by hand (gomak). Halal status depends on the broth and venue. Sasagun, a roasted rice-flour and coconut snack, is plant-based.'],'harga tidak ditemukan · '+K]
+  ];
+  var menu=document.getElementById('menu');
+  /* Foto 1:1: isi PIC dengan nama sajian -> path gambar, mis. 'Saksang':'img/saksang.jpg'. Kosong = slot placeholder. */
+  var PIC={'Tipa-tipa':'img/toba-tipa-tipa.jpg','Dali ni horbo':'img/toba-dali-ni-horbo.jpg','Naniura':'img/toba-naniura.jpg','Arsik':'img/toba-arsik.jpg','Pohulpohul & itak gurgur':'img/toba-pohulpohul-itak-gurgur.jpg','Manuk napinadar':'img/toba-manuk-napinadar.jpg','Saksang':'img/toba-saksang.jpg','Ombus-ombus & lapet':'img/toba-ombus-ombus-lapet.jpg','Mie gomak':'img/toba-mie-gomak.jpg'};
+  menu.innerHTML=DISH.map(function(d){var im=PIC[d[0]];
+   return '<article class="dish" data-h="'+d[1]+'"><div class="dph'+(im?'':' empty')+'">'+(im?'<img src="'+im+'" alt="'+d[0]+'" loading="lazy" decoding="async">':'<span>'+T('foto','photo')+'<br>1:1</span>')+'</div><div class="dt">'+(d[2]?'<span class="rare">'+T('jarang disorot','seldom noticed')+'</span>':'')+'<h3>'+d[0]+'</h3><div><span class="tag '+d[1]+'">'+T(TG[d[1]][0],TG[d[1]][1])+'</span></div><p>'+T(d[3][0],d[3][1])+'</p><div class="conf">'+d[4]+'</div><button class="pill" type="button" data-rantang="'+d[0].split(' &')[0]+'" aria-pressed="false">'+T('Masuk rantang','Add to lunchbox')+'</button></div></article>'}).join('');
+  var CH=[['all','Semua','All'],['halal','Halal','Halal'],['var','Bervariasi','Varies'],['non','Non-halal','Non-halal']];
+  var chips=document.getElementById('chips');
+  chips.innerHTML=CH.map(function(c,i){return '<button class="pill" type="button" data-f="'+c[0]+'" aria-pressed="'+(i===0)+'">'+T(c[1],c[2])+'</button>'}).join('');
+  chips.addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;
+    [].forEach.call(chips.children,function(x){x.setAttribute('aria-pressed',x===b)});
+    [].forEach.call(menu.children,function(m){m.hidden=b.dataset.f!=='all'&&m.dataset.h!==b.dataset.f;if(!m.hidden){m.classList.remove('shuf');void m.offsetWidth;m.classList.add('shuf')}});
+  });
+
+  /* === Kartu legenda lawan fakta / legend vs fact cards === */
+  var CARDS=[
+   ['Samosir dan Si Raja Batak',['Puncak Pusuk Buhit dipercaya tempat lahir Si Raja Batak, leluhur orang Batak, dengan mata air tujuh rasa Aek Sipitu Dai di kakinya.','Pusuk Buhit’s summit is believed to be where Si Raja Batak, ancestor of the Batak, was born, with the seven-taste spring Aek Sipitu Dai at its foot.'],['Kaldera terbentuk dari letusan supervolcano ±75.000 tahun lalu. Samosir terangkat dari dasar danau, dibuktikan fosil ganggang di berbagai titik pulau. Pusuk Buhit bagian kerucut Gunung Toba.','The caldera formed in a supervolcano eruption about 75,000 years ago. Samosir was pushed up from the lake floor, shown by algae fossils across the island. Pusuk Buhit is part of the Toba cone.'],K],
+   ['Batu Gantung dan nama Parapat',['Seorang gadis (disebut Duma br Sinaga atau Seruni) yang dipaksa menikah terjepit di celah batu bersama anjingnya, Toki, sambil berseru “Parapat!”, merapatlah, batu! Dari situ nama Parapat. Versi diringkas.','A girl (called Duma br Sinaga or Seruni) forced into marriage is caught in a rock cleft with her dog, Toki, crying “Parapat!”, close up, rock! The town’s name comes from this. Abridged version.'],['Tebing berbentuk tubuh perempuan menggantung memang berdiri di tepi danau Parapat dan menjadi penanda visual bagi kapal ke Samosir.','A cliff shaped like a woman’s body really hangs at Parapat’s lakeside and is a visual landmark for boats to Samosir.'],K],
+   ['Sigale-gale yang menangis',['Boneka bergerak sendiri tujuh hari tujuh malam karena dirasuki roh Raja Manggale, putra tunggal Raja Rahat, atau dihidupkan mantra Datu Partoar.','The figure moves by itself for seven days and nights, possessed by the spirit of Raja Manggale, only son of Raja Rahat, or brought alive by Datu Partoar’s spell.'],['Patung digerakkan pangurdot lewat tali tersembunyi di kepala dan lengan. Pada 1930-an Raja Gayus Rumahorbo dari Tomok merancangnya agar tampak menangis dan mengusap ulos.','A pangurdot works the figure through hidden strings at head and arms. In the 1930s Raja Gayus Rumahorbo of Tomok designed it to seem to weep and wipe with an ulos.'],K+' · 1930-an '+S],
+   ['Danau Sidihoni',['Warga percaya danau ini mengabulkan permohonan dan hanya mengering bila ada bencana besar. Menurut warga, kering terparah pada 1943, dan lubang ±5 m dipercaya tersambung ke sungai bawah perut Samosir.','Locals believe the lake grants wishes and dries only in a great disaster. By residents’ account the worst drought was 1943, and a hole about 5 m wide is believed to link to a river under Samosir.'],['Danau terbentuk alami di cekungan batuan kedap air, dan warna airnya bisa berubah kecokelatan karena sedimentasi atau angin yang mengaduk sampai dasar.','The lake formed naturally in a basin of impermeable rock, and its water can turn brownish as sediment or wind churns it to the bottom.'],S]
+  ];
+  document.getElementById('cards').innerHTML=CARDS.map(function(c,i){return '<article class="cd"><span class="bg">'+T('Legenda','Legend')+'</span><h3>'+c[0]+'</h3><p>'+T(c[1][0],c[1][1])+'</p><button class="pill" type="button" data-fact="'+i+'" aria-expanded="false">'+T('Lihat faktanya','See the fact')+'</button><div class="fact" hidden><span class="bg fa">'+T('Fakta tercatat','Recorded fact')+'</span><p style="margin-top:8px">'+T(c[2][0],c[2][1])+'</p><div class="conf">'+c[3]+'</div></div></article>'}).join('');
+  document.getElementById('cards').addEventListener('click',function(e){var b=e.target.closest('[data-fact]');if(!b)return;var f=b.nextElementSibling,o=f.hidden;f.hidden=!o;b.setAttribute('aria-expanded',o)});
+
+  /* === Kamus: 10 kata dari sumber / phrases from the sources === */
+  var KM=[['Horas','ho-ras','Salam, halo, selamat (sepanjang waktu)','Hello, greetings (any time)'],['Mauliate godang','ma-u-li-a-te go-dang','Terima kasih banyak','Thank you very much'],['Santabi','san-ta-bi','Permisi, maaf (hormat meminta izin)','Excuse me, sorry (respectful request)'],['Boha kabar?','bo-ha ka-bar','Apa kabar?','How are you?'],['Denggan','deng-gan','Baik','Good, fine'],['Sadia argana?','sa-di-a ar-ga-na','Berapa harganya?','How much is it?'],['Mangan idia hita, lului jo na tabo','ma-ngan i-di-a hi-ta, lu-lu-i jo na ta-bo','Makan di mana kita? Cari yang enak','Where shall we eat? Find a tasty one'],['Di dia do...?','di di-a do','Di mana...?','Where is...?'],['Ise goarmu?','i-se go-ar-mu','Siapa namamu?','What is your name?'],['Horasma lao majo au ateh','ho-ras-ma la-o ma-jo a-u a-teh','Saya pamit pergi dulu ya','I’ll head off now']];
+  document.getElementById('kamusg').innerHTML=KM.map(function(k){return '<div><b>'+k[0]+'</b><span class="mono">'+k[1]+'</span>'+T(k[2],k[3])+'</div>'}).join('');
+
+  /* === Kalender musim / season strip. data BMKG Samosir 2007 === */
+  var M='JFMAMJJASOND',G={1:'ok',2:'ok',3:'bad',4:'bad',5:'ok',6:'good',7:'good',8:'ok',9:'ok',10:'bad',11:'bad',12:'bad'},now=new Date().getMonth()+1,h='';
+  for(var m=1;m<=12;m++)h+='<span>'+M[m-1]+'</span>';
+  for(m=1;m<=12;m++)h+='<i class="'+G[m]+(m===now?' now':'')+'"></i>';
+  document.getElementById('mo').innerHTML=h;
+
+  /* === Lembar ulos: lipat dan buka / fold and unfold === */
+  var fold=document.getElementById('fold'),fb=document.getElementById('foldBtn');
+  function setFold(open){fold.classList.toggle('closed',!open);fb.setAttribute('aria-expanded',open);fb.firstElementChild.textContent=open?'Lipat':'Buka';fb.lastElementChild.textContent=open?'Fold':'Unfold'}
+  fb.addEventListener('click',function(){setFold(fold.classList.contains('closed'))});
+  if(!(window.SL&&SL.reduce)&&'IntersectionObserver' in window){
+    var seen=false,io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting&&!seen){seen=true;fold.classList.add('closed');setTimeout(function(){setFold(true)},450);io.disconnect()}
+    })},{threshold:.5});io.observe(fold);
+  }
+
+  /* === Bab, linimasa, salah kaprah, hitung naik / chapters, timeline, misconceptions, count-up === */
+  var RM=window.SL&&SL.reduce;
+  var PL={keliling:['Tempat','Places'],linimasa:['Cerita','Stories'],salah:['Cerita','Stories'],cerita:['Cerita','Stories'],lapo:['Rasa','Flavors'],ulos:['Budaya','Culture'],proses:['Budaya','Culture'],kamus:['Bahasa','Language'],jalan:['Jalan','Getting there']};
+  var secs=[].slice.call(document.querySelectorAll('.blk[id]')).filter(function(s){return s.querySelector('h2')}); /* #ulasan diisi ui.js (tanpa h2 saat ini), lewati agar bab tidak macet / #ulasan is filled by ui.js, skip so chapters don't throw */
+  secs.forEach(function(s,i){var p=PL[s.id]||['',''],d=document.createElement('div');d.className='sh';d.innerHTML='<span class="no">'+('0'+(i+1)).slice(-2)+'</span><span class="pl">'+T(p[0],p[1])+'</span>';s.insertBefore(d,s.firstChild)});
+  var chap=document.getElementById('chap');
+  chap.innerHTML=secs.map(function(s,i){return '<a href="#'+s.id+'"><b>'+('0'+(i+1)).slice(-2)+'</b>'+s.querySelector('h2').innerHTML+'</a>'}).join('');
+  /* item Misi di navigasi atas: menuju kartu misi di dalam bagian Keliling danau / Mission link to the mission card inside the lake tour */
+  (function(){var k=chap.querySelector('a[href="#keliling"]'),m=document.createElement('a');m.href='#mis';m.className='is-misi';m.style.setProperty('--mc','#D81E36');m.innerHTML=T('Misi','Mission');if(k)k.insertAdjacentElement('afterend',m);else chap.appendChild(m);
+   function dn(){m.classList.toggle('done',!!(SL.stamps()||{}).toba)}dn();document.addEventListener('sl:stamped',dn)})();
+  if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)[].forEach.call(chap.children,function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-35% 0px -60% 0px'});secs.forEach(function(s){co.observe(s)})}
+
+  /* linimasa: [tahun, era, judul, isi, keyakinan, jangkar, indeks persinggahan, diperdebatkan] */
+  var ERA=[['Bumi dan kain','Earth and cloth'],['Misi dan perlawanan','Mission and resistance'],['Warisan sampai hari ini','Heritage to today']];
+  var TL=[
+   ['±75.000',0,['Letusan supervolcano Toba','The Toba supervolcano erupts'],['Gunung Toba meletus dan meninggalkan kaldera 100 × 30 km yang terisi air. Dasar danau kemudian terangkat menjadi Pulau Samosir, dibuktikan fosil ganggang di berbagai titik pulau.','Mount Toba erupts and leaves a 100 × 30 km caldera that fills with water. The lake floor later rises into Samosir Island, shown by algae fossils across the island.'],K,'',-1,0],
+   ['Abad ke-14?',0,['Ulos mulai ditenun','Ulos weaving begins'],['Portal wisata yang mengutip laman Kemendikbud menyebut abad ke-14, seiring masuknya alat tenun tangan dari India. Satu artikel jurnal menyebut 4.000 tahun lalu tanpa rujukan arkeologis terperinci. Tahunnya belum bisa dipastikan.','A tourism portal citing a Kemendikbud page says the 14th century, as hand looms arrived from India. One journal article says 4,000 years ago, with no detailed archaeological reference. The date cannot yet be fixed.'],D,'',5,1],
+   ['1863',1,['Nommensen tiba di Silindung','Nommensen arrives in Silindung'],['Misionaris Jerman Ludwig Ingwer Nommensen membangun perkampungan Kristen Huta Dame di Lembah Silindung bersama penguasa setempat, Raja Pontas Lumbantobing.','The German missionary Ludwig Ingwer Nommensen founds the Christian settlement Huta Dame in the Silindung Valley with the local ruler, Raja Pontas Lumbantobing.'],K,'',-1,0],
+   ['1867',1,['Sisingamangaraja XI wafat','Sisingamangaraja XI dies'],['Dinasti Sisingamangaraja berpusat di Bakkara dan membagi pemerintahan adat menjadi empat Raja Maropat: Silindung, Samosir, Humbang, dan Toba. Pada 1867 Sisingamangaraja XI wafat karena wabah kolera.','The Sisingamangaraja dynasty was centred at Bakkara and split customary rule among four Raja Maropat: Silindung, Samosir, Humbang and Toba. In 1867 Sisingamangaraja XI died of cholera.'],S,'',-1,0],
+   ['1876',1,['Pertemuan Balige','The Balige gathering'],['Sisingamangaraja XII mengumpulkan warga di Balige untuk bersepakat melawan Belanda. Ia juga dikenal menentang perbudakan, sampai menjual pusakanya dan jatuh miskin demi menebus para budak.','Sisingamangaraja XII gathers people at Balige to agree to resist the Dutch. He is also known for opposing slavery, selling his heirlooms and falling into poverty to buy slaves’ freedom.'],K,'1876',4,0],
+   ['1881–84',1,['Pertahanan Toba ditembus','Toba’s defences fall'],['Pada 1881 pertahanan alam Toba ditembus Belanda, dan pada 1884 pusat spiritual Bakkara direbut.','In 1881 the Dutch break through Toba’s natural defences, and in 1884 they take the spiritual centre of Bakkara.'],K,'',-1,0],
+   ['1907',1,['Sisingamangaraja XII gugur','Sisingamangaraja XII falls'],['Ia gugur melawan marsose Belanda. Putrinya, Lovian, tertembak; ia memeluknya dan melupakan pantangan bahwa kekebalannya sirna bila terkena darah manusia. Jenazahnya dibawa ke Tarutung, lalu dipindahkan ke Balige.','He falls fighting Dutch marsose troops. His daughter Lovian is shot; he embraces her, forgetting the taboo that his invulnerability would end at the touch of human blood. His body was taken to Tarutung, then moved to Balige.'],K,'1907',4,0],
+   ['1930-an',2,['Sigale-gale dibuat menangis','Sigale-gale learns to weep'],['Raja Gayus Rumahorbo dari Tomok merancang mekanisme agar boneka tampak menangis dan mengusap ulos. Akarnya upacara papurpur sapata bagi yang wafat tanpa keturunan, kini pertunjukan budaya.','Raja Gayus Rumahorbo of Tomok designs the mechanism that lets the figure seem to weep and wipe with an ulos. Its root is the papurpur sapata rite for those who died childless; today it is a cultural show.'],S,'1930',2,0],
+   ['1998',2,['Kabupaten Toba Samosir dibentuk','Toba Samosir Regency is formed'],['Lewat UU No. 12 Tahun 1998. Pada 2020 namanya menjadi Kabupaten Toba.','By Law No. 12 of 1998. In 2020 it is renamed Toba Regency.'],K,'',-1,0],
+   ['2011',2,['Museum Batak dibuka','The Batak Museum opens'],['Museum Batak dan TB Silalahi Center diresmikan Presiden Susilo Bambang Yudhoyono pada 18 Januari, memadukan ribuan artefak enam puak Batak dengan jejak pribadi pendirinya.','The Batak Museum and TB Silalahi Center is opened by President Susilo Bambang Yudhoyono on 18 January, joining thousands of artefacts from six Batak groups with its founder’s own story.'],K,'2011',4,0],
+   ['2013–14',2,['Gondang dan mangulosi diakui','Gondang and mangulosi recognised'],['Gondang sabangunan dan tortor tercatat sebagai Warisan Budaya Takbenda pada 2013, disusul mangulosi pada 2014.','Gondang sabangunan and tortor are listed as Intangible Cultural Heritage in 2013, followed by mangulosi in 2014.'],K,'2013',1,0],
+   ['2020',2,['Kaldera Toba jadi UNESCO Global Geopark','Toba Caldera becomes a UNESCO Global Geopark'],['Pada Juli 2020 kaldera resmi diakui sebagai UNESCO Global Geopark.','In July 2020 the caldera is officially recognised as a UNESCO Global Geopark.'],K,'',-1,0],
+   ['2022',2,['Kampung Ulos Hutaraja dibuka','Hutaraja Ulos Village opens'],['Rumah Bolon autentik di tepi danau diresmikan pada 2 Februari, dengan perempuan menenun ulos di depan rumah.','The authentic Rumah Bolon on the lakeshore opens on 2 February, with women weaving ulos in front of the houses.'],K,'2022',6,0]];
+  var tl=document.getElementById('tl'),le=-1,th='';
+  TL.forEach(function(e){
+    if(e[1]!==le){le=e[1];th+='<li class="era">'+T(ERA[le][0],ERA[le][1])+'</li>'}
+    th+='<li class="ev"'+(e[5]?' id="tl-'+e[5]+'"':'')+'><span class="yr">'+e[0]+'</span><i class="nd"></i><div class="evc'+(e[7]?' d':'')+'"><div class="conf">'+e[4]+'</div><h3>'+T(e[2][0],e[2][1])+'</h3><p>'+T(e[3][0],e[3][1])+'</p>'+(e[6]>-1?'<button class="pill" type="button" data-map="'+e[6]+'">'+T('Di peta: '+STOPS[e[6]].n+' →','On the map: '+STOPS[e[6]].n+' →')+'</button>':'')+'</div></li>';
+  });
+  tl.innerHTML=th;
+  document.addEventListener('click',function(ev){var b=ev.target.closest('[data-map]');if(b){go(+b.dataset.map);document.getElementById('keliling').scrollIntoView({behavior:RM?'auto':'smooth'})}});
+  var tlw=document.getElementById('tlw'),tb=document.getElementById('tboat'),tk=false;
+  function tlUp(){tk=false;var r=tlw.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.5-r.top)/r.height));tlw.style.setProperty('--p',p);tb.style.setProperty('--by',(p*(r.height-22))+'px')}
+  if(!RM){addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(tlUp)}},{passive:true});tlUp()}else{tlw.style.setProperty('--p',1);tb.style.display='none'}
+
+  /* salah kaprah: [klaim, kebenaran, keyakinan, tautan] */
+  var MY=[
+   [['Danau Toba itu ada di Medan.','Lake Toba is in Medan.'],['Medan hanyalah ibu kota provinsi, sekitar 170 km dari Danau Toba. Warga Tapanuli, Karo, dan daerah lain bukanlah “orang Medan”. Satu blog menulis 90 km, berbeda dari konsensus 170 sampai 180 km.','Medan is only the provincial capital, about 170 km from Lake Toba. People from Tapanuli, Karo and elsewhere are not “Medan people”. One blog says 90 km, unlike the 170 to 180 km consensus.'],'[Sedang–Kuat / Medium–Strong]',['jalan','Menuju Toba','Getting to Toba']],
+   [['Salam asli Medan adalah Horas.','Horas is the true Medan greeting.'],['Medan secara historis tanah Melayu (Ahoi) dengan penduduk multietnis: Jawa, Batak Toba, Tionghoa, dan lainnya. Horas terdengar dominan di luar daerah karena banyak perantau Batak di Jawa. Horas adalah salam Toba.','Medan is historically Malay land (Ahoi) with a multi-ethnic population: Javanese, Toba Batak, Chinese and others. Horas sounds dominant elsewhere because many Batak live away from home on Java. Horas is the Toba greeting.'],'[Sedang–Kuat / Medium–Strong]',['kamus','Kamus Batak Toba','Toba Batak phrasebook']],
+   [['Semua orang Batak itu sama.','All Batak people are the same.'],['Ada enam puak dengan bahasa, aksara, dan adat berbeda: Toba, Karo, Simalungun, Pakpak, Angkola, Mandailing. Warga Karo menegaskan salam mereka Mejuah-juah, bukan Horas, dan apakah Karo disebut Batak masih diperdebatkan. Di etape ini, Horas berarti Batak Toba.','There are six groups with different languages, scripts and customs: Toba, Karo, Simalungun, Pakpak, Angkola, Mandailing. Karo people stress that their greeting is Mejuah-juah, not Horas, and whether Karo is called Batak is still debated. On this stage, Horas means Toba Batak.'],'[Sedang–Kuat / Medium–Strong]',['kamus','Salam Horas','The Horas greeting']],
+   [['Warna ulos bebas, pilih saja.','Ulos colours are free; pick any.'],['Secara spiritual warna dasar ulos tetap tiga (tiga bolit): hitam, putih, dan merah, kata pegiat budaya Batak Monang Naipospos.','Spiritually the base colours of ulos remain three (tiga bolit): black, white and red, says Batak culture advocate Monang Naipospos.'],'[Sedang–Kuat / Medium–Strong]',['ulos','Lembar ulos','The ulos sheet']],
+   [['Logat orang Medan dan Batak itu kasar.','The Medan and Batak way of speaking is rude.'],['Gaya bicara yang lugas, tegas, dan keras kerap disalahartikan sebagai marah. Warga memandangnya sebagai kejujuran budaya yang berjalan beriringan dengan kehangatan dan ikatan keluarga.','A direct, firm, loud way of speaking is often misread as anger. Locals see it as cultural honesty that goes hand in hand with warmth and strong family ties.'],'[Tinggi / High]',['kamus','Kamus Batak Toba','Toba Batak phrasebook']]];
+  var my=document.getElementById('myths');
+  my.innerHTML=MY.map(function(m,i){return '<article class="mc"><span class="stamp">'+T('Keliru','Myth')+'</span><span class="bg">'+T('Anggapan','Assumption')+'</span><q>'+T(m[0][0],m[0][1])+'</q><button class="pill" type="button" aria-expanded="false" data-my="'+i+'"><span data-l="id">Luruskan</span><span data-l="en">Set it straight</span></button><div class="tr" inert><div><span class="bg fa">'+T('Yang benar','The truth')+'</span><p>'+T(m[1][0],m[1][1])+'</p><div class="conf">'+m[2]+'</div><a class="pill" href="#'+m[3][0]+'" style="margin-top:8px">'+T(m[3][1],m[3][2])+' →</a></div></div></article>'}).join('');
+  my.addEventListener('click',function(e){var b=e.target.closest('[data-my]');if(!b)return;var c=b.closest('.mc'),on=!c.classList.contains('on');c.classList.toggle('on',on);b.setAttribute('aria-expanded',on);c.querySelector('.tr').inert=!on;b.firstElementChild.textContent=on?'Tutup':'Luruskan';b.lastElementChild.textContent=on?'Close':'Set it straight'});
+
+  /* angka hero berhitung naik / hero stats count up */
+  if(!RM)[].forEach.call(document.querySelectorAll('.facts b'),function(b){var m=b.textContent.match(/\d[\d.]*/);if(!m||b.textContent.indexOf('×')>-1)return;var end=+m[0].replace(/\./g,''),pre=b.textContent.slice(0,m.index),suf=b.textContent.slice(m.index+m[0].length),t0=null;function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,3);b.textContent=pre+Math.round(end*e).toLocaleString('id-ID')+suf;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)});
+})();
+</script>
+
+<script>
+(function(){
+  var d=document.getElementById('uz'),im=document.getElementById('uzi'),tt=document.getElementById('uzt');if(!d||!d.showModal)return;
+  document.querySelector('.proses').addEventListener('click',function(e){
+    var b=e.target.closest('.pf'),t=b&&b.querySelector('img');if(!t)return;
+    im.src=t.src;
+    var h=b.closest('.stp').querySelector('h3'),l=document.documentElement.lang==='en'?1:0;tt.textContent=h.children[l].textContent;d.showModal();
+  });
+  document.getElementById('uzx').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+})();
+</script>
+
+<script>
+/* === Misi Toba: petunjuk -> pin persinggahan. Memakai dial yang sudah ada (klik pin/daftar) / reuses the existing dial === */
+(function(){
+  var host=document.getElementById('mp'),go=document.getElementById('mgo'),q=document.getElementById('mq'),mm=document.getElementById('mm');
+  if(!host||!window.SL)return;
+  var T=function(a,b){return '<span data-l="id">'+a+'</span><span data-l="en">'+b+'</span>'};
+  /* GANTI DI SINI: urutan = urutan persinggahan di STOPS; isi diambil dari panel tiap persinggahan */
+  var CL=[
+   ['Gerbang utara: jalur dari Tanah Karo turun lewat Air Terjun Sipiso-piso.','Northern gate: the road from Tanah Karo comes down past the Sipiso-piso waterfall.'],
+   ['Museum di bekas rumah Raja Batak, panggung gondang sabangunan dan tortor.','A museum in a former Batak king’s house, a stage for gondang sabangunan and tortor.'],
+   ['Kampung adat dengan kursi dan meja batu tempat sidang hukum adat.','A traditional village with stone chairs and tables where customary law was tried.'],
+   ['Gerbang feri ke Samosir, dengan tebing berbentuk perempuan yang menggantung.','The ferry gate to Samosir, with a cliff shaped like a hanging woman.'],
+   ['Museum Batak, Tongkat Tunggal Panaluan, dan makam Sisingamangaraja XII.','The Batak Museum, the Tongkat Tunggal Panaluan and the tomb of Sisingamangaraja XII.'],
+   ['Desa sekitar 900 jiwa tempat ratusan perempuan menenun Ulos Ragi Hotang.','A village of about 900 people where hundreds of women weave Ulos Ragi Hotang.'],
+   ['Kampung Ulos Hutaraja, mata air tujuh pancuran, dan danau di atas danau.','Hutaraja Ulos Village, a spring with seven spouts, and the lake above the lake.']];
+  var mis=document.getElementById('mis'),dial=document.getElementById('dial'),hits=0;
+  var M=SL.mission('toba',host,3,idle),ask=null,left=[];
+  function sh(a){return a.sort(function(){return Math.random()-.5})}
+  function idle(){ask=null;hits=0;go.hidden=false;mis.dataset.s='0';dial.classList.remove('ask');q.innerHTML=T('Baca petunjuk, lalu ketuk titik persinggahan yang cocok. Perahu solu (perahu dayung besar Batak) akan berlayar ke sana. 3 tepat = 1 cap paspor.','Read the clue, then tap the stop that fits. The solu boat (the big Batak rowing boat) sails there. 3 right = 1 passport stamp.');mm.innerHTML=''}
+  function next(){if(!left.length)left=sh([0,1,2,3,4,5,6]);ask=left.pop();mis.dataset.s='1';dial.classList.add('ask');q.innerHTML='<span class="cl">'+T('Petunjuk '+(hits+1)+'/3','Clue '+(hits+1)+'/3')+'</span>'+T(CL[ask][0],CL[ask][1])+'<span class="tp">'+T('Ketuk titik persinggahan yang cocok di peta atau daftar.','Tap the matching stop on the chart or list.')+'</span>'}
+  go.addEventListener('click',function(){M.reset();left=[];hits=0;go.hidden=true;mm.innerHTML='';next()});
+  function answer(e){
+    var b=e.target.closest('[data-i]');if(!b||ask===null)return;var i=+b.dataset.i,p=document.querySelector('#stops [data-i="'+i+'"]'),nm=p?p.textContent.replace(/^\d+\s*/,''):'';
+    if(i===ask){M.hit();hits++;mm.innerHTML=T('Tepat! Perahu solu tiba di '+nm+'.','Right! The solu boat reaches '+nm+'.');if(M.done()){ask=null;mis.dataset.s='0';dial.classList.remove('ask');mm.innerHTML=T('Tiga tepat! Cap paspor menunggu.','Three right! Your passport stamp awaits.')}else setTimeout(next,1500)}
+    else{mm.innerHTML=T('Itu '+nm+', belum tepat. Baca lagi petunjuknya.','That is '+nm+', not quite. Read the clue again.');mis.classList.remove('shk');void mis.offsetWidth;mis.classList.add('shk')}
+  }
+  document.getElementById('pins').addEventListener('click',answer);document.getElementById('stops').addEventListener('click',answer);
+})();
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id" data-lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Singgah Lah · Moderasi</title>
+<meta name="description" content="Moderasi ulasan Singgah Lah.">
+<script>window.SL_BOOT = {"user":null,"mine":null,"photos":true,"routes":{"home":"index.html","akun":"akun.html","admin":"admin.html","kredit":"kredit.html","galat403":"galat.html?kode=403","etape":{"medan":"medan.html","lawang":"lawang.html","karo":"karo.html","toba":"toba.html","nias":"nias.html"}}};</script>
+<link rel="stylesheet" href="css/shared.css">
+
+</head>
+<body  data-page="admin" >
+<a class="skip" href="#main">Lompat ke isi / Skip to content</a>
+<header class="bar"><div class="wrap">
+ <a class="brand" href="index.html" aria-label="Singgah Lah"><i>SL</i><span>Singgah Lah</span></a>
+ <nav aria-label="Utama">
+  <a class="pill hide-s" href="index.html"><span data-l="id">Beranda</span><span data-l="en">Home</span></a>
+  <button class="pill" type="button" data-setlang="id" aria-pressed="true">ID</button>
+  <button class="pill" type="button" data-setlang="en" aria-pressed="false">EN</button>
+ </nav></div></header>
+<main id="main">
+<div class="wrap auth">
+ <h1><span data-l="id">Moderasi ulasan</span><span data-l="en">Review moderation</span></h1>
+ <p class="conf"><span data-l="id">Menyembunyikan ulasan tidak memengaruhi cap paspor pemiliknya. Ulasan tersembunyi tidak tampil publik maupun dalam rata-rata.</span><span data-l="en">Hiding a review does not affect its owner's passport stamps. Hidden reviews are excluded from the public list and the average.</span></p>
+ <div class="ad-filters"><label for="fEtape"><span data-l="id">Etape</span><span data-l="en">Stage</span></label><select id="fEtape"></select><label><input type="checkbox" id="fHidden"> <span data-l="id">Hanya yang tersembunyi</span><span data-l="en">Hidden only</span></label><span class="conf"><b id="adCount">0</b> <span data-l="id">ulasan</span><span data-l="en">reviews</span></span></div>
+ <ul class="rv-list" id="adList"></ul>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><span data-l="id">Proyek tugas RPL 2. Harga dan jam buka cepat berubah.</span><span data-l="en">RPL 2 course project. Prices and opening hours change often.</span></div></footer>
+
+<script src="js/api.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/ui.js"></script>
+
+</body>
+</html>

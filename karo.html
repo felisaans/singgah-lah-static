@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="id" data-lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Singgah Lah · Tanah Karo</title>
+<meta name="description" content="Etape Tanah Karo sebagai peta pasar dan label karung: dari ladang ke piring, dengan kabut.">
+<script>window.SL_BOOT = {"user":null,"mine":null,"photos":true,"routes":{"home":"index.html","akun":"akun.html","admin":"admin.html","kredit":"kredit.html","galat403":"galat.html?kode=403","etape":{"medan":"medan.html","lawang":"lawang.html","karo":"karo.html","toba":"toba.html","nias":"nias.html"}}};</script>
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@400;700&display=swap">
+<style>
+:root{--paper:#D8C4A0;--paper2:#CBB48A;--ink:#1F1B16;--ink2:#B2431A;--text:#1F1B16;--muted:#5E5240;--lab:#F8F3E6;--f-st:'Stardos Stencil','Impact','Arial Narrow',sans-serif}
+body{background:var(--paper)}
+a{color:var(--ink2)}
+h1,h2,h3{font-family:var(--f-st);font-stretch:100%;text-transform:uppercase;letter-spacing:.01em;font-weight:700}
+/* kabut */
+.mist{position:absolute;left:0;right:0;top:0;height:560px;overflow:hidden;pointer-events:none;z-index:0}
+.mist i{position:absolute;left:-30%;width:160%;height:260px;background:radial-gradient(ellipse at 30% 50%,rgba(255,255,255,.55),transparent 62%),radial-gradient(ellipse at 75% 40%,rgba(255,255,255,.4),transparent 60%);filter:blur(12px);animation:drift 28s linear infinite alternate}
+.mist i:nth-child(1){top:40px}.mist i:nth-child(2){top:190px;animation-duration:38s;animation-delay:-12s;opacity:.8}.mist i:nth-child(3){top:340px;animation-duration:46s;animation-delay:-20s;opacity:.65}
+@keyframes drift{from{transform:translateX(-10%)}to{transform:translateX(10%)}}
+.top{position:relative;z-index:1;padding-block:clamp(26px,5vw,60px) 30px}
+.top h1{font-size:clamp(54px,11.5vw,170px);line-height:.86;color:var(--ink);margin:6px 0 14px}
+.tagwrap{position:relative;display:inline-block}
+.stag{display:inline-block;background:var(--lab);color:var(--ink2);font:700 clamp(26px,4vw,48px)/1 var(--f-st);padding:12px 22px 12px 46px;border:2px solid var(--ink);clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 50%);transform:rotate(-3deg);position:relative;text-transform:uppercase}
+.stag::before{content:"";position:absolute;left:20px;top:50%;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.top p{max-width:56ch;margin:14px 0 0}
+.draft{margin-top:16px;max-width:64ch}
+.note2{max-width:60ch;margin-top:14px;padding:10px 14px;background:var(--lab);border:2px solid var(--ink);font-size:15px}
+.note2 b{font:700 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;display:block;color:var(--ink2);margin-bottom:2px}
+.blk{position:relative;z-index:1;padding-block:clamp(44px,7vw,90px);border-top:3px dashed rgba(31,27,22,.35)}
+.blk h2{font-size:clamp(38px,6vw,84px);line-height:.9;margin-bottom:16px}
+/* ladang ke piring */
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .pill{background:var(--lab);color:var(--ink);border-color:var(--ink)}
+.pick .pill[aria-pressed="true"]{background:var(--ink);color:var(--lab)}
+.board{position:relative;height:540px;background:var(--paper2);border:3px solid var(--ink);box-shadow:inset 0 0 0 6px var(--paper),inset 0 0 0 8px var(--ink);overflow:hidden;touch-action:none;
+ background-image:repeating-linear-gradient(0deg,rgba(31,27,22,.05) 0 2px,transparent 2px 6px),repeating-linear-gradient(90deg,rgba(31,27,22,.05) 0 2px,transparent 2px 6px)}
+.zone{position:absolute;top:0;bottom:0;width:25%;border-right:2px dashed rgba(31,27,22,.45);padding:18px 14px}
+.zone:last-of-type{border-right:0}
+.zone h3{font-size:clamp(20px,2.4vw,32px);display:flex;align-items:baseline;gap:8px}
+.zone h3 small{font:500 11px var(--f-mono);letter-spacing:.06em;color:var(--ink2)}
+.tg{position:absolute;max-width:21%;background:var(--lab);border:2px solid var(--ink);padding:8px 11px 8px 22px;font:600 14px/1.25 var(--f-disp);cursor:grab;user-select:none;box-shadow:0 4px 0 rgba(31,27,22,.4);transform:rotate(var(--r,0deg));animation:drop .55s var(--ease) both;animation-delay:var(--d,0s);transition:box-shadow .15s,transform .15s;z-index:2}
+.tg::before{content:"";position:absolute;left:7px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;border:2px solid var(--ink)}
+.tg:hover{box-shadow:0 6px 0 rgba(31,27,22,.4)}
+.tg.drag{cursor:grabbing;z-index:9;transform:rotate(0) scale(1.05);box-shadow:0 12px 18px rgba(0,0,0,.35)}
+.tg:focus-visible{outline:3px solid var(--ink2)}
+@keyframes drop{from{opacity:0;transform:translateY(-22px) rotate(calc(var(--r,0deg) + 8deg))}to{opacity:1;transform:rotate(var(--r,0deg))}}
+.hint{font:500 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:10px 0}
+.dinfo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;margin-top:16px;background:var(--lab);border:2px solid var(--ink);padding:18px}
+.dinfo h3{font-size:clamp(28px,3.5vw,44px);margin-bottom:6px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.dinfo p{margin:0 0 8px;max-width:64ch}
+/* label karung cards */
+.sacks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.sack{background:var(--lab);border:3px solid var(--ink);padding:16px 16px 14px;position:relative;transform:rotate(var(--r,0deg));transition:transform .25s var(--ease),box-shadow .25s}
+.sack:hover{transform:rotate(0) translateY(-5px);box-shadow:0 12px 0 -4px rgba(31,27,22,.3)}
+.sack::before{content:"";position:absolute;left:50%;top:-12px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.sack h3{font-size:30px;line-height:.95;margin:6px 0 4px}
+.sack .loc{font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.sack p{font-size:15px;line-height:1.45;margin:8px 0}
+.sack .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;border-top:2px dashed rgba(31,27,22,.3);padding-top:10px}
+.sack .pill[aria-pressed="true"]{background:var(--ink2);border-color:var(--ink2);color:#fff}
+/* altimeter */
+.alt{display:flex;align-items:flex-end;gap:clamp(10px,3vw,34px);height:260px;max-width:640px;border-bottom:3px solid var(--ink);padding:0 10px;margin:16px 0 4px}
+.alt div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;text-align:center;font:600 12px var(--f-mono);letter-spacing:.03em}
+.alt i{display:block;width:100%;background:var(--ink);height:var(--h);transform-origin:bottom;animation:rise 1.1s var(--ease) both;position:relative}
+.alt .hl i{background:var(--ink2)}
+.alt b{font:700 15px var(--f-disp);margin-bottom:4px}
+@keyframes rise{from{transform:scaleY(.05)}to{transform:scaleY(1)}}
+.alts{display:flex;gap:clamp(10px,3vw,34px);max-width:640px;padding:0 10px;font:500 11.5px/1.3 var(--f-mono);text-align:center}
+.alts span{flex:1}
+/* two-col text blocks */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.panel{background:var(--lab);border:2px solid var(--ink);padding:18px}
+.panel h3{font-size:28px;margin-bottom:6px}
+.panel p{margin:0 0 8px;font-size:15.5px}
+.motif{width:100%;border-collapse:collapse;font-size:14.5px}
+.motif th,.motif td{text-align:left;padding:8px 8px;border-bottom:1px dotted rgba(31,27,22,.4);vertical-align:top}
+.motif th{font:500 11.5px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tbl{overflow-x:auto}
+.sac{color:#9a2a1e;font-weight:600}.okm{color:#1d6b3f;font-weight:600}
+/* legend flip cards */
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.fc{perspective:1200px;min-height:300px}
+.fc button{all:unset;display:block;cursor:pointer;width:100%;min-height:300px;position:relative;transform-style:preserve-3d;transition:transform .7s var(--ease)}
+.fc button:focus-visible{outline:3px solid var(--ink2);outline-offset:3px}
+.fc.flip button{transform:rotateY(180deg)}
+.ff{position:absolute;inset:0;backface-visibility:hidden;padding:18px;border:3px solid var(--ink);background:var(--lab);overflow:auto;font-size:15px;line-height:1.45}
+.ff.b{transform:rotateY(180deg);background:var(--ink);color:var(--lab)}
+.ff h3{font-size:26px;margin:8px 0}
+.ff .mono{color:var(--ink2)}.ff.b .mono{color:#F3B997}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.vocab div{background:var(--lab);border:2px solid var(--ink);padding:12px 14px}
+.vocab b{font:700 24px/1 var(--f-st);text-transform:uppercase;display:block}
+.mm{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;max-width:560px;margin:10px 0 4px;font:500 11px var(--f-mono);text-align:center}
+.mm i{display:block;height:24px;border-radius:2px;background:rgba(31,27,22,.18)}
+.mm .g{background:#2f7d52}.mm .b{background:#a8261c}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.places article{border-left:6px solid var(--ink);background:var(--lab);padding:14px 16px}
+.places h3{font-size:25px;margin-bottom:4px}
+.places p{margin:0 0 6px;font-size:15px;line-height:1.45}
+@media (max-width:760px){
+ .board{height:980px}
+ .zone{left:0!important;width:100%;height:25%;top:calc(var(--i) * 25%);bottom:auto;border-right:0;border-bottom:2px dashed rgba(31,27,22,.45);padding:10px 14px}
+ .tg{max-width:45%}
+ .dinfo{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ===== v3: warna lebih berani, layout bervariasi ===== */
+:root{--paper:#F0C77E;--paper2:#E4B25F;--lab:#FFF6DC;--mus:#FFC21A;--tom:#E8431F;--cab:#1E8E5A;--sky:#BFE6EE;--ink2:#C93214;--muted:#4E4128}
+body{overflow-x:clip}
+.top{padding-bottom:110px}
+.ridge{position:absolute;left:calc(50% - 50vw);width:100vw;bottom:-1px;height:120px;z-index:0}
+.ridge .r2{fill:#0F6B44}.ridge .r1{fill:var(--cab)}
+.smk circle{transform-box:fill-box;transform-origin:center;fill:#fff;opacity:0;animation:smoke 6s ease-out infinite}.smk circle:nth-child(2){animation-delay:-2s}.smk circle:nth-child(3){animation-delay:-4s}
+@keyframes smoke{0%{opacity:.8;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(14px,-70px) scale(2.2)}}
+.note2{background:var(--mus);position:relative;z-index:1}
+.blk{border-top:0}
+#ladang{border-top:0}
+.band-g{background:var(--cab);color:#fff}.band-g h2{color:var(--mus)}.band-g .conf{color:#E6FFE9}
+.sacks{grid-template-columns:repeat(6,minmax(0,1fr));gap:26px;align-items:start}
+.sack{grid-column:span 2;--sbg:var(--lab);--stx:var(--ink);background:var(--sbg);color:var(--stx);border-color:var(--ink)}
+.sack:nth-child(1){grid-column:span 3;--sbg:var(--mus)}
+.sack:nth-child(2){grid-column:span 3;margin-top:36px}
+.sack:nth-child(3){--sbg:var(--tom);--stx:#fff;margin-top:6px}
+.sack:nth-child(4){margin-top:38px}
+.sack:nth-child(5){--sbg:var(--sky);margin-top:14px}
+.sack:nth-child(6){grid-column:1/-1;--sbg:var(--ink);--stx:var(--lab);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"loc p" "h3 p" "row row";gap:4px 36px;margin-top:10px;border-color:var(--mus)}
+.sack:nth-child(6) .loc{grid-area:loc}.sack:nth-child(6) h3{grid-area:h3;font-size:clamp(54px,8vw,110px);color:var(--mus)}.sack:nth-child(6) p{grid-area:p;font-size:17px;align-self:center}.sack:nth-child(6) .row{grid-area:row;border-top-color:rgba(255,246,220,.4)}
+.sack:nth-child(6)::before{background:var(--cab);border-color:var(--mus)}
+.sack .loc{color:inherit;opacity:.8}.sack .conf{color:inherit;opacity:.85}
+.sack .tag{background:#fff;color:var(--ink)!important;border-color:var(--ink)}
+.sack .pill{color:inherit;border-color:currentColor}.sack .pill:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sack .row{border-top-color:currentColor}
+.sack:nth-child(6) .pill:hover{background:var(--mus);color:var(--ink);border-color:var(--mus)}
+.band-sky{background:linear-gradient(var(--sky),#EAF8F4 70%,var(--paper));overflow:hidden}
+.band-sky h2{color:var(--ink)}
+.climb{position:relative;max-width:820px;margin-top:56px}
+.alt{max-width:none;height:320px;border-bottom:4px solid var(--ink);gap:clamp(14px,4vw,56px)}
+.alt i{background:var(--ink);transform:scaleY(.03);animation:none;border-radius:2px 2px 0 0}
+.alt div:nth-child(2) i{background:var(--cab)}.alt div:nth-child(3) i{background:#0F6B44}
+.alt .hl i{background:var(--cab)}
+.alt div:nth-child(4) i{background:var(--tom)}
+.climb.go .alt i{animation:rise 1.5s var(--ease) both;animation-delay:calc(var(--n) * .75s)}
+.alt b{font:900 clamp(18px,2.4vw,26px) var(--f-st);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.trail{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.trail polyline{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:.015 .012;stroke-dashoffset:0;stroke-linecap:round;opacity:.8}
+.jeep{position:absolute;left:0;top:0;width:52px;color:var(--mus);filter:drop-shadow(0 2px 0 var(--ink));pointer-events:none;opacity:0;will-change:transform}
+.jeep svg{display:block;width:100%;stroke:var(--ink);stroke-width:5;paint-order:stroke}
+.climb.go .jeep{opacity:1}
+.climb.go.run .jeep svg{animation:jb .22s ease-in-out infinite alternate}
+@keyframes jb{to{translate:0 -3px}}
+.altm{position:absolute;left:calc(100% + 28px);top:0;white-space:nowrap;font:900 clamp(40px,5.4vw,76px)/1 var(--f-st);color:var(--tom);font-variant-numeric:tabular-nums}
+.alt b{opacity:0}.climb.go .alt b{animation:fb .5s var(--ease) both;animation-delay:calc(var(--n) * .75s)}@keyframes fb{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.alts{max-width:820px;padding:0;gap:clamp(14px,4vw,56px)}
+.alts span{font-weight:600}
+#budaya{background:var(--ink);color:var(--lab)}#budaya h2{color:var(--mus)}
+#budaya .cols{counter-reset:k;gap:40px 56px;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+#budaya .panel{background:none;border:0;border-top:4px solid var(--mus);padding:16px 0 0;counter-increment:k}
+#budaya .panel::before{content:counter(k,decimal-leading-zero);font:700 76px/.9 var(--f-st);color:transparent;-webkit-text-stroke:2px var(--tom);display:block;margin-bottom:6px}
+#budaya .panel h3{color:#fff;font-size:34px}
+#budaya .panel .conf{color:#F6C98C}
+#budaya .panel.motifp{background:var(--mus);color:var(--ink);border:3px solid var(--lab);padding:22px;rotate:-.5deg;counter-increment:none}
+#budaya .panel.motifp::before{content:none}
+#budaya .panel.motifp h3{color:var(--ink)}#budaya .panel.motifp .conf{color:var(--ink)}
+#budaya .motif th{color:var(--ink)}#budaya .motif td,#budaya .motif th{border-bottom-color:rgba(31,27,22,.45)}
+#budaya .sac{color:#9A1B0A}#budaya .okm{color:#0A5C38}
+.places{grid-template-columns:minmax(0,1fr);gap:0;counter-reset:pl;border-top:4px solid var(--ink)}
+.places article{counter-increment:pl;display:grid;grid-template-columns:70px minmax(0,.8fr) minmax(0,1.5fr) auto;gap:6px 26px;align-items:baseline;background:none;border-left:0;border-bottom:4px solid var(--ink);padding:20px 8px;transition:background .25s,padding-left .3s var(--ease)}
+.places article::before{content:counter(pl,decimal-leading-zero);font:700 38px/1 var(--f-st);color:var(--tom)}
+.places article:hover{background:var(--mus);padding-left:24px}
+.places h3{font-size:clamp(26px,3vw,38px);margin:0}.places p{margin:0}
+.band-mus{background:var(--mus)}.band-mus h2{color:var(--ink)}
+.lg .fc:nth-child(1) .ff:not(.b){background:var(--lab)}.lg .fc:nth-child(2) .ff:not(.b){background:#FF9B7E}.lg .fc:nth-child(3) .ff:not(.b){background:var(--sky)}.lg .fc:nth-child(4) .ff:not(.b){background:#D6F27A}
+.lg .fc:nth-child(odd){rotate:-.8deg}.lg .fc:nth-child(even){rotate:.8deg;margin-top:20px}
+.fc button:hover{translate:0 -4px}.fc button{transition:transform .7s var(--ease),translate .25s var(--ease)}
+.ff .mono{color:var(--ink)}.ff.b .mono{color:var(--mus)}
+.vocab{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.vocab div{background:var(--lab);border:3px solid var(--ink);padding:10px 20px;border-radius:44px;rotate:var(--r,0deg);transition:rotate .25s var(--ease),translate .25s var(--ease)}
+.vocab div:hover{rotate:0deg;translate:0 -4px}
+.vocab div:nth-child(1){background:var(--tom);color:#fff;padding:20px 34px;border-radius:70px;--r:-2deg}.vocab div:nth-child(1) b{font-size:clamp(40px,6.4vw,84px)}.vocab div:nth-child(1) .conf{color:#fff}
+.vocab div:nth-child(2n){background:var(--mus);--r:1.5deg}.vocab div:nth-child(3n){background:var(--sky);--r:-1.2deg}.vocab div:nth-child(5){background:var(--cab);color:#fff;--r:2deg}.vocab div:nth-child(5) .conf{color:#fff}
+.vocab .conf{color:var(--muted)}
+#getting .panel{border-width:3px}
+#getting .panel:nth-child(1){background:var(--ink);color:var(--lab)}#getting .panel:nth-child(1) h3{color:var(--mus)}#getting .panel:nth-child(1) .conf{color:#F6C98C}
+#getting .panel:nth-child(2){background:var(--mus)}
+#getting .mm i{background:rgba(31,27,22,.25)}
+@media (max-width:860px){
+ .sack,.sack:nth-child(n){grid-column:1/-1;margin-top:0}
+ .sack:nth-child(6){grid-template-columns:minmax(0,1fr);grid-template-areas:"loc" "h3" "p" "row"}
+ .places article{grid-template-columns:48px minmax(0,1fr)}.places article p,.places article .conf{grid-column:2}
+ .alt{height:260px}.altm{position:static;display:block;margin-bottom:10px;font-size:48px}.climb{display:flex;flex-direction:column}.climb>.altm{order:-1}.climb .trail,.climb .jeep{top:0}
+ .lg .fc:nth-child(even){margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){.alt i{transform:none!important}.alt b{opacity:1!important}.jeep{display:none}}
+
+/* ===== foto hidangan, kuliner ekstrem, foto budaya ===== */
+.sack .ph{position:relative;overflow:hidden;margin:-16px -16px 12px;aspect-ratio:3/2;border-bottom:3px solid var(--ink);background:#D9C9A0}
+.sack .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+.sack:hover .ph img{transform:scale(1.05)}
+.sack:nth-child(1) .ph img{object-position:center 40%}
+.sack:nth-child(3) .ph img{object-position:center 35%}
+.xtag{position:absolute;left:10px;top:10px;z-index:2;background:var(--tom);color:#fff;border:2px solid var(--ink);padding:3px 10px;font:700 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;rotate:-3deg}
+.sack .ext{margin-top:10px;background:var(--mus);color:var(--ink);border:2px solid var(--lab);padding:10px 14px;font-size:15px;line-height:1.45}
+.sack .ext b{display:block;font:700 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tom);margin-bottom:3px}
+.sack:nth-child(6){grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"ph loc" "ph h3" "ph p" "ph ext" "row row"}
+.sack:nth-child(6) .ph{grid-area:ph;aspect-ratio:auto;min-height:300px;margin:-16px 0 0 -16px;border-bottom:0;border-right:3px solid var(--mus)}
+.sack:nth-child(6) .ext{grid-area:ext;margin-top:6px}
+.sack:nth-child(6) h3{font-size:clamp(44px,6.4vw,92px)}
+.sack:nth-child(6) p{align-self:start}
+#budaya .panel .ph{margin:0 0 14px;aspect-ratio:4/3;overflow:hidden;border:3px solid var(--lab);background:var(--ink);box-shadow:6px 6px 0 var(--tom);rotate:-.8deg;transition:rotate .25s var(--ease),translate .25s var(--ease)}
+#budaya .panel:nth-child(even) .ph{rotate:.8deg}
+#budaya .panel .ph:hover{rotate:0deg;translate:0 -4px}
+#budaya .panel .ph img{width:100%;height:100%;object-fit:cover;display:block}
+#budaya .panel .ph.gdg{background:#FFC21A}#budaya .panel .ph.gdg img{object-fit:contain}
+@media (max-width:860px){
+ .sack:nth-child(6){grid-template-columns:minmax(0,1fr);grid-template-areas:"ph" "loc" "h3" "p" "ext" "row"}
+ .sack:nth-child(6) .ph{aspect-ratio:3/2;min-height:0;margin:-16px -16px 12px;border-right:0;border-bottom:3px solid var(--mus)}
+}
+@media (prefers-reduced-motion:reduce){.sack:hover .ph img{transform:none}#budaya .panel .ph{transition:none}}
+
+/* ===== bagian bawah: label karung berjahit ===== */
+body[data-etape="karo"] .rvw{background:linear-gradient(var(--paper2),var(--paper));border-top:3px solid var(--ink)}
+body[data-etape="karo"] .rvw h2{font-family:var(--f-st);text-transform:uppercase}
+body[data-etape="karo"] .rv-avg{font:400 clamp(52px,7vw,84px)/1 var(--f-st);color:var(--tom)}
+body[data-etape="karo"] .rv-item,body[data-etape="karo"] .rv-card{background:var(--lab);border:3px solid var(--ink);border-radius:5px 5px 16px 16px;outline:2px dashed rgba(31,27,22,.45);outline-offset:-9px;box-shadow:5px 5px 0 var(--tom)}
+body[data-etape="karo"] .rv-item{padding:18px 20px}
+body[data-etape="karo"] .rv-item:nth-child(odd){rotate:-.7deg}body[data-etape="karo"] .rv-item:nth-child(even){rotate:.7deg}
+body[data-etape="karo"] .rv-card{padding:clamp(22px,3.4vw,34px)}
+body[data-etape="karo"] .rv-name,body[data-etape="karo"] .rv-card h3{font-family:var(--f-st);text-transform:uppercase;letter-spacing:.02em}
+body[data-etape="karo"] .rv-tag{background:var(--mus);border:2px solid var(--ink);border-radius:0;rotate:-2deg}
+body[data-etape="karo"] section[aria-labelledby="f-h"] .btn{background:var(--mus);color:var(--ink);border:3px solid var(--ink);border-radius:5px 5px 14px 14px;outline:2px dashed rgba(31,27,22,.45);outline-offset:-7px;box-shadow:5px 5px 0 var(--tom);rotate:-1.2deg;font-family:var(--f-st);text-transform:uppercase}
+body[data-etape="karo"] section[aria-labelledby="f-h"] .btn:hover{rotate:1deg;translate:0 -3px}
+
+/* misi: belanja di pasar karung. Kartu daftar belanja berjahit, bahan = label karung, keranjang terisi */
+body[data-etape="karo"] .mis{background:var(--lab);border:3px solid var(--ink);border-radius:5px 5px 16px 16px;outline:2px dashed rgba(31,27,22,.45);outline-offset:-9px;box-shadow:6px 6px 0 var(--tom,var(--ink2));padding:clamp(22px,3.4vw,34px)}
+body[data-etape="karo"] .mis .mq{font:700 clamp(18px,2.2vw,24px)/1.2 var(--f-st);text-transform:uppercase;letter-spacing:.01em}
+body[data-etape="karo"] .mpips i{border-radius:3px;border-width:3px}
+.bsk{display:flex;align-items:stretch;gap:8px;margin:0 0 16px;padding:8px;border:3px solid var(--ink);border-radius:4px 4px 14px 14px;background:repeating-linear-gradient(90deg,rgba(31,27,22,.07) 0 6px,transparent 6px 12px),var(--paper2)}
+.bsk b{flex:none;align-self:center;padding:0 8px;font:700 13px var(--f-st);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.bsk i{flex:1;min-height:42px;display:grid;place-items:center;text-align:center;padding:4px 8px;border:2px dashed rgba(31,27,22,.45);background:rgba(248,243,230,.5);font:700 14px/1.1 var(--f-st);text-transform:uppercase;font-style:normal}
+.bsk i.fill{border:2px solid var(--ink);background:#FFC21A;animation:bskin .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bskin{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
+body[data-etape="karo"] .mis .mo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.mis .mo .ing{overflow-wrap:anywhere;min-height:64px;padding:12px 14px;background:var(--lab);color:var(--ink);border:3px solid var(--ink);border-radius:5px 5px 14px 14px;outline:2px dashed rgba(31,27,22,.4);outline-offset:-7px;font:700 clamp(17px,1.9vw,21px)/1.1 var(--f-st);text-transform:uppercase;text-align:center;cursor:pointer;box-shadow:4px 4px 0 rgba(31,27,22,.25);transition:translate .2s var(--ease),rotate .2s var(--ease),box-shadow .2s var(--ease)}
+.mis .mo .ing:nth-child(odd){rotate:-1deg}.mis .mo .ing:nth-child(even){rotate:1deg}
+.mis .mo .ing:hover:not(:disabled){rotate:0deg;translate:0 -4px;box-shadow:4px 8px 0 rgba(31,27,22,.25)}
+.mis .mo .ing:focus-visible{outline:3px solid var(--ink2);outline-offset:3px}
+body[data-etape="karo"] .mis .mo .ing.on{background:#1E8E5A;color:#fff;border-color:var(--ink);rotate:0deg}
+.mis .mo .ing.on::before{content:"\2713\00a0"}
+.mis .mo .ing:disabled:not(.on){background:var(--paper2);box-shadow:none}
+@media (max-width:520px){.bsk b{display:none}}
+@media (prefers-reduced-motion:reduce){.mis .mo .ing,.bsk i.fill{transition:none;animation:none}.mis .mo .ing:hover:not(:disabled){translate:none}}
+</style>
+
+
+</head>
+<body  data-etape="karo" >
+<a class="skip" href="#ladang">Lompat ke peta pasar / Skip to market map</a>
+<header class="bar"><div class="wrap">
+ <a class="brand" href="index.html"><i>SL</i><span>Singgah Lah</span></a>
+ <nav aria-label="Utama">
+  <a class="pill" href="index.html"><span data-l="id">Beranda</span><span data-l="en">Home</span></a>
+  <button class="pill" type="button" data-setlang="id" aria-pressed="true">ID</button>
+  <button class="pill" type="button" data-setlang="en" aria-pressed="false">EN</button>
+ </nav></div></header>
+<nav class="chap" id="chap" aria-label="Bab / Chapters"></nav>
+
+<main>
+ <div class="mist" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div class="wrap">
+  <section class="top" aria-labelledby="h1">
+   <span class="stag">Mejuah-juah!</span>
+   <h1 id="h1">Tanah Karo</h1>
+   <p><span data-l="id">Dataran tinggi Bukit Barisan, sekitar 77 km dari Medan, dengan kebun buah dan sayur di antara dua gunung api aktif, Sinabung dan Sibayak. Peta pasar ini menelusuri hidangan dari ladang sampai piring. Geser label-labelnya.</span><span data-l="en">A Bukit Barisan highland about 77 km from Medan, with fruit and vegetable farms between two active volcanoes, Sinabung and Sibayak. This market map follows dishes from field to plate. Drag the labels around.</span></p>
+   <svg class="ridge" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true"><path class="r2" d="M0 140V92C110 70 190 96 290 62S440 20 520 58 650 96 760 54 900 6 960 30 1090 82 1200 60V140Z"/><path class="r1" d="M0 140V112C140 96 250 118 380 86S560 54 660 96 820 122 940 84 1090 70 1200 100V140Z"/><g class="smk"><circle cx="955" cy="30" r="9"/><circle cx="962" cy="30" r="9"/><circle cx="948" cy="30" r="9"/></g></svg>
+   <div class="note2"><b><span data-l="id">Karo atau Batak Karo?</span><span data-l="en">Karo or Batak Karo?</span></b><span data-l="id">Diperdebatkan. Gerakan "Karo Bukan Batak" dan sejumlah peneliti menegaskan Karo sebagai suku tersendiri, sementara sebagian literatur memakai "Batak Karo". Situs ini memakai "Karo".</span><span data-l="en">Disputed. The "Karo Bukan Batak" movement and several researchers hold that Karo is a separate people, while some literature says "Batak Karo". This site uses "Karo".</span></div>
+  </section>
+ </div>
+
+ <section class="blk" id="ladang" aria-labelledby="l-h"><div class="wrap">
+  <h2 id="l-h"><span data-l="id">Dari ladang ke piring</span><span data-l="en">From field to plate</span></h2>
+  <p style="max-width:60ch"><span data-l="id">Pilih satu hidangan. Label bahan jatuh ke empat bagian peta: ladang, pasar, dapur, piring. Seret label untuk menyusunnya ulang.</span><span data-l="en">Pick a dish. Ingredient labels drop into four parts of the map: field, market, kitchen, plate. Drag a label to rearrange it.</span></p>
+  <div class="pick" role="group" aria-label="Hidangan / Dish" id="pick"></div>
+  <div class="board" id="board" role="group" aria-label="Peta pasar / Market map">
+   <div class="zone" style="--i:0;left:0"><h3><span data-l="id">Ladang</span><span data-l="en">Field</span> <small>→</small></h3></div>
+   <div class="zone" style="--i:1;left:25%"><h3><span data-l="id">Pasar</span><span data-l="en">Market</span> <small>→</small></h3></div>
+   <div class="zone" style="--i:2;left:50%"><h3><span data-l="id">Dapur</span><span data-l="en">Kitchen</span> <small>→</small></h3></div>
+   <div class="zone" style="--i:3;left:75%"><h3><span data-l="id">Piring</span><span data-l="en">Plate</span></h3></div>
+  </div>
+  <p class="hint"><span data-l="id">Seret label, atau fokus lalu tekan tombol panah</span><span data-l="en">Drag a label, or focus it and use the arrow keys</span></p>
+  <div class="dinfo" id="dinfo" aria-live="polite"></div>
+ </div></section>
+
+ <section class="blk band-g" aria-labelledby="s-h"><div class="wrap">
+  <h2 id="s-h"><span data-l="id">Label karung</span><span data-l="en">Sack labels</span></h2>
+  <p style="max-width:60ch"><span data-l="id">Enam hidangan dengan status halal yang tertera jelas. Riset tidak menemukan nama tempat makan yang masih beroperasi atau harganya, jadi tidak ditulis.</span><span data-l="en">Six dishes with halal status stated plainly. The research found no confirmed operating eateries or prices, so none are listed.</span></p>
+  <div class="sacks">
+   <article class="sack" style="--r:-1deg"><figure class="ph"><img src="img/tasak-telu.jpg" alt="Tasak Telu, kuah kental dengan ayam kampung disajikan di atas daun pisang bersama sambal dan bumbu" loading="lazy" decoding="async"></figure><span class="loc">Berastagi · Kabanjahe</span><h3>Tasak Telu</h3><p><span data-l="id">Gurih, pedas, kuah kental lembut seperti bubur dari ayam kampung dan tepung jagung sangrai. Dimasak bersama untuk upacara adat.</span><span data-l="en">Savoury, hot, with a soft porridge-like gravy of free-range chicken and roasted-corn flour. Cooked communally for ceremonies.</span></p><div class="row"><span class="tag var"><span data-l="id">bervariasi</span><span data-l="en">varies</span></span><span class="conf">[Diperdebatkan]</span><button class="pill" type="button" data-rantang="Tasak Telu" aria-pressed="false"><span data-l="id">Rantang</span><span data-l="en">Lunchbox</span></button></div></article>
+   <article class="sack" style="--r:1.2deg"><figure class="ph"><img src="img/cipera.jpg" alt="Cipera, gulai ayam kental berwarna kuning dengan kecombrang dalam mangkuk putih" loading="lazy" decoding="async"></figure><span class="loc">Wajib di pesta adat</span><h3>Cipera</h3><p><span data-l="id">Gulai ayam kental, pedas menggigit dengan sentuhan asam segar dari kecombrang. Tepung jagungnya disangrai dan ditumbuk sendiri.</span><span data-l="en">A thick chicken gulai, bitingly hot with a fresh sourness from torch ginger. Its corn flour is roasted and pounded by hand.</span></p><div class="row"><span class="tag halal"><span data-l="id">umumnya halal</span><span data-l="en">usually halal</span></span><span class="conf">[Kuat]</span><button class="pill" type="button" data-rantang="Cipera" aria-pressed="false"><span data-l="id">Rantang</span><span data-l="en">Lunchbox</span></button></div></article>
+   <article class="sack" style="--r:-.6deg"><figure class="ph"><img src="img/bpk.jpg" alt="Babi panggang Karo, potongan daging berkulit renyah dengan sambal getah dan timun" loading="lazy" decoding="async"></figure><span class="loc">Kedai BPK</span><h3>Babi Panggang Karo</h3><p><span data-l="id">Daging babi tipis dipanggang dengan rempah dan andaliman, lebih pedas-berempah dibanding panggang Batak Toba yang dominan asin. Disajikan dengan sambal getah.</span><span data-l="en">Thin-sliced pork grilled with spices and andaliman, hotter and more aromatic than the mostly salty Toba Batak grill. Served with getah sambal.</span></p><div class="row"><span class="tag non">non-halal</span><span class="conf">[Kuat]</span><button class="pill" type="button" data-rantang="Babi Panggang Karo" aria-pressed="false"><span data-l="id">Rantang</span><span data-l="en">Lunchbox</span></button></div></article>
+   <article class="sack" style="--r:1deg"><figure class="ph"><img src="img/lomok-lomok.jpg" alt="Lomok-lomok, tumisan daging babi cincang dengan cabai dan bawang dalam mangkuk putih" loading="lazy" decoding="async"></figure><span class="loc"><span data-l="id">Hidangan pesta</span><span data-l="en">Feast dish</span></span><h3>Lomok-lomok</h3><p><span data-l="id">Seperti gulai kering: daging babi cincang ditumis dengan andaliman, kelapa, dan santan sampai menyusut. Berbeda dari saksang Toba, versi Karo tanpa darah.</span><span data-l="en">Like a dry gulai: minced pork sautéed with andaliman, coconut and coconut milk until reduced. Unlike Toba saksang, the Karo version has no blood.</span></p><div class="row"><span class="tag non"><span data-l="id">umumnya non-halal</span><span data-l="en">usually non-halal</span></span><span class="conf">[Kuat]</span><button class="pill" type="button" data-rantang="Lomok-lomok" aria-pressed="false"><span data-l="id">Rantang</span><span data-l="en">Lunchbox</span></button></div></article>
+   <article class="sack" style="--r:-1.4deg"><figure class="ph"><img src="img/cimpa-unung.jpg" alt="Cimpa unung-unung, kue ketan berisi kelapa dan gula aren dibungkus daun pisang" loading="lazy" decoding="async"></figure><span class="loc"><span data-l="id">Pesta adat · syukuran</span><span data-l="en">Ceremony · thanksgiving</span></span><h3>Cimpa unung-unung</h3><p><span data-l="id">Ketan atau sagu diisi kelapa dan gula aren, dibungkus daun. Pesta adat terasa kurang tanpa cimpa. Ada pula cimpa jagung yang gurih.</span><span data-l="en">Glutinous rice or sago filled with coconut and palm sugar, wrapped in leaf. A ceremony feels incomplete without cimpa. There is also a savoury corn cimpa.</span></p><div class="row"><span class="tag halal"><span data-l="id">bahan halal</span><span data-l="en">halal ingredients</span></span><span class="conf">[Kuat]</span><button class="pill" type="button" data-rantang="Cimpa Unung-unung" aria-pressed="false"><span data-l="id">Rantang</span><span data-l="en">Lunchbox</span></button></div></article>
+   <article class="sack" style="--r:.8deg"><figure class="ph"><img src="img/terites.jpg" alt="Terites, kuah hijau kecokelatan berisi potongan daging dan daun dalam mangkuk" loading="lazy" decoding="async"><span class="xtag"><span data-l="id">Kuliner ekstrem</span><span data-l="en">Extreme eats</span></span></figure><span class="loc"><span data-l="id">Makanan warga lokal</span><span data-l="en">A locals' dish</span></span><h3>Terites</h3><p><span data-l="id">Kuah hijau kecokelatan beraroma tajam dari isi lambung sapi, kerbau, atau kambing yang direbus 3 sampai 6 jam. Bukan kotoran usus. Orang luar kerap ragu, warga menggemarinya.</span><span data-l="en">A sharp-smelling green-brown broth from the stomach contents of cattle, buffalo or goat, boiled 3 to 6 hours. Not intestinal waste. Outsiders hesitate; locals love it.</span></p><div class="ext"><b class="mono"><span data-l="id">Kuliner ekstrem</span><span data-l="en">Extreme eats</span></b><span data-l="id">Disebut ekstrem karena bahan utamanya isi lambung, bukan daging, dan aromanya tajam menusuk. Rasanya pahit-gurih dengan aroma rempah. Banyak pendatang butuh nyali untuk suapan pertama, jadi cicipi sedikit dulu dan tanya warga setempat.</span><span data-l="en">Called extreme because the main ingredient is stomach contents, not meat, and the smell is sharp. The taste is bitter-savoury with a spiced aroma. Many visitors need nerve for the first spoonful, so taste a little first and ask a local.</span></div><div class="row"><span class="tag var"><span data-l="id">bervariasi</span><span data-l="en">varies</span></span><span class="conf">[Kuat]</span><button class="pill" type="button" data-rantang="Terites" aria-pressed="false"><span data-l="id">Rantang</span><span data-l="en">Lunchbox</span></button></div></article>
+  </div>
+  <p class="conf" style="margin-top:14px"><span data-l="id">Juga tercatat: kidu-kidu (ulat sagu, atau sosis babi) dan gule kuta-kuta (gulai ayam kampung dengan asam patikala dan kincung), tanpa rincian lebih lanjut.</span><span data-l="en">Also recorded: kidu-kidu (sago grub, or pork sausage) and gule kuta-kuta (free-range chicken gulai with patikala and kincung), with no further detail.</span></p>
+ </div></section>
+
+ <section class="blk band-sky" id="naik" aria-labelledby="a-h"><div class="wrap">
+  <h2 id="a-h"><span data-l="id">Naik dari Medan</span><span data-l="en">Climbing from Medan</span></h2>
+  <p style="max-width:60ch"><span data-l="id">Medan hampir rata dengan laut. Dataran tinggi Karo berada di 600–1.400 mdpl, dengan suhu rata-rata 16–20 °C di kabupaten. Itu sebabnya kabut turun dan sayur tumbuh.</span><span data-l="en">Medan is almost at sea level. The Karo highlands sit at 600–1,400 m, with a district average of 16–20 °C. That is why mist settles and vegetables grow.</span></p>
+  <div class="climb" id="climb">
+   <div class="alt" role="img" aria-label="Ketinggian: Medan 37,5 m; dataran Karo hingga 1.400 m; Sibayak 2.172 m; Sinabung 2.412 m">
+    <div style="--n:0"><b data-n="37.5" data-pre="≤">≤37,5</b><i style="--h:1.6%"></i></div><div class="hl" style="--n:1"><b data-n="1400">1.400</b><i style="--h:58%"></i></div><div style="--n:2"><b data-n="2172">2.172</b><i style="--h:90%"></i></div><div style="--n:3"><b data-n="2412">2.412</b><i style="--h:100%"></i></div>
+   </div>
+   <svg class="trail" id="trail" aria-hidden="true"><polyline id="trl" pathLength="1" points=""/></svg>
+   <span class="jeep" id="jeep" aria-hidden="true"></span>
+   <output class="altm" id="altm" aria-hidden="true">0 m</output>
+  </div>
+  <div class="alts"><span>Medan (m)</span><span><span data-l="id">Dataran Karo, puncak rentang</span><span data-l="en">Karo plateau, top of range</span></span><span>Sibayak</span><span>Sinabung</span></div>
+ </div></section>
+
+ <section class="blk" id="budaya" aria-labelledby="b-h"><div class="wrap">
+  <h2 id="b-h"><span data-l="id">Budaya</span><span data-l="en">Culture</span></h2>
+  <div class="cols">
+   <div class="panel"><figure class="ph"><img src="img/kerja-tahun.jpg" alt="Kerja Tahun, pemuda Karo berbaju adat menabuh alat musik bambu di atas panggung" loading="lazy" decoding="async"></figure><h3>Kerja Tahun</h3><p><span data-l="id">Pesta tahunan syukur panen kepada Dibata, memperbarui hubungan adat, dan mempertemukan warga dengan keluarga perantau. Digelar bergilir di desa, antara lain Dokan, Saribujandi, Talimbaru, dan Pernantin. Pemuda menari landek.</span><span data-l="en">An annual harvest thanksgiving to Dibata that renews kinship ties and brings villagers and migrant relatives together. Held in turn by villages, among them Dokan, Saribujandi, Talimbaru and Pernantin. Young people dance landek.</span></p><span class="conf">[Kuat]</span></div>
+   <div class="panel"><figure class="ph"><img src="img/siwaluh-jabu.jpg" alt="Siwaluh Jabu, rumah adat Karo beratap ijuk dengan latar langit biru dan danau" loading="lazy" decoding="async"></figure><h3>Siwaluh Jabu</h3><p><span data-l="id">Rumah adat komunal untuk delapan keluarga, beratap ijuk aren dengan kepala kerbau di kedua ujung bubungan. Warisan Budaya Takbenda Indonesia sejak 2013. Dibangun oleh pande tukang.</span><span data-l="en">A communal house for eight families with a palm-fibre roof and buffalo heads at both ridge ends. Indonesian Intangible Cultural Heritage since 2013. Built by a pande tukang master builder.</span></p><span class="conf">[Kuat]</span></div>
+   <div class="panel"><figure class="ph gdg"><img src="img/gendang-lima-sendalen.jpg" alt="Gendang Lima Sedalinen, pemusik memainkan gendang dengan ilustrasi lima alat musik di bawahnya" loading="lazy" decoding="async"></figure><h3>Gendang Lima Sedalinen</h3><p><span data-l="id">Ansambel lengkap lima unsur: serune, gendang si ngindungi, gendang si nganaki, penganak, dan gung. Mengiringi tari landek. Ada juga kulcapi, balobat, dan keteng-keteng.</span><span data-l="en">A full ensemble of five parts: serune, gendang si ngindungi, gendang si nganaki, penganak and gung. It accompanies the landek dance. There are also kulcapi, balobat and keteng-keteng.</span></p><span class="conf">[Kuat]</span></div>
+   <div class="panel"><figure class="ph"><img src="img/uis-karo.jpg" alt="Uis Karo, seorang perempuan merentangkan kain tenun Karo berwarna cerah" loading="lazy" decoding="async"></figure><h3>Uis Karo</h3><p><span data-l="id">Kain tenun Karo (antara lain uis nipes), penanda identitas yang berbeda dari ulos Batak Toba. Dikenakan di pesta adat dan disimpan sebagai pusaka di Museum Pusaka Karo.</span><span data-l="en">Karo woven cloth (including uis nipes), an identity marker distinct from Batak Toba ulos. Worn at ceremonies and kept as heirlooms at the Museum Pusaka Karo.</span></p><span class="conf">[Kuat]</span></div>
+  </div>
+  <div class="panel motifp" style="margin-top:40px"><h3><span data-l="id">Motif: sakral dan hiasan</span><span data-l="en">Motifs: sacred and decorative</span></h3>
+   <p><span data-l="id">Ukiran gerga membedakan motif sakral, kekerabatan, dan profan. Situs ini hanya memakai garis, warna kertas, dan huruf stensil. Motif sakral tidak dipakai sebagai hiasan.</span><span data-l="en">Gerga carving separates sacred, kinship and profane motifs. This site uses only lines, paper colour and stencil type. Sacred motifs are not used as decoration.</span></p>
+   <div class="tbl"><table class="motif"><thead><tr><th><span data-l="id">Motif</span><span data-l="en">Motif</span></th><th><span data-l="id">Kategori</span><span data-l="en">Category</span></th><th><span data-l="id">Untuk desain</span><span data-l="en">For design</span></th></tr></thead><tbody>
+    <tr><td>Kepala Kerbau</td><td><span class="sac"><span data-l="id">sakral</span><span data-l="en">sacred</span></span></td><td><span data-l="id">Jangan sebagai hiasan tanpa konteks adat</span><span data-l="en">Not as decoration without ritual context</span></td></tr>
+    <tr><td>Tapak Raja Sulaiman · Bindu Natogog</td><td><span class="sac"><span data-l="id">sakral, magis</span><span data-l="en">sacred, magical</span></span></td><td><span data-l="id">Membawa pesan tabu adat. Hindari pola dekoratif</span><span data-l="en">Carries a customary taboo. Avoid as a pattern</span></td></tr>
+    <tr><td>Cimba Lau</td><td><span class="sac"><span data-l="id">sakral, magis</span><span data-l="en">sacred, magical</span></span></td><td><span data-l="id">Terikat fungsi ritual pengobatan</span><span data-l="en">Tied to a healing ritual function</span></td></tr>
+    <tr><td>Embun Sikawiten · Bunga Gundur · Pantil Manggis · Tulak Paku</td><td><span class="okm"><span data-l="id">profan</span><span data-l="en">profane</span></span></td><td><span data-l="id">Aman untuk keperluan dekoratif menurut riset</span><span data-l="en">Safe for decorative use according to the research</span></td></tr>
+   </tbody></table></div>
+   <p class="conf" style="margin-top:10px"><span data-l="id">Erpangir Ku Lau, upacara mandi dan berlangir penyucian yang dipimpin guru, adalah ritual. Situs ini tidak menirunya. Gunung Sibayak dipandang sakral sebagai "Gunung Raja". Cek konten dengan orang Karo sebelum rilis.</span><span data-l="en">Erpangir Ku Lau, a purification bathing rite led by a guru, is a ritual, and this site does not imitate it. Mount Sibayak is regarded as sacred, the "Gunung Raja". Have Karo people review the content before release.</span></p>
+  </div>
+ </div></section>
+
+ <section class="blk" id="stasiun" aria-labelledby="p-h"><div class="wrap">
+  <h2 id="p-h"><span data-l="id">Stasiun singgah</span><span data-l="en">Stops</span></h2>
+  <div class="places">
+   <article><h3>Museum Pusaka Karo</h3><p><span data-l="id">Jl. Perwira, Gundaling I, Berastagi. Diresmikan 9 Februari 2013, menyimpan sekitar 70 benda pusaka, naskah kuno, dan perkakas adat.</span><span data-l="en">Jl. Perwira, Gundaling I, Berastagi. Opened 9 February 2013, it holds about 70 heirlooms, old manuscripts and ceremonial tools.</span></p><span class="conf">[Kuat]</span></article>
+   <article><h3>Desa Wisata Dokan</h3><p><span data-l="id">Masih menggelar Kerja Tahun dan Pentas Budaya Dokan. Belajar kulcapi Rp25.000, Juma Walk agrowisata alpukat Rp15.000 (portal Kemenpar).</span><span data-l="en">Still holds Kerja Tahun and the Dokan Cultural Show. Kulcapi lesson Rp25,000, Juma Walk avocado agro-tour Rp15,000 (Kemenpar portal).</span></p><span class="conf">[Kuat]</span></article>
+   <article><h3>Air Terjun Sipisopiso</h3><p><span data-l="id">Sekitar 120 m, Desa Pengambaten, Merek. Satu-satunya aliran dataran tinggi Karo yang bermuara langsung ke Danau Toba. Tiket sekitar Rp7.500 dewasa (ulasan, tanpa tanggal).</span><span data-l="en">About 120 m, Pengambaten village, Merek. The only Karo highland stream that flows straight into Lake Toba. Ticket around Rp7,500 adult (a review, undated).</span></p><span class="conf">[Kuat]</span></article>
+   <article><h3>Gunung Sibayak</h3><p><span data-l="id">Empat puncak, tertinggi Pintau 2.212 mdpl, kawah aktif, Telaga Putri. Pendakian umumnya dini hari untuk matahari terbit. Jalur bisa berubah kubangan lumpur.</span><span data-l="en">Four peaks, highest Pintau at 2,212 m, an active crater, Telaga Putri. Usually climbed before dawn for sunrise. The trail can turn to deep mud.</span></p><span class="conf">[Kuat]</span></article>
+   <article><h3>Danau Lau Kawar</h3><p><span data-l="id">Sekitar 200 ha di kaki Sinabung, dengan lahan kemah 3 ha di tepinya. Tiket dan akses tidak ditemukan dalam sumber.</span><span data-l="en">About 200 ha at the foot of Sinabung, with a 3 ha camping ground on its shore. Tickets and access are not found in the sources.</span></p><span class="conf">[Kuat]</span></article>
+   <article><h3>Air Terjun Sikulikap</h3><p><span data-l="id">Tinggi 30 m di bawah Penatapan Doulu. Batas administratif perlu verifikasi lapangan.</span><span data-l="en">30 m high below Penatapan Doulu. Its administrative boundary needs field verification.</span></p><span class="conf">[Sedang]</span></article>
+  </div>
+ </div></section>
+
+ <section class="blk band-mus" aria-labelledby="c-h"><div class="wrap">
+  <h2 id="c-h"><span data-l="id">Legenda dan fakta</span><span data-l="en">Legend and fact</span></h2>
+  <p style="max-width:56ch"><span data-l="id">Ketuk kartu untuk membalik dari legenda ke fakta tercatat.</span><span data-l="en">Tap a card to flip from legend to recorded fact.</span></p>
+  <div class="lg" id="lg">
+   <div class="fc"><button type="button" aria-pressed="false"><div class="ff"><span class="mono"><span data-l="id">Legenda</span><span data-l="en">Legend</span></span><h3>Si Beru Dayang</h3><span data-l="id">Seorang anak yatim meninggal kelaparan di pangkuan ibunya, sang ibu menyusul karena duka. Saat Tanah Karo kekurangan pangan, warga menemukan tanaman asing yang diyakini jelmaan Si Beru Dayang: padi.</span><span data-l="en">An orphan dies of hunger in her mother's lap and the mother follows from grief. When Karo suffers famine, villagers find a strange plant, believed to be Si Beru Dayang reborn: rice.</span></div><div class="ff b"><span class="mono"><span data-l="id">Fakta tercatat</span><span data-l="en">Recorded fact</span></span><h3><span data-l="id">Belum ada catatan</span><span data-l="en">No record</span></h3><span data-l="id">Tidak ditemukan catatan sejarah atau arkeologi tentang asal mula padi di Karo.</span><span data-l="en">No historical or archaeological record of the origin of rice in Karo was found.</span></div></button></div>
+   <div class="fc"><button type="button" aria-pressed="false"><div class="ff"><span class="mono"><span data-l="id">Legenda</span><span data-l="en">Legend</span></span><h3>Si Gurda Gurdi</h3><span data-l="id">Burung raksasa jelmaan pertapa sakti murka dan bertempur melawan panglima kerajaan setelah paruhnya dipegang sang putri. Hujan deras turun sebagai tanda duka.</span><span data-l="en">A giant bird, the form of a powerful hermit, rages and fights the kingdom's commander after the princess touches its beak. Heavy rain falls as a sign of mourning.</span></div><div class="ff b"><span class="mono"><span data-l="id">Fakta tercatat</span><span data-l="en">Recorded fact</span></span><h3>Gundala-gundala</h3><span data-l="id">Karo memang memiliki drama-tari bertopeng Gundala-gundala, dipentaskan dalam upacara memanggil hujan (ndilo wari udan).</span><span data-l="en">The Karo do have a masked dance-drama, Gundala-gundala, performed in rain-calling ceremonies (ndilo wari udan).</span></div></button></div>
+   <div class="fc"><button type="button" aria-pressed="false"><div class="ff"><span class="mono"><span data-l="id">Legenda</span><span data-l="en">Legend</span></span><h3>Nini Kawar</h3><span data-l="id">Desa makmur tenggelam menjadi danau karena warganya melalaikan adat leluhur. Sosok Nini Kawar dipercaya menjaga Danau Lau Kawar.</span><span data-l="en">A prosperous village sinks and becomes a lake because its people neglected ancestral custom. Nini Kawar is believed to guard Lake Lau Kawar.</span></div><div class="ff b"><span class="mono"><span data-l="id">Fakta tercatat</span><span data-l="en">Recorded fact</span></span><h3>Lau Kawar</h3><span data-l="id">Danau pegunungan seluas sekitar 200 ha di kaki Gunung Sinabung.</span><span data-l="en">A mountain lake of about 200 ha at the foot of Mount Sinabung.</span></div></button></div>
+   <div class="fc"><button type="button" aria-pressed="false"><div class="ff"><span class="mono"><span data-l="id">Legenda</span><span data-l="en">Legend</span></span><h3>Raja Milo-ilo</h3><span data-l="id">Sibayak dikaitkan dengan tokoh keramat Raja Milo-ilo, kampung gaib orang bunian, harta karun emas, dan pertikaian Sibayak dengan Sinabung.</span><span data-l="en">Sibayak is tied to the sacred figure Raja Milo-ilo, a hidden village of orang bunian, buried gold, and a quarrel between Sibayak and Sinabung.</span></div><div class="ff b"><span class="mono"><span data-l="id">Fakta tercatat</span><span data-l="en">Recorded fact</span></span><h3><span data-l="id">Vulkanisme</span><span data-l="en">Volcanism</span></h3><span data-l="id">Kisah itu tradisi lisan. Perubahan bentuk kedua gunung adalah fenomena vulkanik Bukit Barisan.</span><span data-l="en">The tale is oral tradition. The change in shape of both mountains is Bukit Barisan volcanic activity.</span></div></button></div>
+  </div>
+ </div></section>
+
+ <section class="blk" aria-labelledby="k-h"><div class="wrap">
+  <h2 id="k-h"><span data-l="id">Cakap Karo</span><span data-l="en">Cakap Karo</span></h2>
+  <p style="max-width:60ch"><span data-l="id">Mejuah-juah adalah sapaan sehari-hari dan adat. Arti harfiah dan panduan pengucapan tidak ditemukan dalam riset Karo, jadi tidak dikarang. Audio belum tersedia.</span><span data-l="en">Mejuah-juah is the everyday and ceremonial greeting. Its literal meaning and pronunciation guide were not found in the Karo research, so none is invented. No audio yet.</span></p>
+  <div class="vocab">
+   <div><b>Mejuah-juah</b><span data-l="id">Sapaan salam</span><span data-l="en">Greeting</span> <span class="conf">[Kuat]</span></div>
+   <div><b>Bujur</b><span data-l="id">Terima kasih</span><span data-l="en">Thank you</span> <span class="conf">[Kuat]</span></div>
+   <div><b>Nggo kam man?</b><span data-l="id">Kamu sudah makan?</span><span data-l="en">Have you eaten?</span> <span class="conf">[Sedang]</span></div>
+   <div><b>Ise gelarndu?</b><span data-l="id">Nama kamu siapa?</span><span data-l="en">What is your name?</span> <span class="conf">[Sedang]</span></div>
+   <div><b>Ija kam tading?</b><span data-l="id">Kamu tinggal di mana?</span><span data-l="en">Where do you live?</span> <span class="conf">[Sedang]</span></div>
+   <div><b>Aku lawes lebe ya</b><span data-l="id">Aku pergi dulu ya</span><span data-l="en">I'm off now</span> <span class="conf">[Sedang]</span></div>
+   <div><b>Melihe · Muas</b><span data-l="id">Lapar · haus</span><span data-l="en">Hungry · thirsty</span> <span class="conf">[Sedang]</span></div>
+   <div><b>Nukur</b><span data-l="id">Membeli</span><span data-l="en">To buy</span> <span class="conf">[Sedang]</span></div>
+  </div>
+  <p class="conf" style="margin-top:14px"><span data-l="id">Dari riset lintas etape: perkenalan (ertutur) memakai Pal (umum), Senina (sesama jenis kelamin), Turang (lawan jenis), Silih (ipar), dan terima kasih penuh Bujur melala. Ke kelompok: Mejuah-juah kita kerina. Ejaan baku: Mejuah-juah, bukan Menjuah-juah.</span><span data-l="en">From the cross-stage research: introductions (ertutur) use Pal (general), Senina (same sex), Turang (opposite sex), Silih (in-laws), and a full thank-you is Bujur melala. To a group: Mejuah-juah kita kerina. Standard spelling: Mejuah-juah, not Menjuah-juah.</span></p>
+ </div></section>
+
+ <section class="blk" id="getting" aria-labelledby="t-h"><div class="wrap">
+  <h2 id="t-h"><span data-l="id">Naik ke sini</span><span data-l="en">Getting up here</span></h2>
+  <div class="cols">
+   <div class="panel"><h3><span data-l="id">Rute</span><span data-l="en">Route</span></h3><p><span data-l="id">Medan ke Kabanjahe sekitar 77 km, lewat Jl. Jamin Ginting (Pancur Batu, Sembahe, Sibolangit, Doulu, Berastagi). Bus, minibus, dan travel 2–3 jam. Dari Bukit Lawang, jalan pintas Pamah Semelir rawan longsor, jadi putar lewat Medan.</span><span data-l="en">Medan to Kabanjahe is about 77 km via Jl. Jamin Ginting (Pancur Batu, Sembahe, Sibolangit, Doulu, Berastagi). Buses, minibuses and travel cars take 2–3 hours. From Bukit Lawang the Pamah Semelir shortcut is landslide-prone, so loop back through Medan.</span></p><p class="conf"><span data-l="id">Di dalam Karo ada angkot Berastagi–Kabanjahe. Tarif tahun 2026 belum terverifikasi.</span><span data-l="en">Inside Karo there are angkot between Berastagi and Kabanjahe. 2026 fares are unverified.</span></p></div>
+   <div class="panel"><h3><span data-l="id">Musim</span><span data-l="en">Season</span></h3><p><span data-l="id">Paling kering Juni dan Juli (91–116 mm per bulan), lalu Februari. Hindari Oktober sampai Desember (242–277 mm, 14–16 hari hujan), terutama untuk mendaki. Untuk budaya, ikuti jadwal Kerja Tahun tiap desa.</span><span data-l="en">Driest in June and July (91–116 mm a month), then February. Avoid October to December (242–277 mm, 14–16 rainy days), especially for hiking. For culture, follow each village's Kerja Tahun date.</span></p>
+    <div class="mm" role="img" aria-label="Juni dan Juli terbaik, Februari baik, Oktober sampai Desember dihindari"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span><i></i><i class="g"></i><i></i><i></i><i></i><i class="g"></i><i class="g"></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i></div><span class="conf"><span data-l="id">Abu-abu: belum dinilai</span><span data-l="en">Grey: not rated</span></span></div>
+  </div>
+ </div></section>
+<section class="blk" id="misi" aria-labelledby="misi-h"><div class="wrap">
+<h2 id="misi-h"><span data-l="id">Misi: belanja ke pasar</span><span data-l="en">Mission: shop at the market</span></h2>
+<p style="max-width:62ch"><span data-l="id">Resep adat butuh bahan yang tepat. Pilih 3 bahan yang benar untuk tiap resep. 3 resep selesai = 1 cap paspor.</span><span data-l="en">Traditional recipes need the right ingredients. Pick the 3 correct ingredients for each recipe. 3 recipes done = 1 passport stamp.</span></p>
+<div class="mis"><div class="mhd" id="mp"></div><p class="mq" id="mq"></p><div class="bsk" id="bsk" aria-hidden="true"></div><div class="mo" id="mo"></div><p class="mmsg" id="mm" aria-live="polite"></p></div>
+</div></section>
+
+<section class="blk" id="ulasan" data-ulasan="karo" aria-labelledby="ulasan-h"></section>
+<section class="blk" aria-labelledby="f-h"><div class="wrap">
+  <h2 id="f-h"><span data-l="id">Lanjut jalan</span><span data-l="en">Roll on</span></h2>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px"><button class="btn ghost" type="button" data-go="toba"><span data-l="id">Singgah lah ke Danau Toba</span><span data-l="en">On to Lake Toba</span> →</button></div>
+ </div></section>
+</main>
+<footer class="foot"><div class="wrap"><span data-l="id">Konten draf dari riset berbantuan AI dan perlu dicek warga Karo sebelum rilis. Harga, jam, dan tempat makan tidak ditemukan atau cepat berubah.</span><span data-l="en">Draft content from AI-assisted research; Karo people should review it before release. Prices, hours and eateries were not found or change quickly.</span></div></footer>
+
+<script src="js/api.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/ui.js"></script>
+<script>
+(function(){
+  var lang=function(){return document.documentElement.lang==='en'?1:0};
+  var DISH=window.KARO_DISH={
+   tasak:{n:'Tasak Telu',tag:'<span class="tag var">'+'<span data-l="id">bervariasi</span><span data-l="en">varies</span></span>',
+    z:[[['Ayam kampung','Free-range chicken'],['Jagung sangrai jadi tepung cipera','Roasted corn into cipera flour'],['Kelapa parut','Grated coconut'],['Daun singkong, kacang panjang','Cassava leaf, long beans'],['Jantung pisang','Banana blossom']],
+       [['Cabai rawit, bawang','Chili, shallot'],['Kecombrang (kincung)','Torch ginger (kincung)'],['Asam jawa atau jeruk nipis','Tamarind or lime']],
+       [['Ayam rebus tanpa bumbu','Plain boiled chicken'],['Kuah kental cipera','Thick cipera gravy'],['Sambal getah (darah ayam)','Getah sambal (chicken blood)'],['Dimasak bersama ±2 jam oleh laki-laki','Cooked together for ±2 h by men']],
+       [['Kaldu terpisah di gelas','Broth served apart in a glass'],['Cipera disiram ke ayam','Cipera ladled over chicken'],['Urap sayur dan sambal getah','Vegetable urap and getah sambal']]],
+    t:['Nama "masak tiga" masih diperdebatkan: sebagian menyebut tiga komponen sajian (ayam rebus, kuah cipera, sambal getah), sumber lain menjelaskannya berbeda. Secara tradisi untuk upacara adat dan hari besar. Status halal bervariasi: darah ayam bisa diganti hati atau ditiadakan bagi pelanggan Muslim.','The name "three cooks" is disputed: some say three parts of the dish (boiled chicken, cipera gravy, getah sambal), other sources explain it differently. Traditionally for ceremonies and big holidays. Halal status varies: chicken blood can be swapped for liver or left out for Muslim customers.']},
+   cipera:{n:'Cipera',tag:'<span class="tag halal"><span data-l="id">umumnya halal</span><span data-l="en">usually halal</span></span>',
+    z:[[['Ayam kampung (leher, sayap, hati, ampela)','Free-range chicken (neck, wings, liver, gizzard)'],['Jagung tua','Mature corn']],
+       [['Jamur merang atau jamur kuping','Straw or wood-ear mushroom'],['Cabai rawit','Chili'],['Asam tikala (honje, kecombrang)','Tikala sour (torch ginger)'],['Tuba (andaliman), opsional','Tuba (andaliman), optional']],
+       [['Jagung disangrai dan ditumbuk','Corn roasted and pounded'],['Ayam dimasak bersama tepung','Chicken cooked with the flour'],['Kuah mengental pekat','Gravy thickens deeply']],
+       [['Lauk pendamping nasi','Side dish for rice'],['Wajib di acara besar adat','A must at big ceremonies']]],
+    t:['Gulai ayam berkuah kental, pedas menggigit, dengan asam segar. Umumnya halal selama memakai ayam kampung dan dapur bebas non-halal. Asal-usul ceritanya tidak ditemukan.','A thick-gravy chicken gulai, bitingly hot with a fresh sourness. Usually halal when it uses free-range chicken and a kitchen free of non-halal food. Its origin story was not found.']},
+   cimpa:{n:'Cimpa unung-unung',tag:'<span class="tag halal"><span data-l="id">bahan halal</span><span data-l="en">halal ingredients</span></span>',
+    z:[[['Beras ketan dan/atau sagu','Glutinous rice and/or sago'],['Kelapa','Coconut'],['Jagung tua (cimpa jagung)','Mature corn (corn cimpa)']],
+       [['Gula aren atau gula merah','Palm or brown sugar'],['Daun pisang atau daun singkut','Banana or singkut leaf']],
+       [['Isi kelapa dan gula','Coconut and sugar filling'],['Dibungkus daun','Wrapped in leaf'],['Cimpa jagung: tumbuk, lada, garam, dikukus','Corn cimpa: pounded, pepper, salt, steamed']],
+       [['Hampir wajib di pesta adat','Nearly a must at ceremonies'],['Syukuran dan perpulungan','Thanksgivings and gatherings']]],
+    t:['Manis dari ketan atau sagu dengan isi kelapa dan gula aren. Acara besar terasa kurang tanpa cimpa. Status sertifikasi dapur tidak dirinci.','Sweet glutinous rice or sago with a coconut and palm-sugar filling. A big gathering feels incomplete without cimpa. Kitchen certification is not detailed.']},
+   bpk:{n:'Babi Panggang Karo',tag:'<span class="tag non">non-halal</span>',
+    z:[[['Babi','Pork'],['Daun singkong (umbut)','Cassava leaf (umbut)']],
+       [['Andaliman','Andaliman'],['Kecombrang, irisan tipis','Torch ginger, thinly sliced'],['Rempah khas Karo','Karo spice blend']],
+       [['Daging diiris tipis dan dipanggang','Meat sliced thin and grilled'],['Kuah tulang babi direbus','Pork-bone broth simmered'],['Sambal getah dimasak singkat','Getah sambal cooked briefly']],
+       [['Nasi putih','Steamed rice'],['Umbut kering dan kecombrang','Dry umbut and torch ginger'],['Semangkuk kuah, sambal hijau atau getah','A bowl of broth, green or getah sambal']]],
+    t:['Lebih pedas-berempah dibanding panggang Batak Toba yang dominan asin. Hidangan utama harian di kedai makan.','Hotter and more aromatic than the mostly salty Toba Batak grill. A daily main dish at eateries.']}
+  };
+  var keys=Object.keys(DISH),cur='tasak',board=document.getElementById('board'),info=document.getElementById('dinfo'),pick=document.getElementById('pick');
+  pick.innerHTML=keys.map(function(k){return '<button class="pill" type="button" data-d="'+k+'" aria-pressed="false">'+DISH[k].n+'</button>'}).join('');
+  function narrow(){return board.clientWidth<=760||window.innerWidth<=760}
+  function render(){
+    [].slice.call(board.querySelectorAll('.tg')).forEach(function(t){t.remove()});
+    var D=DISH[cur],mob=narrow(),W=board.clientWidth,H=board.clientHeight,L=lang();
+    D.z.forEach(function(zone,zi){zone.forEach(function(it,k){
+      var el=document.createElement('div');el.className='tg';el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',it[L]);
+      el.textContent=it[L];el.style.setProperty('--r',((k*7+zi*3)%7-3)+'deg');el.style.setProperty('--d',(zi*.12+k*.06)+'s');
+      var x,y; if(mob){x=W*.04+(k%2)*W*.5;y=zi*H/4+46+Math.floor(k/2)*72}else{x=zi*W/4+14+(k%2)*10;y=64+k*84}
+      el.style.left=x+'px';el.style.top=y+'px';board.appendChild(el);
+    })});
+    pick.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.d===cur)});
+    info.innerHTML='<div><h3>'+D.n+' '+D.tag+'</h3><p>'+D.t[L]+'</p></div><button class="pill" type="button" data-rantang="'+D.n+'" aria-pressed="false"><span data-l="id">Masuk rantang</span><span data-l="en">Add to lunchbox</span></button>';
+  }
+  pick.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(b){cur=b.dataset.d;render();if(window.SL)document.dispatchEvent(new Event('sl-refresh'))}});
+  // drag
+  var act=null,ox=0,oy=0;
+  board.addEventListener('pointerdown',function(e){var t=e.target.closest('.tg');if(!t)return;act=t;t.classList.add('drag');t.setPointerCapture(e.pointerId);
+    ox=e.clientX-t.offsetLeft-board.getBoundingClientRect().left;oy=e.clientY-t.offsetTop-board.getBoundingClientRect().top;t.style.animation='none'});
+  board.addEventListener('pointermove',function(e){if(!act)return;var r=board.getBoundingClientRect();
+    var x=Math.max(4,Math.min(board.clientWidth-act.offsetWidth-4,e.clientX-r.left-ox)),y=Math.max(4,Math.min(board.clientHeight-act.offsetHeight-4,e.clientY-r.top-oy));
+    act.style.left=x+'px';act.style.top=y+'px'});
+  function end(){if(act){act.classList.remove('drag');act=null}}
+  board.addEventListener('pointerup',end);board.addEventListener('pointercancel',end);
+  board.addEventListener('keydown',function(e){var t=e.target.closest('.tg');if(!t)return;var d={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[e.key];
+    if(d){e.preventDefault();t.style.animation='none';t.style.left=Math.max(4,Math.min(board.clientWidth-t.offsetWidth-4,t.offsetLeft+d[0]))+'px';t.style.top=Math.max(4,Math.min(board.clientHeight-t.offsetHeight-4,t.offsetTop+d[1]))+'px'}});
+  document.addEventListener('click',function(e){
+    if(e.target.closest('[data-setlang]'))setTimeout(render,0);
+    var f=e.target.closest('.fc button');if(f){var c=f.parentNode;c.classList.toggle('flip');f.setAttribute('aria-pressed',c.classList.contains('flip'))}
+  });
+
+  /* naik dari Medan: batang tumbuh, jip menyusuri puncak-puncak, altimeter menghitung */
+  (function(){
+    var cl=document.getElementById('climb'); if(!cl)return;
+    var bars=[].slice.call(cl.querySelectorAll('.alt > div')),jeep=document.getElementById('jeep'),trl=document.getElementById('trl'),svg=document.getElementById('trail'),out=document.getElementById('altm');
+    var alts=[37.5,1400,2172,2412],reduceM=window.SL&&SL.reduce;
+    jeep.innerHTML=(window.SL&&SL.VEH?SL.VEH.jip:'');
+    function fmt(n){return n<100&&n%1?n.toLocaleString('id-ID',{maximumFractionDigits:1}):Math.round(n).toLocaleString('id-ID')}
+    function pts(){return bars.map(function(d){var i=d.querySelector('i');return [i.offsetLeft+i.offsetWidth/2,i.offsetTop-52]})}
+    function place(t){ /* t 0..1 sepanjang jalur / progress along the trail */
+      var P=pts(),n=P.length-1,seg=Math.min(n-1,Math.floor(t*n)),f=t*n-seg;
+      var x=P[seg][0]+(P[seg+1][0]-P[seg][0])*f,y=P[seg][1]+(P[seg+1][1]-P[seg][1])*f;
+      jeep.style.transform='translate('+(x-26)+'px,'+(y-38)+'px)';
+      out.textContent=fmt(alts[seg]+(alts[seg+1]-alts[seg])*f)+' m';
+      trl.style.strokeDashoffset=0; trl.style.strokeDasharray=(t*1)+' 1';
+    }
+    function setup(){var P=pts();svg.setAttribute('viewBox','0 0 '+cl.offsetWidth+' '+cl.offsetHeight);trl.setAttribute('points',P.map(function(p){return p.join(',')}).join(' '))}
+    function countLabels(d){bars.forEach(function(b,k){var el=b.querySelector('b'),pre=el.dataset.pre||'',v=+el.dataset.n,t0=performance.now()+k*750;
+      (function f(now){var t=Math.max(0,Math.min(1,(now-t0)/1500));el.textContent=pre+fmt(t<1?v*(1-Math.pow(1-t,3)):v);if(t<1)requestAnimationFrame(f)})(performance.now());})}
+    function run(){
+      setup(); cl.classList.add('go');
+      if(reduceM){place(1);return}
+      cl.classList.add('run'); countLabels();
+      var T=3000,t0=performance.now()+300;
+      (function f(now){var t=Math.max(0,Math.min(1,(now-t0)/T)),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;place(e);if(t<1)requestAnimationFrame(f);else cl.classList.remove('run')})(performance.now());
+    }
+    setup(); place(0);
+    if(reduceM||!('IntersectionObserver' in window)){run();return}
+    var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();run()}},{threshold:.45});io.observe(cl);
+    addEventListener('resize',function(){if(cl.classList.contains('go')&&!cl.classList.contains('run')){setup();place(1)}});
+  })();
+  var rw=window.innerWidth;addEventListener('resize',function(){if(Math.abs(window.innerWidth-rw)>80){rw=window.innerWidth;render()}});
+  render();
+})();
+</script>
+
+<script>
+/* === Misi Karo: bahan diambil dari data resep DISH yang sudah ada (bahan utama + bumbu). Resep berbabi tidak dipakai. === */
+(function(){
+  var host=document.getElementById('mp'),q=document.getElementById('mq'),mo=document.getElementById('mo'),mm=document.getElementById('mm'),bsk=document.getElementById('bsk'),D=window.KARO_DISH;
+  if(!host||!window.SL||!D)return;
+  var T=function(a,b){return '<span data-l="id">'+a+'</span><span data-l="en">'+b+'</span>'};
+  var IDS=['tasak','cipera','cimpa'];
+  function ings(id){return D[id].z[0].concat(D[id].z[1])}
+  function mix(a){return a.slice().sort(function(){return Math.random()-.5})}
+  var M=SL.mission('karo',host,3,start),order=[],idx=0,found=0,lock=false;
+  function start(){order=mix(IDS);idx=0;round()}
+  function round(){
+    var id=order[idx],mine=ings(id),names=mine.map(function(x){return x[0]}),ok=mix(mine).slice(0,3),other=[];
+    IDS.forEach(function(o){if(o!==id)ings(o).forEach(function(x){if(names.indexOf(x[0])<0&&!other.some(function(y){return y[0]===x[0]}))other.push(x)})});
+    var bad=mix(other).slice(0,3);found=0;lock=false;mm.innerHTML='';
+    q.innerHTML=T('Resep '+(idx+1)+'/3: '+D[id].n+'. Pilih 3 bahan yang benar.','Recipe '+(idx+1)+'/3: '+D[id].n+'. Pick the 3 correct ingredients.');
+    mo.innerHTML='';bsk.innerHTML='<b>'+T('Keranjang','Basket')+'</b><i></i><i></i><i></i>';
+    mix(ok.concat(bad)).forEach(function(x){var b=document.createElement('button'),good=ok.indexOf(x)>-1;b.type='button';b.className='ing';b.innerHTML=T(x[0],x[1]);
+      b.addEventListener('click',function(){
+        if(lock)return;
+        if(good){b.classList.add('on');b.disabled=true;found++;var sl=bsk.querySelectorAll('i')[found-1];if(sl){sl.innerHTML=T(x[0],x[1]);sl.className='fill'}mm.innerHTML=T('Masuk keranjang: '+x[0]+'.','In the basket: '+x[1]+'.');
+          if(found===3){lock=true;M.hit();mm.innerHTML=T('Resep '+D[id].n+' lengkap!','The '+D[id].n+' recipe is complete!');if(!M.done()){idx++;setTimeout(round,1600)}else mo.innerHTML=''}}
+        else{b.disabled=true;mm.innerHTML=T(x[0]+' bukan bahan '+D[id].n+'. Coba bahan lain.',x[1]+' is not an ingredient of '+D[id].n+'. Try another.')}
+      });mo.appendChild(b)});
+  }
+  start();
+})();
+</script>
+
+
+</body>
+</html>
